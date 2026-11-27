@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -36,13 +37,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -50,10 +50,11 @@ import com.example.data.CellTowerInfo
 import com.example.data.RfInfrastructureSummary
 import com.example.ui.theme.GlowAmber
 import com.example.ui.theme.GlowCyan
-import com.example.ui.theme.GlowGreen
 import com.example.ui.theme.GlowRed
+import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
+import java.util.Locale
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -74,12 +75,28 @@ fun CellTowerRadarOverlay(
         label = "sweep_angle"
     )
 
+    val statusCode = rfSummary.rfDensityStatus
+    val badgeColor = when {
+        statusCode.contains("HIGH") -> GlowRed
+        statusCode.contains("MODERATE") -> GlowAmber
+        statusCode == "UNAVAILABLE" || statusCode == "GPS_REQUIRED" -> TextMuted
+        else -> GlowCyan
+    }
+
+    val localizedBadge = when {
+        statusCode.contains("HIGH") -> stringResource(R.string.rf_high)
+        statusCode.contains("MODERATE") -> stringResource(R.string.rf_moderate)
+        statusCode == "GPS_REQUIRED" -> stringResource(R.string.rf_gps_needed)
+        statusCode == "UNAVAILABLE" -> stringResource(R.string.rf_unavailable)
+        else -> stringResource(R.string.rf_low)
+    }
+
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(Color(0xFF060D17))
-            .border(0.5.dp, Color(0xFF1E293B), RoundedCornerShape(16.dp))
+            .border(0.75.dp, Color(0xFF1E293B), RoundedCornerShape(16.dp))
             .padding(14.dp)
             .testTag("cell_tower_radar_card")
     ) {
@@ -92,7 +109,10 @@ fun CellTowerRadarOverlay(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp)
                 ) {
                     Box(
                         modifier = Modifier
@@ -108,27 +128,24 @@ fun CellTowerRadarOverlay(
                             modifier = Modifier.size(16.dp)
                         )
                     }
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(R.string.rf_cell_towers_title),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextWhite,
-                            letterSpacing = 0.5.sp
+                            letterSpacing = 0.5.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = stringResource(R.string.opencellid_sub),
                             fontSize = 9.sp,
-                            color = TextMuted
+                            color = TextMuted,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
-                }
-
-                // RF Status Badge
-                val badgeColor = when {
-                    rfSummary.rfDensityStatus.contains("HIGH") -> GlowRed
-                    rfSummary.rfDensityStatus.contains("MODERATE") -> GlowAmber
-                    else -> GlowCyan
                 }
 
                 Box(
@@ -139,11 +156,13 @@ fun CellTowerRadarOverlay(
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        text = rfSummary.rfDensityStatus,
+                        text = localizedBadge,
                         fontSize = 8.sp,
                         fontWeight = FontWeight.Black,
                         color = badgeColor,
-                        fontFamily = FontFamily.Monospace
+                        fontFamily = JetBrainsMonoFontFamily,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }
@@ -154,7 +173,7 @@ fun CellTowerRadarOverlay(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(180.dp)
+                    .height(172.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(Color(0xFF03070D))
                     .border(0.5.dp, Color(0xFF131D2A), RoundedCornerShape(12.dp)),
@@ -164,7 +183,6 @@ fun CellTowerRadarOverlay(
                     val center = Offset(size.width / 2f, size.height / 2f)
                     val maxRadius = minOf(size.width, size.height) / 2.2f
 
-                    // Concentric Radar Rings
                     listOf(0.33f, 0.66f, 1.0f).forEach { scale ->
                         drawCircle(
                             color = GlowCyan.copy(alpha = 0.15f),
@@ -174,7 +192,6 @@ fun CellTowerRadarOverlay(
                         )
                     }
 
-                    // Radar Crosshairs
                     drawLine(
                         color = GlowCyan.copy(alpha = 0.12f),
                         start = Offset(center.x - maxRadius, center.y),
@@ -188,7 +205,6 @@ fun CellTowerRadarOverlay(
                         strokeWidth = 1.dp.toPx()
                     )
 
-                    // Sweeping Beam line
                     val sweepRad = Math.toRadians(sweepAngle.toDouble())
                     val sweepEnd = Offset(
                         center.x + (maxRadius * cos(sweepRad)).toFloat(),
@@ -201,14 +217,12 @@ fun CellTowerRadarOverlay(
                         strokeWidth = 2.dp.toPx()
                     )
 
-                    // User Center GPS Dot
                     drawCircle(
                         color = GlowCyan,
                         radius = 4.dp.toPx(),
                         center = center
                     )
 
-                    // Render Cell Towers on Radar
                     rfSummary.nearbyTowers.forEachIndexed { index, tower ->
                         val angleDeg = (index * 85.0 + 35.0) % 360.0
                         val angleRad = Math.toRadians(angleDeg)
@@ -218,15 +232,13 @@ fun CellTowerRadarOverlay(
                             center.y + (maxRadius * normDist * sin(angleRad)).toFloat()
                         )
 
-                        val towerColor = if (tower.radioType.contains("5G")) GlowAmber else GlowCyan
+                        val towerColor = if (tower.radioType.contains("5G") || tower.radioType.contains("NR")) GlowAmber else GlowCyan
 
-                        // Pulsing Outer Ring
                         drawCircle(
                             color = towerColor.copy(alpha = 0.25f),
                             radius = 10.dp.toPx(),
                             center = towerPos
                         )
-                        // Core Tower Pin
                         drawCircle(
                             color = towerColor,
                             radius = 4.dp.toPx(),
@@ -235,7 +247,17 @@ fun CellTowerRadarOverlay(
                     }
                 }
 
-                // Overlay Text Label
+                // Bottom Overlay Pill
+                val nearestM = rfSummary.nearestTowerDistanceM
+                val bottomStatusText = when {
+                    nearestM != null && rfSummary.nearbyTowers.isNotEmpty() ->
+                        "${stringResource(R.string.rf_towers_fmt, rfSummary.nearbyTowers.size)} • ${stringResource(R.string.rf_nearest_fmt, nearestM)} • ${String.format(Locale.US, "%.2f mW/m²", rfSummary.totalRfPowerDensityMwM2)}"
+                    statusCode == "GPS_REQUIRED" ->
+                        stringResource(R.string.rf_no_lock)
+                    else ->
+                        stringResource(R.string.rf_no_key_or_offline)
+                }
+
                 Box(
                     modifier = Modifier
                         .align(Alignment.BottomStart)
@@ -245,59 +267,69 @@ fun CellTowerRadarOverlay(
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        text = "NEAREST TOWER: ${rfSummary.nearestTowerDistanceM}m | RF POWER: ${String.format("%.2f", rfSummary.totalRfPowerDensityMwM2)} mW/m²",
+                        text = bottomStatusText,
                         fontSize = 8.sp,
-                        fontFamily = FontFamily.Monospace,
-                        color = TextWhite
+                        fontFamily = JetBrainsMonoFontFamily,
+                        color = TextWhite,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            if (rfSummary.nearbyTowers.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(10.dp))
 
-            // Horizontally Scrollable Tower Cards
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                items(rfSummary.nearbyTowers) { tower ->
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(Color(0xFF0F172A))
-                            .border(0.5.dp, Color(0xFF1E293B), RoundedCornerShape(10.dp))
-                            .clickable { onTowerSelected(tower) }
-                            .padding(8.dp)
-                            .testTag("cell_tower_item_${tower.id}")
-                    ) {
-                        Column {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Default.SignalCellularAlt,
-                                    contentDescription = null,
-                                    tint = if (tower.radioType.contains("5G")) GlowAmber else GlowCyan,
-                                    modifier = Modifier.size(12.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    items(rfSummary.nearbyTowers) { tower ->
+                        Box(
+                            modifier = Modifier
+                                .widthIn(min = 120.dp, max = 180.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color(0xFF0F172A))
+                                .border(0.5.dp, Color(0xFF1E293B), RoundedCornerShape(10.dp))
+                                .clickable { onTowerSelected(tower) }
+                                .padding(8.dp)
+                                .testTag("cell_tower_item_${tower.id}")
+                        ) {
+                            Column {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Default.SignalCellularAlt,
+                                        contentDescription = null,
+                                        tint = if (tower.radioType.contains("5G") || tower.radioType.contains("NR")) GlowAmber else GlowCyan,
+                                        modifier = Modifier.size(12.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(
+                                        text = tower.radioType,
+                                        fontSize = 9.sp,
+                                        fontWeight = FontWeight.Black,
+                                        color = if (tower.radioType.contains("5G") || tower.radioType.contains("NR")) GlowAmber else GlowCyan,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                                 Text(
-                                    text = tower.radioType,
+                                    text = tower.carrierName,
                                     fontSize = 9.sp,
-                                    fontWeight = FontWeight.Black,
-                                    color = if (tower.radioType.contains("5G")) GlowAmber else GlowCyan
+                                    fontWeight = FontWeight.Bold,
+                                    color = TextWhite,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = "${tower.frequencyBand} • ${tower.distanceMeters}m",
+                                    fontSize = 8.sp,
+                                    color = TextMuted,
+                                    fontFamily = JetBrainsMonoFontFamily,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
-                            Text(
-                                text = tower.carrierName,
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = TextWhite
-                            )
-                            Text(
-                                text = "${tower.frequencyBand} • ${tower.distanceMeters}m",
-                                fontSize = 8.sp,
-                                color = TextMuted,
-                                fontFamily = FontFamily.Monospace
-                            )
                         }
                     }
                 }

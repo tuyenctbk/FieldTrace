@@ -1,7 +1,6 @@
 package com.example.ui.components
 
 import android.Manifest
-import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
@@ -14,10 +13,8 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,16 +24,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Camera
 import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.FlashOn
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -47,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -55,15 +50,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.R
 import com.example.data.EmfUnit
 import com.example.ui.theme.GlowAmber
 import com.example.ui.theme.GlowCyan
@@ -75,6 +75,7 @@ import com.example.util.PhotoEvidenceManager
 fun CameraPreviewHud(
     emfMag: Float,
     emfUnit: EmfUnit,
+    threshold: Float = 80f,
     latitude: Double,
     longitude: Double,
     isAutoCaptureEnabled: Boolean,
@@ -99,6 +100,17 @@ fun CameraPreviewHud(
 
     var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
     var isCapturing by remember { mutableStateOf(false) }
+    var lastAutoCaptureMs by remember { mutableLongStateOf(0L) }
+    var boundCameraProvider by remember { mutableStateOf<ProcessCameraProvider?>(null) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            try {
+                boundCameraProvider?.unbindAll()
+            } catch (_: Exception) {
+            }
+        }
+    }
 
     fun capturePhoto() {
         val capture = imageCapture ?: return
@@ -109,15 +121,16 @@ fun CameraPreviewHud(
             ContextCompat.getMainExecutor(context),
             object : ImageCapture.OnImageCapturedCallback() {
                 override fun onCaptureSuccess(image: ImageProxy) {
+                    var originalBitmap: Bitmap? = null
+                    var rotatedBitmap: Bitmap? = null
                     try {
                         val buffer = image.planes[0].buffer
                         val bytes = ByteArray(buffer.remaining())
                         buffer.get(bytes)
-                        val originalBitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        originalBitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return
 
-                        // Adjust rotation if needed
                         val rotationDegrees = image.imageInfo.rotationDegrees
-                        val rotatedBitmap = if (rotationDegrees != 0) {
+                        rotatedBitmap = if (rotationDegrees != 0) {
                             val matrix = Matrix().apply { postRotate(rotationDegrees.toFloat()) }
                             Bitmap.createBitmap(originalBitmap, 0, 0, originalBitmap.width, originalBitmap.height, matrix, true)
                         } else {
@@ -139,6 +152,9 @@ fun CameraPreviewHud(
                     } catch (e: Exception) {
                         e.printStackTrace()
                     } finally {
+                        if (rotatedBitmap != null && rotatedBitmap !== originalBitmap) {
+                            originalBitmap?.recycle()
+                        }
                         image.close()
                         isCapturing = false
                     }
@@ -152,12 +168,12 @@ fun CameraPreviewHud(
         )
     }
 
-    // Auto-Capture Trigger on High Field Spikes
-    val convertedEmf = emfUnit.convert(emfMag)
-    val isAnomaly = convertedEmf > (80f * emfUnit.scaleFactor)
+    val isAnomaly = emfMag > threshold
 
     LaunchedEffect(isAnomaly, isAutoCaptureEnabled) {
-        if (isAutoCaptureEnabled && isAnomaly && !isCapturing) {
+        val now = System.currentTimeMillis()
+        if (isAutoCaptureEnabled && isAnomaly && !isCapturing && now - lastAutoCaptureMs > 5000L) {
+            lastAutoCaptureMs = now
             capturePhoto()
         }
     }
@@ -172,6 +188,7 @@ fun CameraPreviewHud(
                     val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
                     cameraProviderFuture.addListener({
                         val cameraProvider = cameraProviderFuture.get()
+                        boundCameraProvider = cameraProvider
                         val preview = Preview.Builder().build().also {
                             it.setSurfaceProvider(previewView.surfaceProvider)
                         }
@@ -202,21 +219,37 @@ fun CameraPreviewHud(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(32.dp),
+                    .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
                 Icon(imageVector = Icons.Default.CameraAlt, contentDescription = null, tint = GlowCyan, modifier = Modifier.size(48.dp))
-                Spacer(modifier = Modifier.height(16.dp))
-                Text("CAMERA HUD PERMISSION REQUIRED", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                Spacer(modifier = Modifier.height(14.dp))
+                Text(
+                    text = stringResource(R.string.camera_perm_title),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    textAlign = TextAlign.Center
+                )
                 Spacer(modifier = Modifier.height(8.dp))
-                Text("Grant camera access to view live field overlay and capture watermarked anomaly photos.", fontSize = 11.sp, color = TextMuted, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                Text(
+                    text = stringResource(R.string.camera_perm_desc),
+                    fontSize = 11.sp,
+                    color = TextMuted,
+                    textAlign = TextAlign.Center
+                )
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(
                     onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
-                    colors = ButtonDefaults.buttonColors(containerColor = GlowCyan)
+                    colors = ButtonDefaults.buttonColors(containerColor = GlowCyan),
+                    modifier = Modifier.heightIn(min = 48.dp)
                 ) {
-                    Text("GRANT CAMERA PERMISSION", color = Color.Black, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = stringResource(R.string.grant_camera_perm),
+                        color = Color.Black,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
         }
@@ -228,11 +261,9 @@ fun CameraPreviewHud(
             val center = Offset(w / 2, h / 2)
             val color = if (isAnomaly) GlowRed else GlowCyan
 
-            // Reticle Circles
-            drawCircle(color = color.copy(alpha = 0.25f), radius = 80.dp.toPx(), center = center, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5f))
-            drawCircle(color = color.copy(alpha = 0.1f), radius = 150.dp.toPx(), center = center, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1f))
+            drawCircle(color = color.copy(alpha = 0.25f), radius = 80.dp.toPx(), center = center, style = Stroke(width = 1.5f))
+            drawCircle(color = color.copy(alpha = 0.1f), radius = 150.dp.toPx(), center = center, style = Stroke(width = 1f))
 
-            // Crosshairs
             drawLine(color = color.copy(alpha = 0.3f), start = Offset(center.x - 40.dp.toPx(), center.y), end = Offset(center.x + 40.dp.toPx(), center.y), strokeWidth = 2f)
             drawLine(color = color.copy(alpha = 0.3f), start = Offset(center.x, center.y - 40.dp.toPx()), end = Offset(center.x, center.y + 40.dp.toPx()), strokeWidth = 2f)
         }
@@ -242,18 +273,40 @@ fun CameraPreviewHud(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.TopCenter)
-                .background(Color.Black.copy(alpha = 0.5f))
+                .background(Color.Black.copy(alpha = 0.55f))
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
-                Text("CAMERA HUD EVIDENCE MODE", fontSize = 10.sp, fontWeight = FontWeight.Black, color = GlowCyan, letterSpacing = 1.sp)
-                Text(emfUnit.format(emfMag), fontSize = 16.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Black, color = if (isAnomaly) GlowRed else Color.White)
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(
+                    text = stringResource(R.string.camera_hud_title),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Black,
+                    color = GlowCyan,
+                    letterSpacing = 1.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = emfUnit.format(emfMag),
+                    fontSize = 16.sp,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Black,
+                    color = if (isAnomaly) GlowRed else Color.White,
+                    maxLines = 1
+                )
             }
 
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("AUTO-SNAP", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = if (isAutoCaptureEnabled) GlowAmber else TextMuted)
+                Text(
+                    text = stringResource(R.string.auto_snap),
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isAutoCaptureEnabled) GlowAmber else TextMuted,
+                    maxLines = 1,
+                    softWrap = false
+                )
                 Switch(
                     checked = isAutoCaptureEnabled,
                     onCheckedChange = onToggleAutoCapture,
@@ -279,7 +332,12 @@ fun CameraPreviewHud(
                         .testTag("camera_shutter_button"),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(imageVector = Icons.Default.Camera, contentDescription = "Snap Evidence Photo", tint = Color.Black, modifier = Modifier.size(32.dp))
+                    Icon(
+                        imageVector = Icons.Default.Camera,
+                        contentDescription = stringResource(R.string.snap_photo_desc),
+                        tint = Color.Black,
+                        modifier = Modifier.size(32.dp)
+                    )
                 }
             }
         }

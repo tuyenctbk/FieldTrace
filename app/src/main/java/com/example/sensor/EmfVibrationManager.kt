@@ -9,12 +9,21 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-enum class VibrationPattern(val key: String, val displayName: String, val description: String) {
-    GENTLE_HUM("GENTLE_HUM", "Gentle Hum", "Light, spaced out pulses"),
-    STEADY("STEADY", "Steady Pulse", "Regular solid beats"),
-    DOUBLE_PULSE("DOUBLE_PULSE", "Double Tap", "Heartbeat double beats"),
-    RAPID_BUZZ("RAPID_BUZZ", "Rapid Buzz", "Extremely short, fast buzzes"),
-    SOS("SOS", "S.O.S. Alert", "Distressed Morse signal warning")
+import androidx.annotation.StringRes
+import com.example.R
+
+enum class VibrationPattern(
+    val key: String,
+    val displayName: String,
+    val description: String,
+    @StringRes val titleResId: Int,
+    @StringRes val descResId: Int
+) {
+    GENTLE_HUM("GENTLE_HUM", "Gentle Hum", "Light, spaced out pulses", R.string.vibe_gentle, R.string.vibe_gentle_desc),
+    STEADY("STEADY", "Steady Pulse", "Regular solid beats", R.string.vibe_steady, R.string.vibe_steady_desc),
+    DOUBLE_PULSE("DOUBLE_PULSE", "Double Tap", "Heartbeat double beats", R.string.vibe_double, R.string.vibe_double_desc),
+    RAPID_BUZZ("RAPID_BUZZ", "Rapid Buzz", "Extremely short, fast buzzes", R.string.vibe_rapid, R.string.vibe_rapid_desc),
+    SOS("SOS", "S.O.S. Alert", "Distressed Morse signal warning", R.string.vibe_sos, R.string.vibe_sos_desc)
 }
 
 class EmfVibrationManager(context: Context) {
@@ -68,16 +77,20 @@ class EmfVibrationManager(context: Context) {
     /**
      * Triggers customized vibration patterns based on current EMF tier.
      */
-    fun updateVibration(emfMagnitude: Float, warningThreshold: Float = 80f) {
-        if (!_isVibrationEnabled.value || vibrator == null || !vibrator.hasVibrator()) return
+    fun updateVibration(
+        emfMagnitude: Float,
+        warningThreshold: Float = 80f,
+        forceImmediate: Boolean = false
+    ) {
+        if ((!_isVibrationEnabled.value && !forceImmediate) || vibrator == null || !vibrator.hasVibrator()) return
 
         val now = System.currentTimeMillis()
 
         // 1. Determine Tier & Pattern
-        val (tier, pattern) = when {
-            emfMagnitude > warningThreshold -> "high" to _patternHigh.value
-            emfMagnitude > 35f -> "medium" to _patternMedium.value
-            emfMagnitude > 15f -> "low" to _patternLow.value
+        val pattern = when {
+            emfMagnitude > warningThreshold -> _patternHigh.value
+            emfMagnitude > 35f -> _patternMedium.value
+            emfMagnitude > 15f -> _patternLow.value
             else -> return // Ambient safe field: silent
         }
 
@@ -90,7 +103,7 @@ class EmfVibrationManager(context: Context) {
             VibrationPattern.SOS -> 1400L
         }
 
-        if (now - lastVibrateTime < pulseIntervalMs) {
+        if (!forceImmediate && now - lastVibrateTime < pulseIntervalMs) {
             return
         }
         lastVibrateTime = now
@@ -116,8 +129,9 @@ class EmfVibrationManager(context: Context) {
                         VibrationEffect.createOneShot(100L, 255)
                     }
                     VibrationPattern.SOS -> {
+                        // Exact 18-element Morse S (...), O (---), S (...)
                         VibrationEffect.createWaveform(
-                            longArrayOf(0, 60, 40, 60, 40, 60, 100, 100, 100, 100, 100, 40, 60, 40, 60, 40, 60),
+                            longArrayOf(0, 60, 40, 60, 40, 60, 100, 120, 60, 120, 60, 120, 100, 60, 40, 60, 40, 60),
                             intArrayOf(0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255),
                             -1
                         )

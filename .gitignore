@@ -48,6 +48,7 @@ secrets.properties
 # Local Build Scripts & Temp Logs
 build_*.sh
 *.log
+*-debug.log
 tmp/
 *.tmp
 *.bak

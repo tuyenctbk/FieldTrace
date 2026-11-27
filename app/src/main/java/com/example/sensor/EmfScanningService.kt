@@ -70,6 +70,8 @@ class EmfScanningService : Service(), SensorEventListener {
         super.onDestroy()
     }
 
+    private var lastWidgetPushTimeMs = 0L
+
     override fun onSensorChanged(event: SensorEvent?) {
         if (event == null || event.sensor.type != Sensor.TYPE_MAGNETIC_FIELD) return
 
@@ -77,14 +79,19 @@ class EmfScanningService : Service(), SensorEventListener {
         val y = event.values[1]
         val z = event.values[2]
         val magnitude = sqrt(x * x + y * y + z * z)
+        val now = System.currentTimeMillis()
 
-        if (magnitude > maxEmf) {
+        val isNewPeak = magnitude > maxEmf
+        if (isNewPeak) {
             maxEmf = magnitude
-            saveScanState(true, maxEmf)
+        }
+
+        if (isNewPeak || now - lastWidgetPushTimeMs >= 2000L) {
+            lastWidgetPushTimeMs = now
+            saveScanState(true, maxEmf, magnitude)
             updateAllWidgets()
         }
 
-        // Map real-time magnetic field sensor intensity to audio frequency in background
         if (isAudioEnabled) {
             audioPlayer.updateSound(magnitude, isMuted = false, warningThreshold = 80f)
         }
@@ -92,33 +99,34 @@ class EmfScanningService : Service(), SensorEventListener {
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
-    private fun saveScanState(active: Boolean, peakValue: Float) {
-        val prefs = getSharedPreferences("fieldtrace_prefs", Context.MODE_PRIVATE)
+    private fun saveScanState(active: Boolean, peakValue: Float, lastEmfValue: Float = peakValue) {
+        val prefs = getSharedPreferences(EmfWidgetUpdateWorker.PREFS_NAME, Context.MODE_PRIVATE)
         prefs.edit().apply {
             putBoolean("is_widget_scanning", active)
-            putFloat("widget_peak_emf", peakValue)
+            if (lastEmfValue > 0f) {
+                putFloat(EmfWidgetUpdateWorker.KEY_LAST_EMF, lastEmfValue)
+                putLong(EmfWidgetUpdateWorker.KEY_LAST_TIMESTAMP, System.currentTimeMillis())
+            }
+            if (peakValue > 0f) {
+                val existingPeak = prefs.getFloat(EmfWidgetUpdateWorker.KEY_PEAK_EMF, 0f)
+                putFloat(EmfWidgetUpdateWorker.KEY_PEAK_EMF, maxOf(existingPeak, peakValue))
+            }
             apply()
         }
     }
 
     private fun updateAllWidgets() {
-        val intent = Intent(this, EmfWidgetProvider::class.java).apply {
-            action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-        }
-        val ids = AppWidgetManager.getInstance(application)
-            .getAppWidgetIds(ComponentName(application, EmfWidgetProvider::class.java))
-        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
-        sendBroadcast(intent)
+        EmfWidgetProvider.refreshAllWidgets(applicationContext)
     }
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "EMF Background Audio & Scanning Service",
+                getString(R.string.service_channel_name),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Maps real-time EMF sensor intensity to audio frequency in background."
+                description = getString(R.string.service_channel_desc)
             }
             val manager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(channel)
@@ -134,8 +142,8 @@ class EmfScanningService : Service(), SensorEventListener {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("EMF Audio Sonification Active")
-            .setContentText("Listening to magnetic field intensity fluctuations...")
+            .setContentTitle(getString(R.string.service_notif_title))
+            .setContentText(getString(R.string.service_notif_text))
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setContentIntent(pendingIntent)
             .setOngoing(true)

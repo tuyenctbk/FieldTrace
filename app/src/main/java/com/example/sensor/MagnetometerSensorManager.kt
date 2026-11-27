@@ -17,6 +17,14 @@ import kotlin.math.sqrt
  * SensorManager service responsible for accessing device magnetometer (and accelerometer) sensors,
  * normalizing raw readings, tracking sensor accuracy, and providing figure-eight calibration routines.
  */
+data class MagnetometerSample(
+    val x: Float = 0f,
+    val y: Float = 0f,
+    val z: Float = 0f,
+    val magnitude: Float = 0f,
+    val timestamp: Long = 0L
+)
+
 class MagnetometerSensorManager(context: Context) : SensorEventListener {
 
     private val sensorManager = context.applicationContext.getSystemService(Context.SENSOR_SERVICE) as SensorManager
@@ -48,6 +56,9 @@ class MagnetometerSensorManager(context: Context) : SensorEventListener {
 
     private val _normMagnitude = MutableStateFlow(0f)
     val normMagnitude: StateFlow<Float> = _normMagnitude.asStateFlow()
+
+    private val _latestSample = MutableStateFlow(MagnetometerSample())
+    val latestSample: StateFlow<MagnetometerSample> = _latestSample.asStateFlow()
 
     // Sensor Hardware Accuracy
     private val _accuracy = MutableStateFlow(SensorManager.SENSOR_STATUS_ACCURACY_HIGH)
@@ -184,6 +195,13 @@ class MagnetometerSensorManager(context: Context) : SensorEventListener {
                 _normY.value = ny
                 _normZ.value = nz
                 _normMagnitude.value = nMag
+                _latestSample.value = MagnetometerSample(
+                    x = nx,
+                    y = ny,
+                    z = nz,
+                    magnitude = nMag,
+                    timestamp = System.currentTimeMillis()
+                )
 
                 // Process calibration progress if currently in figure-8 routine
                 if (_isCalibrating.value) {

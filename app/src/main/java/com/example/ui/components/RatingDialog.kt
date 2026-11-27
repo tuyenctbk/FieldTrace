@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,10 +33,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.theme.GlowAmber
 import com.example.ui.theme.GlowCyan
 import com.example.ui.theme.TextMuted
@@ -78,25 +80,27 @@ fun RatingDialog(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Star,
-                        contentDescription = "Star Rating",
+                        contentDescription = stringResource(R.string.enjoying_fieldtrace),
                         tint = GlowAmber,
                         modifier = Modifier.size(32.dp)
                     )
                 }
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = androidx.compose.ui.res.stringResource(com.example.R.string.enjoying_fieldtrace),
+                    text = stringResource(R.string.enjoying_fieldtrace),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Black,
                     color = Color.White,
-                    letterSpacing = 1.2.sp,
-                    textAlign = TextAlign.Center
+                    letterSpacing = 1.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
             }
         },
         text = {
             Text(
-                text = androidx.compose.ui.res.stringResource(com.example.R.string.rating_dialog_desc),
+                text = stringResource(R.string.rating_dialog_desc),
                 fontSize = 12.sp,
                 color = TextMuted,
                 textAlign = TextAlign.Center,
@@ -108,7 +112,6 @@ fun RatingDialog(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // Rate 5 Stars Button
                 Button(
                     onClick = {
                         ReviewPromptManager.markUserRatedOrDismissed(context)
@@ -118,7 +121,7 @@ fun RatingDialog(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(46.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("rate_5_stars_button"),
                     colors = ButtonDefaults.buttonColors(containerColor = GlowAmber),
                     shape = RoundedCornerShape(12.dp)
@@ -129,16 +132,17 @@ fun RatingDialog(
                     ) {
                         Icon(imageVector = Icons.Default.Star, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
                         Text(
-                            text = androidx.compose.ui.res.stringResource(com.example.R.string.btn_rate_5_stars),
+                            text = stringResource(R.string.btn_rate_5_stars),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Black,
                             color = Color.Black,
-                            letterSpacing = 1.sp
+                            letterSpacing = 0.8.sp,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }
                 }
 
-                // Share App Button
                 OutlinedButton(
                     onClick = {
                         ReviewPromptManager.markPromptShown(context)
@@ -148,7 +152,7 @@ fun RatingDialog(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("share_app_button"),
                     shape = RoundedCornerShape(12.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, GlowCyan)
@@ -159,16 +163,17 @@ fun RatingDialog(
                     ) {
                         Icon(imageVector = Icons.Default.Share, contentDescription = null, tint = GlowCyan, modifier = Modifier.size(16.dp))
                         Text(
-                            text = androidx.compose.ui.res.stringResource(com.example.R.string.btn_share_app),
+                            text = stringResource(R.string.btn_share_app),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = GlowCyan,
-                            letterSpacing = 1.sp
+                            letterSpacing = 0.8.sp,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }
                 }
 
-                // Dismiss Button
                 Button(
                     onClick = {
                         ReviewPromptManager.markPromptShown(context)
@@ -177,16 +182,18 @@ fun RatingDialog(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(40.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("remind_later_button"),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B)),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text(
-                        text = androidx.compose.ui.res.stringResource(com.example.R.string.btn_remind_later),
+                        text = stringResource(R.string.btn_remind_later),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
-                        color = TextMuted
+                        color = TextMuted,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                 }
             }
@@ -229,25 +236,27 @@ fun ShareAppDialog(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Share,
-                        contentDescription = "Share App Icon",
+                        contentDescription = stringResource(R.string.share_title),
                         tint = GlowCyan,
                         modifier = Modifier.size(28.dp)
                     )
                 }
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "RECOMMEND FIELDTRACE",
+                    text = stringResource(R.string.share_title),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Black,
                     color = Color.White,
-                    letterSpacing = 1.2.sp,
-                    textAlign = TextAlign.Center
+                    letterSpacing = 1.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
             }
         },
         text = {
             Text(
-                text = "Turn any smartphone into a precision EMF field scanner, audio tone sonifier, and 2D heatmap mapper! Share FieldTrace with your peers.",
+                text = stringResource(R.string.share_desc),
                 fontSize = 12.sp,
                 color = TextMuted,
                 textAlign = TextAlign.Center,
@@ -268,7 +277,7 @@ fun ShareAppDialog(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(46.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("share_app_confirm_button"),
                     colors = ButtonDefaults.buttonColors(containerColor = GlowCyan),
                     shape = RoundedCornerShape(12.dp)
@@ -279,11 +288,13 @@ fun ShareAppDialog(
                     ) {
                         Icon(imageVector = Icons.Default.Share, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
                         Text(
-                            text = "SHARE FIELDTRACE NOW",
+                            text = stringResource(R.string.share_now_btn),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Black,
                             color = Color.Black,
-                            letterSpacing = 1.sp
+                            letterSpacing = 0.8.sp,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -296,16 +307,18 @@ fun ShareAppDialog(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(40.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("share_app_dismiss_button"),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B)),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text(
-                        text = "MAYBE LATER",
+                        text = stringResource(R.string.share_later_btn),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
-                        color = TextMuted
+                        color = TextMuted,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                 }
             }
@@ -329,19 +342,16 @@ private fun openPlayStore(context: Context) {
 
 private fun shareApp(context: Context) {
     try {
+        val playUrl = "https://play.google.com/store/apps/details?id=${context.packageName}"
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "FieldTrace: EMF Scanner & 2D Heatmap Mapper")
-            putExtra(
-                Intent.EXTRA_TEXT,
-                "Check out FieldTrace! It turns your smartphone into a real-time EMF scanner, 2D spatial heatmap mapper, and audio synthesizer: https://play.google.com/store/apps/details?id=${context.packageName}"
-            )
+            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.share_subject))
+            putExtra(Intent.EXTRA_TEXT, context.getString(R.string.share_text_fmt, playUrl))
         }
-        val chooser = Intent.createChooser(shareIntent, "Share FieldTrace via")
+        val chooser = Intent.createChooser(shareIntent, context.getString(R.string.share_chooser))
         chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(chooser)
     } catch (e: Exception) {
         e.printStackTrace()
     }
 }
-

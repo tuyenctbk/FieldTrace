@@ -30,7 +30,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -40,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -48,22 +46,19 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.theme.GlowAmber
-import com.example.ui.theme.GlowCyan
 import com.example.ui.theme.GlowRed
 import com.example.ui.theme.TextMuted
 import java.util.Locale
-import kotlin.math.abs
 import kotlin.math.max
 
-/**
- * Visual Indicator Overlay that signals the detection of high-intensity
- * magnetic patterns typically associated with concealed electrical wiring.
- */
 @Composable
 fun WiringDetectionOverlay(
     emfMag: Float,
@@ -71,11 +66,9 @@ fun WiringDetectionOverlay(
     history: List<Float> = emptyList(),
     modifier: Modifier = Modifier
 ) {
-    // High-intensity electrical wiring pattern detection trigger logic
     val recentPeak = history.takeLast(10).maxOrNull() ?: emfMag
     val isWiringDetected = emfMag >= threshold * 0.85f || recentPeak >= threshold
 
-    // Calculated confidence based on field magnitude and AC ripple signature
     val confidence = if (isWiringDetected) {
         ((emfMag - 50f) / 60f).coerceIn(0.65f, 0.99f)
     } else 0f
@@ -84,7 +77,6 @@ fun WiringDetectionOverlay(
         max(0.8f, 12.0f - (emfMag / 12f)).coerceIn(0.8f, 15.0f)
     } else 0f
 
-    // Pulsing aura animations
     val infiniteTransition = rememberInfiniteTransition(label = "WiringHazardPulse")
     val pulseAlpha by infiniteTransition.animateFloat(
         initialValue = 0.2f,
@@ -113,7 +105,6 @@ fun WiringDetectionOverlay(
             exit = fadeOut() + slideOutVertically(targetOffsetY = { -it / 2 })
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
-                // 1. Glowing Hazard Corner Chevrons & Edge Border Overlay
                 Canvas(
                     modifier = Modifier
                         .fillMaxSize()
@@ -125,7 +116,6 @@ fun WiringDetectionOverlay(
                     val strokeW = 4.dp.toPx()
                     val hazardColor = GlowRed.copy(alpha = pulseAlpha)
 
-                    // Top-Left Corner
                     drawPath(
                         path = Path().apply {
                             moveTo(0f, cornerLen)
@@ -136,7 +126,6 @@ fun WiringDetectionOverlay(
                         style = Stroke(width = strokeW, cap = StrokeCap.Square)
                     )
 
-                    // Top-Right Corner
                     drawPath(
                         path = Path().apply {
                             moveTo(w - cornerLen, 0f)
@@ -147,7 +136,6 @@ fun WiringDetectionOverlay(
                         style = Stroke(width = strokeW, cap = StrokeCap.Square)
                     )
 
-                    // Bottom-Left Corner
                     drawPath(
                         path = Path().apply {
                             moveTo(0f, h - cornerLen)
@@ -158,7 +146,6 @@ fun WiringDetectionOverlay(
                         style = Stroke(width = strokeW, cap = StrokeCap.Square)
                     )
 
-                    // Bottom-Right Corner
                     drawPath(
                         path = Path().apply {
                             moveTo(w - cornerLen, h)
@@ -169,13 +156,11 @@ fun WiringDetectionOverlay(
                         style = Stroke(width = strokeW, cap = StrokeCap.Square)
                     )
 
-                    // Perimeter hazard glow line
                     drawRect(
                         color = hazardColor.copy(alpha = pulseAlpha * 0.3f),
                         style = Stroke(width = 1.5.dp.toPx())
                     )
 
-                    // Traveling laser line across overlay
                     val laserY = hazardScanLineOffset * h
                     drawLine(
                         color = GlowRed.copy(alpha = 0.6f),
@@ -186,7 +171,6 @@ fun WiringDetectionOverlay(
                     )
                 }
 
-                // 2. High-Priority Floating Banner Indicator Overlay
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -213,13 +197,13 @@ fun WiringDetectionOverlay(
                     Column(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        // Header Row with Pulsing Warning Icon
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Row(
+                                modifier = Modifier.weight(1f).padding(end = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
@@ -232,31 +216,34 @@ fun WiringDetectionOverlay(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Bolt,
-                                        contentDescription = "Concealed Wiring Warning",
+                                        contentDescription = stringResource(R.string.concealed_ac_wiring),
                                         tint = GlowAmber,
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
 
-                                Column {
+                                Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "CONCEALED AC WIRING PATTERN",
+                                        text = stringResource(R.string.concealed_ac_wiring),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Black,
                                         color = GlowRed,
-                                        letterSpacing = 1.2.sp
+                                        letterSpacing = 1.sp,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = "HIGH-INTENSITY EMF CONDUCTOR MATCH",
+                                        text = stringResource(R.string.high_intensity_emf_conductor),
                                         fontSize = 9.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = GlowAmber,
-                                        letterSpacing = 0.5.sp
+                                        letterSpacing = 0.4.sp,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
                             }
 
-                            // Hazard Rating Badge
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(6.dp))
@@ -264,16 +251,17 @@ fun WiringDetectionOverlay(
                                     .padding(horizontal = 8.dp, vertical = 4.dp)
                             ) {
                                 Text(
-                                    text = "LIVE WIRE",
+                                    text = stringResource(R.string.live_wire),
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.Black,
                                     color = Color.Black,
-                                    letterSpacing = 1.sp
+                                    letterSpacing = 0.8.sp,
+                                    maxLines = 1,
+                                    softWrap = false
                                 )
                             }
                         }
 
-                        // Confidence Meter & Proximity
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -285,7 +273,7 @@ fun WiringDetectionOverlay(
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text(
-                                        text = "PATTERN MATCH",
+                                        text = stringResource(R.string.pattern_match),
                                         fontSize = 8.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = TextMuted
@@ -314,17 +302,19 @@ fun WiringDetectionOverlay(
 
                             Column(horizontalAlignment = Alignment.End) {
                                 Text(
-                                    text = "EST. DEPTH",
+                                    text = stringResource(R.string.wiring_depth_label),
                                     fontSize = 8.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = TextMuted
                                 )
                                 Text(
-                                    text = String.format(Locale.US, "~%.1f cm", estimatedDepthCm),
+                                    text = stringResource(R.string.wiring_depth_fmt, estimatedDepthCm),
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    color = Color.White,
+                                    maxLines = 1,
+                                    softWrap = false
                                 )
                             }
                         }

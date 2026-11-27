@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,11 +29,14 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.EmfUnit
 import com.example.data.TracePoint
 import com.example.data.TraceSession
@@ -40,7 +44,6 @@ import com.example.ui.theme.GlowAmber
 import com.example.ui.theme.GlowCyan
 import com.example.ui.theme.GlowRed
 import com.example.ui.theme.TextMuted
-import java.util.Locale
 
 @Composable
 fun ComparisonLineChart(
@@ -61,48 +64,51 @@ fun ComparisonLineChart(
     val minVal2 = points2.minOfOrNull { it.emfMagnitude } ?: 0f
     val overallMinVal = minOf(minVal1, minVal2, 0f)
 
-    val range = maxOf(10f, overallMaxVal - overallMinVal)
+    val density = LocalDensity.current
+    val yAxisPaint = remember(density) {
+        android.graphics.Paint().apply {
+            color = android.graphics.Color.parseColor("#64748B")
+            textSize = with(density) { 9.sp.toPx() }
+            textAlign = android.graphics.Paint.Align.RIGHT
+            isAntiAlias = true
+            typeface = android.graphics.Typeface.MONOSPACE
+        }
+    }
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFF0F172A).copy(alpha = 0.8f))
+            .background(Color(0xFF0B1324))
             .border(0.5.dp, Color(0xFF1E293B), RoundedCornerShape(16.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        // Legendary Header / Indicators
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    text = "OVERLAID EMF INTENSITY",
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                    letterSpacing = 1.sp
-                )
-                Text(
-                    text = "IDENTIFY SPATIAL VARIATIONS BETWEEN RUNS",
-                    fontSize = 8.sp,
-                    color = TextMuted,
-                    letterSpacing = 0.5.sp
-                )
-            }
+        // Header
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = stringResource(R.string.compare_title),
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                letterSpacing = 1.sp
+            )
+            Text(
+                text = stringResource(R.string.compare_sub),
+                fontSize = 8.sp,
+                color = TextMuted,
+                letterSpacing = 0.5.sp
+            )
         }
 
         // Color Coding Info Map
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Session 1 indicator
             Row(
+                modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
@@ -113,16 +119,17 @@ fun ComparisonLineChart(
                         .background(GlowCyan)
                 )
                 Text(
-                    text = "${session1.name} (PEAK: ${emfUnit.formatValueOnly(maxVal1)})",
+                    text = "${session1.name} (${emfUnit.formatValueOnly(maxVal1)})",
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = GlowCyan,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
 
-            // Session 2 indicator
             Row(
+                modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
@@ -133,11 +140,12 @@ fun ComparisonLineChart(
                         .background(GlowAmber)
                 )
                 Text(
-                    text = "${session2.name} (PEAK: ${emfUnit.formatValueOnly(maxVal2)})",
+                    text = "${session2.name} (${emfUnit.formatValueOnly(maxVal2)})",
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = GlowAmber,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
@@ -155,7 +163,7 @@ fun ComparisonLineChart(
                 val width = size.width
                 val height = size.height
 
-                val leftPadding = 36.dp.toPx()
+                val leftPadding = 38.dp.toPx()
                 val rightPadding = 12.dp.toPx()
                 val topPadding = 16.dp.toPx()
                 val bottomPadding = 24.dp.toPx()
@@ -188,16 +196,10 @@ fun ComparisonLineChart(
                     )
 
                     drawContext.canvas.nativeCanvas.drawText(
-                        String.format(Locale.US, "%.0f", v),
+                        emfUnit.formatValueOnly(v),
                         leftPadding - 6.dp.toPx(),
                         y + 3.dp.toPx(),
-                        android.graphics.Paint().apply {
-                            color = android.graphics.Color.parseColor("#64748B")
-                            textSize = 9.sp.toPx()
-                            textAlign = android.graphics.Paint.Align.RIGHT
-                            isAntiAlias = true
-                            typeface = android.graphics.Typeface.MONOSPACE
-                        }
+                        yAxisPaint
                     )
                 }
 
@@ -237,20 +239,15 @@ fun ComparisonLineChart(
                         val x1 = leftPadding + (i + 1) * stepX
                         val y1 = topPadding + (1f - ((p1Val - minVal) / localRange)) * drawHeight
 
-                        val controlX1 = x0 + (x1 - x0) / 2f
-                        val controlY1 = y0
-                        val controlX2 = x0 + (x1 - x0) / 2f
-                        val controlY2 = y1
-
-                        linePath.cubicTo(controlX1, controlY1, controlX2, controlY2, x1, y1)
-                        areaPath.cubicTo(controlX1, controlY1, controlX2, controlY2, x1, y1)
+                        val controlX = x0 + (x1 - x0) / 2f
+                        linePath.cubicTo(controlX, y0, controlX, y1, x1, y1)
+                        areaPath.cubicTo(controlX, y0, controlX, y1, x1, y1)
                     }
 
                     val lastX = leftPadding + (points1.size - 1) * stepX
                     areaPath.lineTo(lastX, height - bottomPadding)
                     areaPath.close()
 
-                    // Gradient Area Session 1 (Cyan)
                     drawPath(
                         path = areaPath,
                         brush = Brush.verticalGradient(
@@ -263,7 +260,6 @@ fun ComparisonLineChart(
                         )
                     )
 
-                    // Line Stroke Session 1
                     drawPath(
                         path = linePath,
                         color = GlowCyan,
@@ -294,20 +290,15 @@ fun ComparisonLineChart(
                         val x1 = leftPadding + (i + 1) * stepX
                         val y1 = topPadding + (1f - ((p1Val - minVal) / localRange)) * drawHeight
 
-                        val controlX1 = x0 + (x1 - x0) / 2f
-                        val controlY1 = y0
-                        val controlX2 = x0 + (x1 - x0) / 2f
-                        val controlY2 = y1
-
-                        linePath.cubicTo(controlX1, controlY1, controlX2, controlY2, x1, y1)
-                        areaPath.cubicTo(controlX1, controlY1, controlX2, controlY2, x1, y1)
+                        val controlX = x0 + (x1 - x0) / 2f
+                        linePath.cubicTo(controlX, y0, controlX, y1, x1, y1)
+                        areaPath.cubicTo(controlX, y0, controlX, y1, x1, y1)
                     }
 
                     val lastX = leftPadding + (points2.size - 1) * stepX
                     areaPath.lineTo(lastX, height - bottomPadding)
                     areaPath.close()
 
-                    // Gradient Area Session 2 (Amber)
                     drawPath(
                         path = areaPath,
                         brush = Brush.verticalGradient(
@@ -320,7 +311,6 @@ fun ComparisonLineChart(
                         )
                     )
 
-                    // Line Stroke Session 2
                     drawPath(
                         path = linePath,
                         color = GlowAmber,

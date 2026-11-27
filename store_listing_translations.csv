@@ -1,1062 +1,991 @@
 "Locale","Title","Short Description","Full Description"
-"en-US","FieldTrace: EMF Scanner Map","Scan, hear & map magnetic EMF fields & paranormal anomalies in 2D heatmaps.","Turn your smartphone into an advanced Electromagnetic Field (EMF) scanner, real-time audio synthesizer, and 2D spatial heatmap mapper with FieldTrace!
+"en-US","FieldTrace: EMF Scanner Map","Scan, hear & map EMF fields, 2D heatmaps & AI anomaly insights.","Turn your smartphone into an advanced Electromagnetic Field (EMF) scanner, real-time audio synthesizer, 2D spatial heatmap mapper, and AI anomaly diagnostician with FieldTrace!
 
-Whether you are performing paranormal investigations, detecting hidden AC electrical wiring in walls, measuring appliance electromagnetic radiation, or auditing server room layouts, FieldTrace delivers scientific-grade magnetic field visualization powered by your device's built-in 3-axis magnetometer and GPS.
+Whether you are performing paranormal investigations, detecting hidden AC electrical wiring in walls, measuring appliance electromagnetic radiation, monitoring geomagnetic storms, or auditing server room layouts, FieldTrace delivers scientific-grade magnetic visualization powered by your device's built-in 3-axis magnetometer and GPS.
 
 =========================================
 ⚡ KEY FEATURES
 =========================================
 
 🧲 LIVE EMF OSCILLOSCOPE & SCANNER
-• Real-time 3-axis magnetic magnitude reading measured in Microteslas (µT).
-• Live signal graph with peak-hold indicator, baseline average tracking, and frequency band analyzer.
-• High-frequency sampling tuned for rapid transient anomaly detection.
+• Real-time 3-axis magnetic magnitude reading in Microteslas (µT) and Milligauss (mG).
+• Live oscilloscope graph with peak-hold indicator, baseline average tracking, and harmonic frequency band analyzer.
+• Custom tactile vibration alerts, background scanning service, and home screen EMF widget.
 
 🗺️ 2D SPATIAL HEATMAP MAPPER
-• Record coordinate-tagged field sessions while walking through rooms, buildings, or outdoor locations.
+• Record GPS-tagged and grid-mapped field sessions while walking through rooms, buildings, or outdoor sites.
 • Renders real-time 2D spatial thermal heatmaps overlaid on coordinate grids.
 • Custom noise-floor threshold sliders and adjustable blur radiuses for precision anomaly isolation.
 
+🤖 AI EMF ANOMALY DIAGNOSTICIAN
+• Context-aware diagnostics combining 3-axis flux data, NOAA space weather Kp-index, and nearby RF tower radar.
+• Smart fallback engine with Eco Lite mode, instant offline rule diagnostics, and optional personal Gemini key (BYOK).
+
+☀️ SPACE WEATHER & RF TOWER RADAR
+• Live NOAA SWPC geomagnetic Kp-index and solar wind context to separate solar storms from local spikes.
+• Nearby cell tower & RF infrastructure radar overlay during spatial surveys.
+
 🔊 REAL-TIME AUDIO SONIFICATION
 • Hear electromagnetic fields through an integrated real-time frequency synthesizer!
-• Pitch and pulse rate dynamically shift as magnetic flux changes, allowing heads-up scanning without looking at the screen.
+• Pitch and pulse rate dynamically shift as magnetic flux changes for heads-up scanning.
 
 🎛️ 3D MAGNETOMETER BASELINE CALIBRATION
-• Interactive 3-D figure-eight (∞) calibration tool to zero out local phone hard-iron offsets and metallic interference.
-• Ensures high accuracy across X, Y, and Z spatial sweeps before logging data.
+• Interactive 3D figure-eight (∞) calibration tool to zero out phone hard-iron offsets and metallic interference.
 
-📁 SPATIAL ARCHIVE VAULT
-• Save, re-inspect, and manage past scan sessions locally in your encrypted spatial archive.
-• Export session data and diagnostic notes for professional reports or paranormal logs.
-
-=========================================
-👻 POPULAR USE CASES
-=========================================
-
-• PARANORMAL & GHOST HUNTING: Detect EMF spikes, track localized magnetic fluctuations, and pinpoint spatial anomalies with 2D heatmaps during paranormal investigations.
-• ELECTRICAL & WIRE DETECTION: Locate concealed live AC electrical wiring inside walls, floorboards, and conduits before drilling.
-• EMF RADIATION SAFETY: Measure magnetic radiation from household appliances, laptops, power lines, EV chargers, and electrical panels.
-• TECH & HARDWARE AUDITING: Map magnetic field emissions around office server racks, audio equipment, and custom electronics.
+📁 SPATIAL ARCHIVE, COMPARE & CLOUD SYNC
+• Save, compare sessions side by side, and inspect historical traces in your local vault.
+• Export CSV/JSON reports for field logs or enable optional Google Sign-In cloud sync across devices.
 
 =========================================
-🔒 PRIVACY & NO HARDWARE REQUIRED
+🔒 100% AD-FREE & LOCAL-FIRST PRIVACY
 =========================================
 
-• 100% Phone Sensor Driven: Uses your smartphone's built-in magnetic sensor—no external hardware needed!
-• Privacy First: All trace recordings and spatial maps remain stored locally on your device.
+• No External Hardware Needed: Powered by your phone's built-in 3-axis magnetometer.
+• Ad-Free & Privacy-First: Local-first storage on your device with optional Google Sign-In cloud backup.
 
-Download FieldTrace today to scan, hear, and map the invisible magnetic world around you!"
-"es-ES","FieldTrace: Escáner EMF","Escanea, escucha y mapea campos EMF y anomalías en mapas de calor 2D.","¡Convierte tu smartphone en un avanzado escáner de campo electromagnético (EMF), sintetizador de audio en tiempo real y mapeador de calor espacial 2D con FieldTrace!
+Explore the invisible magnetic world around you with FieldTrace!"
+"es-ES","FieldTrace: Escáner EMF","Escanea, escucha y mapea campos EMF en mapas 2D con diagnóstico IA.","¡Convierte tu smartphone en un avanzado escáner de campo electromagnético (EMF), sintetizador de audio, mapeador térmico 2D y diagnosticador de anomalías con IA!
 
-Ya sea que realices investigaciones paranormales, detectes cableado eléctrico de CA oculto en paredes o midas radiación magnética de electrodomésticos, FieldTrace ofrece visualizaciones de grado científico utilizando el magnetómetro de 3 ejes y GPS de tu dispositivo.
+Ideal para investigaciones paranormales, detección de cableado eléctrico oculto en paredes, medición de radiación de electrodomésticos y auditorías técnicas usando el magnetómetro de 3 ejes y GPS de tu dispositivo.
 
 =========================================
 ⚡ CARACTERÍSTICAS PRINCIPALES
 =========================================
 
 🧲 ESCÁNER Y OSCILOSCOPIO EMF EN VIVO
-• Lectura en tiempo real de magnitud magnética de 3 ejes en microteslas (µT).
-• Gráfico de señal en vivo con indicador de pico y análisis de banda de frecuencia.
+• Lectura en tiempo real en microteslas (µT) y miligauss (mG) con indicador de pico y análisis armónico.
+• Alertas de vibración personalizables, escaneo en segundo plano y widget de pantalla de inicio.
 
 🗺️ MAPEADOR DE CALOR ESPACIAL 2D
-• Registra sesiones etiquetadas con coordenadas GPS mientras caminas por habitaciones o exteriores.
-• Renderiza mapas de calor térmicos 2D en tiempo real sobre cuadrículas espaciales.
+• Registra sesiones con coordenadas GPS al desplazarte y renderiza mapas térmicos 2D en tiempo real.
+• Controles de umbral de ruido y radio de difuminado para aislar anomalías con precisión.
 
-🔊 SONIFICACIÓN DE ÁUDIO EN TIEMPO REAL
-• Escucha los campos electromagnéticos a través de un sintetizador de frecuencia en vivo.
+🤖 DIAGNÓSTICO DE ANOMALÍAS CON IA
+• Analiza lecturas EMF junto al índice geomagnético Kp de NOAA y radar de torres RF cercanas.
+• Incluye modo Eco Lite, motor local sin conexión y soporte opcional de clave personal (BYOK).
 
-🎛️ CALIBRACIÓN DE MAGNETÓMETRO EN 3D
-• Herramienta interactiva en forma de ocho (∞) para eliminar interferencias metálicas locales.
+🔊 SONIFICACIÓN DE AUDIO Y CALIBRACIÓN 3D
+• Escucha las variaciones magnéticas mediante síntesis sonora en tiempo real.
+• Calibración interactiva en forma de ocho (∞) para eliminar interferencias metálicas locales.
 
-📁 BÓVEDA DE ARCHIVO ESPACIAL
-• Guarda y revisa sesiones anteriores en tu archivo local.
+📁 ARCHIVO ESPACIAL, COMPARACIÓN Y NUBE
+• Guarda sesiones localmente, compáralas lado a lado y expórtalas en CSV/JSON.
+• Sincronización en la nube opcional con tu cuenta de Google. 100% sin anuncios."
+"fr-FR","FieldTrace: Scanner EMF","Scannez, écoutez et cartographiez les champs EMF en 2D avec l'IA.","Transformez votre smartphone en scanner de champ électromagnétique (EMF), synthétiseur audio, cartographe thermique 2D et outil de diagnostic IA avec FieldTrace !
 
-Descarga FieldTrace hoy mismo y explora el mundo magnético invisible."
-"fr-FR","FieldTrace: Scanner EMF","Scannez, écoutez et cartographiez les champs EMF en cartes thermiques 2D.","Transformez votre smartphone en un scanner de champ électromagnétique (EMF) avancé, un synthétiseur audio en temps réel et un cartographe thermique 2D avec FieldTrace!
-
-Que vous meniez des enquêtes paranormales, détectiez des câbles électriques CA dissimulés ou mesuriez les radiations des appareils, FieldTrace offre une visualisation de niveau scientifique basée sur le magnétomètre 3 axes et le GPS de votre appareil.
+Que ce soit pour des enquêtes paranormales, la détection de câbles électriques dissimulés ou la mesure des appareils domestiques, FieldTrace exploite le magnétomètre 3 axes et le GPS de votre téléphone.
 
 =========================================
 ⚡ FONCTIONNALITÉS CLÉS
 =========================================
 
 🧲 SCANNER ET OSCILLOSCOPE EMF EN DIRECT
-• Mesure en microteslas (µT) de la magnitude magnétique sur 3 axes.
-• Graphique du signal en direct avec indicateur de crête.
+• Mesure en temps réel en microteslas (µT) et milligauss (mG) avec maintien des crêtes et analyse harmonique.
+• Alertes par vibration personnalisables, service d'analyse en arrière-plan et widget d'accueil.
 
 🗺️ CARTOGRAPHIE THERMIQUE 2D
-• Enregistrez des sessions avec coordonnées GPS lors de vos déplacements.
-• Génération de cartes thermiques 2D en temps réel.
+• Enregistrez vos parcours GPS et générez des cartes thermiques 2D en temps réel.
+• Réglage du seuil de bruit et du rayon de lissage pour isoler chaque anomalie.
 
-🔊 SONIFICATION AUDIO EN TEMPS RÉEL
-• Écoutez les variations électromagnétiques grâce au synthétiseur audio intégré.
+🤖 DIAGNOSTIC D'ANOMALIES PAR IA
+• Croise vos relevés EMF avec l'indice géomagnétique Kp (NOAA) et le radar des antennes RF à proximité.
+• Mode Eco Lite, moteur de diagnostic hors ligne intégré et prise en charge BYOK optionnelle.
 
-🎛️ ÉTALONNAGE EN HUIT (∞) 3D
-• Outil interactif pour éliminer les décalages magnétiques locaux.
+🔊 SONIFICATION AUDIO & ÉTALONNAGE 3D
+• Écoutez les variations magnétiques grâce au synthétiseur de fréquence intégré.
+• Étalonnage interactif en huit (∞) pour neutraliser les interférences locales.
 
-📁 ARCHIVE SPATIALE SÉCURISÉE
-• Conservez et examinez vos historiques d'analyse.
+📁 ARCHIVE, COMPARAISON & SYNCHRO CLOUD
+• Comparez vos sessions côte à côte et exportez vos rapports en CSV/JSON.
+• Stockage local prioritaire avec sauvegarde cloud optionnelle via Google. 100% sans publicité."
+"de-DE","FieldTrace: EMF Scanner","EMF-Felder scannen, hören, als 2D-Heatmap & mit KI analysieren.","Verwandeln Sie Ihr Smartphone in einen fortschrittlichen EMF-Scanner, Echtzeit-Audiosynthesizer, 2D-Heatmap-Kartografen und KI-Anomalie-Analysten mit FieldTrace!
 
-Téléchargez FieldTrace dès aujourd'hui et explorez le monde magnétique invisible!"
-"de-DE","FieldTrace: EMF Scanner","EMF-Magnetfelder scannen, hören und in 2D-Heatmaps kartieren.","Verwandeln Sie Ihr Smartphone mit FieldTrace in einen fortschrittlichen Elektromagnetischen Feld (EMF) Scanner, Echtzeit-Audiosynthesizer und 2D-Heatmap-Kartografen!
-
-Egal ob für paranormale Untersuchungen, das Aufspüren verdeckter Wechselstromleitungen in Wänden oder die Messung von Haushaltsstrahlung: FieldTrace bietet wissenschaftliche Visualisierungen mithilfe des 3-Achsen-Magnetometers und GPS Ihres Geräts.
+Ob für paranormale Untersuchungen, das Aufspüren verdeckter Stromleitungen in Wänden oder Strahlungsmessungen im Haushalt: FieldTrace nutzt Ihren 3-Achsen-Magnetometer und GPS für präzise Analysen.
 
 =========================================
 ⚡ HAUPTMERKMALE
 =========================================
 
 🧲 LIVE-EMF-SCANNER & OSZILLOSKOP
-• Echtzeit-Messung der magnetischen Feldstärke in Mikrotelsa (µT).
-• Live-Signaldiagramm mit Spitzenwertanzeige und Frequenzanalyse.
+• Echtzeitmessung in Mikrotesla (µT) und Milligauss (mG) mit Spitzenwertanzeige und Frequenzanalyse.
+• Anpassbare Vibrationsalarme, Hintergrund-Scan und Startbildschirm-Widget.
 
 🗺️ 2D-HEATMAP-KARTIERUNG
-• Zeichnen Sie GPS-gestützte Messpunkte beim Gehen durch Räume auf.
-• Erstellt 2D-Wärmekarten in Echtzeit über ein Koordinatengitter.
+• GPS-gestützte Feldmessungen mit Live-2D-Wärmekarten und anpassbarem Rauschschwellenwert.
 
-🔊 ECHTZEIT-AUDIO-SONIFIKATION
-• Hören Sie elektromagnetische Felder über einen Frequenz-Synthesizer.
+🤖 KI-ANOMALIE-DIAGNOSTIK & WELTRAUMWETTER
+• Kombiniert Magnetfelddaten mit dem NOAA-Kp-Index (Geomagnetik) und dem RF-Sendemast-Radar.
+• Mit Eco-Lite-Modus, Offline-Regel-Engine und optionalem eigenen Gemini-API-Schlüssel (BYOK).
 
-🎛️ 3D-FIGUR-ACHT-KALIBRIERUNG
-• Interaktives Achter-Bewegungstool zur Eliminierung metallischer Störungen.
+🔊 ECHTZEIT-AUDIO & 3D-KALIBRIERUNG
+• Elektromagnetische Felder akustisch über den integrierten Synthesizer wahrnehmen.
+• Interaktive Achter-Kalibrierung (∞) zur Eliminierung lokaler Störeinflüsse.
 
-📁 LOKALES ARCHIV
-• Speichern Sie vergangene Messungen lokal auf Ihrem Gerät.
+📁 ARCHIV, VERGLEICH & CLOUD-SYNC
+• Sitzungen lokal speichern, direkt vergleichen und als CSV/JSON exportieren.
+• Optionales Cloud-Backup per Google-Anmeldung. 100 % werbefrei und datenschutzfreundlich."
+"ja-JP","FieldTrace: EMFスキャナー","電磁波(EMF)の計測・音響化・2Dヒートマップ＆AI異常診断。","FieldTraceでスマートフォンを高度な電磁界（EMF）スキャナー、リアルタイム音声シンセサイザー、2D空間ヒートマップマッパー、そしてAI異常診断ツールに変えましょう！
 
-Laden Sie FieldTrace noch heute herunter und machen Sie unsichtbare Magnetfelder sichtbar!"
-"ja-JP","FieldTrace: EMFスキャナー","電磁波(EMF)をリアルタイム計測・音響化・2Dヒートマップマッピング。","FieldTraceでスマートフォンを高度な電磁界（EMF）スキャナー、リアルタイム音声シンセサイザー、2D空間ヒートマップマッパーに変身させましょう！
-
-心霊現象・超常現象の調査、壁裏の隠れたAC配線検知、家電製品の電磁波測定まで、デバイスの内蔵3軸地磁気センサーとGPSを活用して科学的な可視化を実現します。
+超常現象調査、壁内のAC配線検知、家電製品の電磁波測定、地磁気嵐の監視まで、内蔵3軸磁気センサーとGPSで科学的に可視化します。
 
 =========================================
 ⚡ 主な機能
 =========================================
 
 🧲 リアルタイムEMFスキャナー＆オシロスコープ
-• マイクロテスラ（µT）単位での3軸磁気強度のリアルタイム測定。
-• ピーク保持インジケーター付きのライブ信号グラフ。
+• マイクロテスラ（µT）およびミリガウス（mG）単位の3軸リアルタイム計測、ピーク保持、周波数解析。
+• カスタム振動アラート、バックグラウンド計測、ホーム画面ウィジェット対応。
 
-🗺️ 2D空間ヒートマップマッピング
-• 部屋や屋外を歩きながらGPS座標付きの電磁場データを記録。
-• グリッド上にリアルタイムで2Dサーマルヒートマップを描画。
+🗺️ 2D空間ヒートマップ＆RF・宇宙天気レーダー
+• 移動しながらGPS付きの2Dサーマルヒートマップをリアルタイム描画。
+• NOAA宇宙天気Kp指数と近隣基地局RFレーダーで自然由来か人工由来かを切り分け。
 
-🔊 リアルタイム音声ソニフィケーション
-• 電磁場の強さを音の周波数変化として耳でリアルタイムに確認可能。
+🤖 AI異常診断エンジン
+• 磁束データ・Kp指数・RF周辺環境を統合解析。Eco Liteモード、オフライン判定、BYOK（個人APIキー）にも対応。
 
-🎛️ 3D 8の字キャリブレーション
-• 端末補正用のインタラクティブな8の字モーション校正機能。
+🔊 音声ソニフィケーション＆3D校正
+• 磁場変化を音の高低やパルスでリアルタイム再生。8の字（∞）モーションで高精度にゼロ点校正。
 
-📁 空間アーカイブ
-• 過去のスキャンログを保存・管理可能。
+📁 空間アーカイブ・比較・クラウド同期
+• 過去ログの並列比較やCSV/JSONエクスポートに対応。端末ローカル保存を基本に、Googleサインインによるクラウド同期も利用可能（広告なし）。"
+"zh-CN","FieldTrace: EMF电磁场扫描仪","实时扫描、声音化、2D热力图与AI电磁异常诊断。","使用 FieldTrace 将您的智能手机变成集实时电磁场 (EMF) 扫描仪、音频合成器、2D 空间热图绘制工具和 AI 异常诊断于一体的科学测量仪器！
 
-今すぐFieldTraceをダウンロードして、目に見えない磁気の世界を視覚化しましょう！"
-"zh-CN","FieldTrace: EMF电磁场扫描仪","实时检测、声音化与2D热力图绘制电磁场(EMF)与异常。","使用 FieldTrace 将您的智能手机变成先进的电磁场 (EMF) 扫描仪、实时音频合成器和 2D 空间热图绘制工具！
-
-无论是用于超自然现象调查、检测墙内隐藏的交流电线，还是测量家用电器的电磁辐射，FieldTrace 都能通过利用设备的 3 轴地磁传感器和 GPS 提供科学级的磁场可视化。
+无论用于异常现象调查、探测墙内隐藏交流电线、检测家用电器辐射还是监测地磁暴，FieldTrace 都能依托设备内置 3 轴磁力计与 GPS 提供精准可视化。
 
 =========================================
 ⚡ 核心功能
 =========================================
 
-🧲 实时 EMF 扫描仪与示波器
-• 以微特斯拉 (µT) 为单位实时读取 3 轴磁场强度。
-• 带有峰值保持与频率分析的实时信号图表。
+🧲 实时 EMF 扫描与示波器
+• 支持微特斯拉 (µT) 与毫高斯 (mG) 双单位 3 轴实时测量，带峰值保持与谐波频率分析。
+• 支持自定义震动警报、后台扫描服务与桌面微件。
 
-🗺️ 2D 空间热图绘制
-• 在行走时记录带有 GPS 坐标的磁场数据点。
-• 在坐标网格上实时生成 2D 空间热图。
+🗺️ 2D 空间热图与空间天气/射频雷达
+• 行走即可生成带 GPS 坐标的实时 2D 空间热图，支持噪声阈值与模糊半径调节。
+• 集成 NOAA 实时地磁 Kp 指数与周边基站射频雷达。
 
-🔊 实时声音化 (Sonification)
-• 通过内置音频合成器将电磁场强度转化为实时声音音调。
+🤖 AI 电磁异常诊断
+• 综合磁场读数、地磁指数与射频环境提供智能来源判断。支持节能轻量模式、离线规则引擎及自带密钥 (BYOK)。
 
-🎛️ 3D 8字形传感器校准
-• 通过 8 字形摇晃动作消除手机本地磁场干扰。
+🔊 实时声音化与 3D 8字校准
+• 通过音频合成器将磁场波动转化为音调变化，配合 8 字形 (∞) 校准消除机身干扰。
 
-📁 空间档案库
-• 保存测量记录并随时回顾。
+📁 档案对比与云同步
+• 支持本地历史对比分析、CSV/JSON 导出，以及可选 Google 登录云端同步。全程无广告，本地优先隐私保护。"
+"pt-BR","FieldTrace: Scanner EMF","Escaneie, ouça e mapeie campos EMF em 2D com diagnóstico por IA.","Transforme seu smartphone em um avançado scanner de campo eletromagnético (EMF), sintetizador de áudio, mapeador térmico 2D e diagnosticador de anomalias com IA!
 
-立即下载 FieldTrace，探索身边不可见的电磁世界！"
-"pt-BR","FieldTrace: Scanner EMF","Escaneie, ouça e mapeie campos EMF e anomalias em mapas térmicos 2D.","Transforme seu smartphone em um avançado scanner de campo eletromagnético (EMF), sintetizador de áudio em tempo real e mapeador de calor 2D com o FieldTrace!
-
-Seja para investigações paranormais, detecção de fiação elétrica oculta em paredes ou medição de radiação magnética de eletrodomésticos, o FieldTrace oferece visualização científica usando o magnetômetro de 3 eixos e o GPS do seu dispositivo.
+Ideal para investigações paranormais, detecção de fiação elétrica oculta em paredes e medição de radiação de eletrodomésticos utilizando o magnetômetro de 3 eixos e GPS do seu aparelho.
 
 =========================================
 ⚡ PRINCIPAIS RECURSOS
 =========================================
 
-🧲 SCANNER E OSCILOSCÓPIO EMF EM TEMPO REAL
-• Leitura em tempo real da magnitude magnética em microteslas (µT).
-• Gráfico de sinal ao vivo com indicador de pico.
+🧲 SCANNER E OSCILOSCÓPIO EMF AO VIVO
+• Leitura em microteslas (µT) e miligauss (mG) com indicador de pico e análise harmônica.
+• Alertas táteis personalizáveis, leitura em segundo plano e widget na tela inicial.
 
 🗺️ MAPEADOR DE CALOR ESPACIAL 2D
-• Registre sessões com coordenadas GPS enquanto caminha por ambientes.
-• Renderiza mapas térmicos 2D em tempo real sobre grades espaciais.
+• Registre pontos com GPS enquanto caminha e visualize mapas térmicos 2D em tempo real.
+• Sliders de limiar de ruído e raio de desfoque para isolar anomalias.
 
-🔊 SONIFICAÇÃO DE ÁUDIO EM TEMPO REAL
-• Ouça os campos eletromagnéticos através de um sintetizador de frequência ao vivo.
+🤖 DIAGNÓSTICO DE ANOMALIAS COM IA
+• Cruza dados EMF com o índice geomagnético Kp da NOAA e radar de torres RF próximas.
+• Inclui modo Eco Lite, motor local offline e suporte opcional a chave pessoal (BYOK).
 
-🎛️ CALIBRAÇÃO EM 3D EM FIGURA DE OITO (∞)
-• Ferramenta interativa para eliminar interferências metálicas locais.
+🔊 SONIFICAÇÃO DE ÁUDIO E CALIBRAÇÃO 3D
+• Ouça campos magnéticos por meio do sintetizador em tempo real e calibre em figura de oito (∞).
 
-📁 ARQUIVO ESPACIAL
-• Salve históricos de varredura no seu dispositivo.
+📁 ARQUIVO, COMPARAÇÃO E NUVEM
+• Compare sessões lado a lado, exporte em CSV/JSON e use sincronização opcional via conta Google. 100% sem anúncios."
+"it-IT","FieldTrace: Scanner EMF","Scansiona, ascolta e mappa campi EMF in 2D con diagnostica IA.","Trasforma il tuo smartphone in uno scanner EMF avanzato, sintetizzatore audio in tempo reale, mappatore termico 2D e analizzatore di anomalie IA con FieldTrace!
 
-Baixe o FieldTrace hoje mesmo e explore o mundo magnético invisível!"
-"it-IT","FieldTrace: Scanner EMF","Scansiona, ascolta e mappa i campi EMF in mappe termiche 2D.","Trasforma il tuo smartphone in uno scanner di campi elettromagnetici (EMF) avanzato, sintetizzatore audio in tempo reale e mappatore di calore 2D con FieldTrace!
-
-Che tu stia conducendo indagini paranormali, individuando cavi elettrici nascosti nei muri o misurando le radiazioni degli elettrodomestici, FieldTrace offre una visualizzazione scientifica grazie al magnetometro a 3 assi e al GPS.
+Perfetto per indagini paranormali, individuazione di cavi elettrici nei muri o misurazione delle emissioni domestiche tramite magnetometro a 3 assi e GPS.
 
 =========================================
 ⚡ CARATTERISTICHE PRINCIPALI
 =========================================
 
 🧲 SCANNER E OSCILLOSCOPIO EMF IN TEMPO REALE
-• Lettura della magnitudine magnetica a 3 assi espressa in microtesla (µT).
-• Grafico del segnale dal vivo con indicatore di picco.
+• Letture in microtesla (µT) e milligauss (mG) con blocco del picco e analisi delle armoniche.
+• Avvisi con vibrazione personalizzabili, scansione in background e widget Home.
 
-🗺️ MAPPATORE TERMICO 2D SPAZIALE
-• Registra sessioni con coordinate GPS camminando negli ambienti.
-• Mappe termiche 2D in tempo reale su griglia spaziale.
+🗺️ MAPPATORE TERMICO 2D E RADAR RF
+• Registra sessioni GPS generando mappe di calore 2D in tempo reale con soglia di rumore regolabile.
+• Integra l'indice geomagnetico NOAA Kp e il radar delle antenne RF vicine.
 
-🔊 SONIFICAZIONE AUDIO IN TEMPO REALE
-• Ascolta i campi elettromagnetici tramite il sintetizzatore audio integrato.
+🤖 DIAGNOSTICA ANOMALIE CON IA
+• Analisi contestuale con modalità Eco Lite, motore diagnostico offline e supporto opzionale BYOK.
 
-🎛️ CALIBRAZIONE 3D A FIGURA DI OTTO (∞)
-• Calibrazione interattiva per eliminare le interferenze magnetiche locali.
+🔊 SONIFICAZIONE AUDIO E CALIBRAZIONE 3D
+• Ascolta i campi elettromagnetici tramite sintetizzatore audio e calibra con movimento a otto (∞).
 
-📁 ARCHIVIO LOCALE
-• Salva le sessioni per analisi dettagliate.
+📁 ARCHIVIO, CONFRONTO E CLOUD SYNC
+• Confronta le sessioni affiancate ed esporta in CSV/JSON. Archiviazione locale prioritaria con backup cloud Google opzionale. Senza pubblicità."
+"ko-KR","FieldTrace: EMF 감지기","실시간 EMF 스캔, 사운드화, 2D 히트맵 및 AI 이상 진단.","FieldTrace로 스마트폰을 고성능 전자기장(EMF) 스캐너, 실시간 오디오 신디사이저, 2D 공간 히트맵 매퍼 및 AI 이상 진단 도구로 활용하세요!
 
-Scarica FieldTrace oggi ed esplora l'invisibile mondo magnetico!"
-"ko-KR","FieldTrace: EMF 감지기","실시간 EMF 전자기장 감지, 사운드화 및 2D 히트맵 매핑.","FieldTrace를 사용하여 스마트폰을 고성능 전자기장(EMF) 스캐너, 실시간 오디오 신디사이저, 2D 공간 히트맵 매퍼로 변환하세요!
-
-초자연적 현상 조사부터 벽 속 은폐된 AC 배선 감지, 가전제품 전자기파 측정까지, 스마트폰의 3축 지자기 센서와 GPS를 활용해 과학적인 시각화를 제공합니다.
+초자연적 현상 조사, 벽 속 은폐된 AC 배선 탐지, 가전제품 전자파 측정까지 내장 3축 지자기 센서와 GPS로 정밀하게 시각화합니다.
 
 =========================================
 ⚡ 주요 기능
 =========================================
 
 🧲 실시간 EMF 스캐너 & 오실로스코프
-• 마이크로테슬라(µT) 단위의 3축 자기장 실시간 측정.
-• 피크 홀드 표시기가 포함된 실시간 신호 그래프.
+• 마이크로테슬라(µT) 및 밀리가우스(mG) 단위 3축 실시간 측정, 피크 홀드, 주파수 대역 분석.
+• 맞춤 진동 알림, 백그라운드 스캔 서비스 및 홈 화면 위젯 지원.
 
-🗺️ 2D 공간 히트맵 매핑
-• 공간을 이동하며 GPS 좌표가 포함된 전자기장 데이터 기록.
-• 실시간 2D 공간 열지도(Heatmap) 렌더링.
+🗺️ 2D 히트맵 & 우주 기상/RF 레이더
+• 이동 중 GPS 기반 2D 열지도를 실시간으로 렌더링하며 노이즈 임계값 조절 가능.
+• NOAA 지자기 Kp 지수 및 주변 기지국 RF 레이더 정보 통합.
 
-🔊 실시간 오디오 사운드화 (Sonification)
-• 자기장 변화를 음역대 주파수 변화로 실시간 청취.
+🤖 AI EMF 이상 진단기
+• 자기장 수치·지자기 지수·RF 환경을 종합해 원인을 추론하며, 에코 라이트 모드, 오프라인 룰 엔진, 개인 API 키(BYOK)를 지원합니다.
 
-🎛️ 3D 8자 모양 센서 캘리브레이션
-• 8자 모션 캘리브레이션으로 기기 영점 보정.
+🔊 사운드화 & 3D 8자 캘리브레이션
+• 자기장 세기를 실시간 음정 변화로 청취하고 8자(∞) 모션으로 기기 간섭을 보정합니다.
 
-📁 공간 아카이브 보관함
-• 측정한 로그 세션을 안전하게 저장.
+📁 아카이브 비교 & 클라우드 동기화
+• 세션 나란히 비교, CSV/JSON 내보내기 및 선택적 Google 로그인 클라우드 백업 지원. 광고 없는 로컬 우선 설계."
+"ru-RU","FieldTrace: EMF Сканер","Сканируйте, слушайте и картуйте EMF в 2D с ИИ-диагностикой.","Превратите смартфон в продвинутый сканер электромагнитного поля (EMF), аудиосинтезатор, 2D тепловой картограф и ИИ-диагност аномалий с FieldTrace!
 
-지금 FieldTrace를 다운로드하고 눈에 보이지 않는 전자기 세상을 확인하세요!"
-"ru-RU","FieldTrace: EMF Сканер","Сканируйте, слушайте и картируйте EMF поля в 2D тепловых картах.","Превратите ваш смартфон в продвинутый сканер электромагнитного поля (EMF), синтезатор звука в реальном времени и 2D тепловой картограф с FieldTrace!
-
-Исследуете ли вы паранормальные явления, ищете скрытую проводку в стенах или измеряете излучение бытовых приборов — FieldTrace обеспечивает точную визуализацию с помощью 3-осевого магнитометра и GPS.
+Исследуете ли вы паранормальные явления, ищете скрытую проводку в стенах или измеряете излучение приборов — FieldTrace использует 3-осевой магнитометр и GPS для точной визуализации.
 
 =========================================
 ⚡ КЛЮЧЕВЫЕ ВОЗМОЖНОСТИ
 =========================================
 
-🧲 EMF СКАНИРОВАНИЕ И ОСЦИЛЛОГРАФ
-• Измерение магнитной индукции в микротеслах (µT) по 3 осям.
-• Живой график сигнала с фиксацией пиковых значений.
+🧲 ЖИВОЙ EMF СКАНЕР И ОСЦИЛЛОГРАФ
+• Измерения в микротеслах (µT) и миллигауссах (мГс) с фиксацией пиков и анализом гармоник.
+• Настраиваемая виброиндикация, фоновое сканирование и виджет рабочего стола.
 
-🗺️ 2D ТЕПЛОВАЯ КАРТА ПРОСТРАНСТВА
-• Запись точек с GPS-координатами во время перемещения.
-• Построение 2D тепловых карт в реальном времени.
+🗺️ 2D ТЕПЛОВАЯ КАРТА И RF/КОСМОС-РАДАР
+• Построение 2D тепловых карт по GPS в реальном времени с порогом фильтрации шума.
+• Живой индекс геомагнитной активности NOAA Kp и радар ближайших вышек связи.
 
-🔊 ОЗВУЧИВАНИЕ ПОЛЯ (SONIFICATION)
-• Слушайте изменения электромагнитного поля через аудиосинтезатор.
+🤖 ИИ-ДИАГНОСТИКА АНОМАЛИЙ
+• Контекстный анализ источников поля с режимом Eco Lite, офлайн-движком правил и поддержкой своего ключа (BYOK).
 
-🎛️ 3D КАЛИБРОВКА «ВОСЬМЕРКОЙ» (∞)
-• Устранение локальных магнитных помех смартфона.
+🔊 ОЗВУЧИВАНИЕ ПОЛЯ И 3D КАЛИБРОВКА «ВОСЬМЕРКОЙ» (∞)
+• Аудиосинтезатор меняет тон от силы поля; калибровка убирает помехи корпуса.
 
-📁 ХРАНИЛИЩЕ
-• Сохранение и просмотр записанных сессий.
+📁 АРХИВ, СРАВНЕНИЕ И ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ
+• Сравнение сессий, экспорт в CSV/JSON и опциональная синхронизация через Google. Без рекламы."
+"hi-IN","FieldTrace: EMF स्कैनर","EMF स्कैन करें, सुनें, 2D हीटमैप बनाएं और AI विश्लेषण पाएं।","FieldTrace के साथ अपने स्मार्टफोन को एक उन्नत इलेक्ट्रोमैग्नेटिक फील्ड (EMF) स्कैनर, रियल-टाइम ऑडियो सिंथेसाइज़र, 2D हीटमैप मैपर और AI विसंगति विश्लेषक में बदलें!
 
-Скачайте FieldTrace сегодня и откройте невидимый магнитный мир!"
-"hi-IN","FieldTrace: EMF स्कैनर","EMF चुंबकीय क्षेत्र को स्कैन, सुनें और 2D हीटमैप में मैप करें।","FieldTrace के साथ अपने स्मार्टफोन को एक उन्नत इलेक्ट्रोमैग्नेटिक फील्ड (EMF) स्कैनर, रियल-टाइम ऑडियो सिंथेसाइज़र और 2D हीटमैप मैपर में बदलें!
-
-चाहे आप अलौकिक जांच कर रहे हों, दीवारों में छिपे AC बिजली के तारों का पता लगा रहे हों, या उपकरणों के विकिरण को माप रहे हों, FieldTrace 3-अक्ष मैग्नेटोमीटर और GPS का उपयोग करके सटीक दृश्य प्रदान करता है।
+दीवारों में छिपे बिजली के तार खोजने, घरेलू उपकरणों के विकिरण मापने या अलौकिक जांच के लिए 3-अक्ष मैग्नेटोमीटर और GPS द्वारा वैज्ञानिक स्तर का विश्लेषण प्राप्त करें।
 
 =========================================
 ⚡ मुख्य विशेषताएं
 =========================================
 
 🧲 लाइव EMF स्कैनर और ऑसिलोस्कोप
-• माइक्रोटेसला (µT) में 3-अक्ष चुंबकीय तीव्रता की वास्तविक समय रीडिंग।
-• पीक-होल्ड और फ़्रीक्वेंसी विश्लेषण के साथ लाइव सिग्नल ग्राफ़।
+• माइक्रोटेसला (µT) और मिलीगॉस (mG) में 3-अक्ष रीडिंग, पीक-होल्ड और फ़्रीक्वेंसी विश्लेषण।
+• कस्टम वाइब्रेशन अलर्ट, बैकग्राउंड स्कैनिंग और होम स्क्रीन विजेट।
 
-🗺️ 2D स्थानिय हीटमैप मैपर
-• घूमते समय GPS निर्देशांक के साथ डेटा पॉइंट रिकॉर्ड करें।
-• 2D थर्मल हीटमैप का लाइव निर्माण।
+🗺️ 2D हीटमैप और स्पेस वेदर / RF रडार
+• चलते समय GPS के साथ लाइव 2D थर्मल हीटमैप और शोर सीमा नियंत्रण।
+• NOAA भू-चुंबकीय Kp-इंडेक्स और नजदीकी सेल टावर RF रडार।
 
-🔊 रियल-टाइम ऑडियो ध्वनि रूपांतरण
-• ऑडियो सिंथेसाइज़र के माध्यम से विद्युत चुम्बकीय क्षेत्रों को सुनें।
+🤖 AI EMF विसंगति विश्लेषण
+• इको लाइट मोड, ऑफलाइन नियम इंजन और वैकल्पिक व्यक्तिगत कुंजी (BYOK) के साथ स्मार्ट स्रोत पहचान।
 
-🎛️ 3D 8-आकृति सेंसर अंशांकन
-• स्थानीय हस्तक्षेप को दूर करने के लिए 8-आकृति मोशन टूल।
+🔊 लाइव ऑडियो और 3D (∞) अंशांकन
+• ध्वनि में चुंबकीय उतार-चढ़ाव सुनें और 8-आकृति गति से सटीक कैलिब्रेशन करें।
 
-📁 स्थानीय संग्रह
-• सत्र रिकॉर्ड सहेजें और कभी भी देखें।
+📁 संग्रह, तुलना और क्लाउड सिंक
+• सत्रों की तुलना करें, CSV/JSON निर्यात करें और वैकल्पिक Google साइन-इन बैकअप का उपयोग करें। पूरी तरह विज्ञापन-मुक्त।"
+"ar-SA","FieldTrace: ماسح EMF","امسح، استمع وارسم خرائط حرارية 2D مع تشخيص الذكاء الاصطناعي.","حول هاتفك الذكي إلى ماسح متقدم للمجالات الكهرومغناطيسية (EMF)، ومولد أصوات فوري، ورسام خرائط حرارية ثنائية الأبعاد 2D مع تشخيص بالذكاء الاصطناعي!
 
-आज ही FieldTrace डाउनलोड करें और अदृश्य चुंबकीय दुनिया को देखें!"
-"ar-SA","FieldTrace: ماسح EMF","امسح واستمع وارسم الخرائط الحرارية 2D للمجالات الكهرومغناطيسية.","حول هاتفك الذكي إلى ماسح ضوئي متقدم للمجال الكهرومغناطيسي (EMF)، ومصنع أصوات في الوقت الفعلي، ورسام خرائط حرارية ثلاثية الأبعاد مع FieldTrace!
-
-سواء كنت تقوم بتحقيقات الخوارق، أو تكتشف الأسلاك الكهربائية المخفية في الجدران، أو تقيس إشعاع الأجهزة المنزلية، يوفر FieldTrace رؤية علمية دقيقة باستخدام مقياس المغناطيسية ثلاثي المحاور ونظام GPS.
+سواء لاكتشاف الأسلاك المخفية في الجدران أو قياس إشعاعات الأجهزة أو الأبحاث الميدانية، يوفر FieldTrace قراءات علمية عبر مقياس المغناطيسية ثلاثي المحاور ونظام GPS.
 
 =========================================
 ⚡ الميزات الرئيسية
 =========================================
 
-🧲 ماسح كهرومغناطيسي مباشر ورسام تذبذب
-• قراءة خريطة الشدة المغناطيسية ثلاثية المحاور بوحدة الميكروتيسلا (µT).
-• رسم بياني مباشر للإشارات مع مؤشر ذروة الإشارة.
+🧲 ماسح EMF مباشر وراسم تذبذب
+• قراءة فورية بوحدتي الميكروتيسلا (µT) والمليغاوس (mG) مع مؤشر الذروة وتحليل الترددات.
+• تنبيهات اهتزاز مخصصة، ومسح في الخلفية، وأداة مصغرة للشاشة الرئيسية.
 
-🗺️ رسم الخرائط الحرارية ثلاثية الأبعاد 2D
-• تسجيل الجلسات مع إحداثيات GPS أثناء التنقل في الغرف.
-• إنشاء خرائط حرارية 2D في الوقت الفعلي.
+🗺️ خرائط حرارية 2D ورادار الطقس الفضائي والترددات
+• تسجيل نقاط GPS وإنشاء خرائط حرارية 2D لحظية مع التحكم بحد الضوضاء.
+• مؤشر NOAA Kp للعواصف المغناطيسية ورادار أبراج الاتصالات القريبة.
 
-🔊 تحويل المجالات إلى أصوات (Sonification)
-• الاستماع إلى المجالات الكهرومغناطيسية عبر توليد الترددات الصوتية.
+🤖 تشخيص الشذوذ بالذكاء الاصطناعي
+• تحليل ذكي لمصدر المجال مع وضع Eco Lite ومحرك قواعد محلي دون إنترنت وخيار مفتاحك الخاص (BYOK).
 
-🎛️ معايرة مستشعر الحركة 3D
-• أداة معايرة حركة الرقم ثمانية (∞) لإزالة التداخل المغناطيسي.
+🔊 تحويل صوتي ومعايرة ثلاثية الأبعاد (∞)
+• استمع لتغيرات المجال صوتياً وقم بالمعايرة بحركة رقم ثمانية لإزالة التداخل المعدني.
 
-📁 الأرشيف المحلي
-• حفظ السجلات واستعراضها بسهولة.
+📁 الأرشيف والمقارنة والمزامنة السحابية
+• قارن الجلسات وصدّر التقارير بصيغ CSV/JSON مع مزامنة سحابية اختيارية عبر Google. خالٍ تماماً من الإعلانات."
+"tr-TR","FieldTrace: EMF Tarayıcı","EMF tarayın, dinleyin, 2D ısı haritası ve YZ analizi alın.","FieldTrace ile akıllı telefonunuzu gelişmiş bir Elektromanyetik Alan (EMF) tarayıcısına, gerçek zamanlı ses sentezleyiciye, 2D ısı haritası oluşturucuya ve yapay zeka anomali analizcisine dönüştürün!
 
-حمل FieldTrace اليوم واكتشف العالم المغناطيسي الخفي!"
-"tr-TR","FieldTrace: EMF Tarayıcı","EMF manyetik alanları 2D ısı haritalarında tarayın, duyun ve haritalayın.","FieldTrace ile akıllı telefonunuzu gelişmiş bir Elektromanyetik Alan (EMF) tarayıcısına, gerçek zamanlı ses sentezleyiciye ve 2D ısı haritası oluşturucuya dönüştürün!
-
-İster paranormal incelemeler yapın, ister duvarlardaki gizli AC elektrik kablolarını tespit edin veya cihazların radyasyonunu ölçün; FieldTrace, cihazınızın 3 eksenli manyetometresini ve GPS'ini kullanarak bilimsel düzeyde görselleştirme sunar.
+Duvarlardaki gizli kabloları tespit etmek, cihaz radyasyonunu ölçmek veya saha incelemeleri yapmak için 3 eksenli manyetometre ve GPS kullanır.
 
 =========================================
 ⚡ TEMEL ÖZELLİKLER
 =========================================
 
 🧲 CANLI EMF TARAYICI VE OSİLOSKOP
-• Mikrotesla (µT) cinsinden 3 eksenli manyetik büyüklük okuması.
-• Tepe değer göstergeli canlı sinyal grafiği.
+• Mikrotesla (µT) ve Miligaus (mG) birimlerinde canlı 3 eksen okuma, tepe değeri tutma ve harmonik analiz.
+• Özel titreşim uyarıları, arka plan taraması ve ana ekran widget'ı.
 
-🗺️ 2D MÂKANSAL ISI HARİTASI
-• Mekanlarda yürürken GPS koordinatlı alan verilerini kaydedin.
-• Gerçek zamanlı 2D termal ısı haritaları çizin.
+🗺️ 2D ISI HARİTASI VE RF / UZAY HAVASI RADARI
+• Yürürken GPS etiketli canlı 2D termal haritalar oluşturun ve gürültü eşiğini ayarlayın.
+• Canlı NOAA jeomanyetik Kp indeksi ve yakın baz istasyonu RF radarı.
 
-🔊 GERÇEK ZAMANLI SES SENTEZLEME
-• Elektromanyetik alanları dahili ses sentezleyici ile dinleyin.
+🤖 YAPAY ZEKA ANOMALİ TEŞHİSİ
+• Eco Lite modu, çevrimdışı kural motoru ve isteğe bağlı kişisel API anahtarı (BYOK) desteği.
 
-🎛️ 3D SEKSEN (∞) KALİBRASYONU
-• Yerel manyetik parazitleri sıfırlamak için 8 hareketi kalibrasyonu.
+🔊 SES SENTEZLEME VE 3D KALİBRASYON (∞)
+• Manyetik değişimleri sesle dinleyin ve sekiz hareketiyle yerel paraziti sıfırlayın.
 
-📁 YEREL ARŞİV
-• Taramaları kaydedin ve inceleyin.
+📁 ARŞİV, KARŞILAŞTIRMA VE BULUT EŞİTLEME
+• Oturumları yan yana karşılaştırın, CSV/JSON dışa aktarın ve isteğe bağlı Google bulut yedeği kullanın. %100 reklamsız."
+"nl-NL","FieldTrace: EMF Scanner","Scan, hoor & kaart EMF-velden in 2D met AI-anomalieanalyse.","Transformeer je smartphone in een geavanceerde EMF-scanner, audiosynthesizer, 2D-heatmapper en AI-anomalie-analist met FieldTrace!
 
-FieldTrace'i bugün indirin ve görünmez manyetik dünyayı keşfedin!"
-"nl-NL","FieldTrace: EMF Scanner","Scan, beluister en breng EMF-velden in kaart met 2D-heatmaps.","Transformeer je smartphone in een geavanceerde elektromagnetische veld (EMF) scanner, real-time audiosynthesizer en 2D-heatmapper met FieldTrace!
-
-Of je nu paranormaal onderzoek doet, verborgen wisselstroomkabels in muren opspoort of straling van apparaten meet: FieldTrace biedt wetenschappelijke visualisaties dankzij de 3-assige magnetometer en GPS.
+Geschikt voor het opsporen van verborgen stroomkabels in muren, meten van apparaatstraling of paranormaal veldwerk met je 3-assige magnetometer en GPS.
 
 =========================================
 ⚡ BELANGRIJKSTE FUNCTIES
 =========================================
 
 🧲 LIVE EMF SCANNER & OSCILLOSCOOP
-• Real-time meting van magnetische veldsterkte in microtesla (µT).
-• Live signaalgrafiek met piekwaarde-indicator.
+• Real-time metingen in microtesla (µT) en milligauss (mG) met piekweergave en harmonische analyse.
+• Aanpasbare trillingsmeldingen, achtergrondscan en startschermwidget.
 
-🗺️ 2D RUIMTELIJKE HEATMAPPER
-• Leg GPS-gekoppelde veldsessies vast terwijl je door ruimtes loopt.
-• Genereert real-time 2D thermische heatmaps.
+🗺️ 2D HEATMAPPER & RUIMTEWEER/RF-RADAR
+• Leg GPS-sessies vast op een live 2D-heatmap met instelbare ruisdrempel.
+• Inclusief actuele NOAA geomagnetische Kp-index en nabijgelegen zendmast-radar.
 
-🔊 REAL-TIME AUDIO SONIFICATIE
-• Luister naar elektromagnetische velden via de ingebouwde synthesizer.
+🤖 AI-ANOMALIEDIAGNOSTIEK
+• Contextuele bronanalyse met Eco Lite-modus, offline regel-engine en optionele eigen sleutel (BYOK).
 
-🎛️ 3D FIGUUR-ACHT KALIBRATIE
-• Interactieve kalibratietool om lokale magnetische ruis te neutraliseren.
+🔊 AUDIOSONIFICATIE & 3D-KALIBRATIE (∞)
+• Hoor veranderingen in het magnetisch veld direct en kalibreer met een acht-beweging.
 
-📁 LOKAAL ARCHIEF
-• Bewaar je scans op je apparaat.
+📁 ARCHIEF, VERGELIJKING & CLOUD-SYNC
+• Vergelijk sessies naast elkaar, exporteer naar CSV/JSON en gebruik optionele Google-cloudsynchronisatie. 100% reclamevrij."
+"pl-PL","FieldTrace: Skaner EMF","Skanuj, słuchaj, mapuj pola EMF w 2D i analizuj z AI.","Zmień smartfon w zaawansowany skaner pola elektromagnetycznego (EMF), syntezator dźwięku, mapę cieplną 2D i diagnostykę anomalii AI z FieldTrace!
 
-Download FieldTrace vandaag nog en breng de onzichtbare magnetische wereld in kaart!"
-"pl-PL","FieldTrace: Skaner EMF","Skanuj, słuchaj i mapuj pola EMF na 2D mapach cieplnych.","Zmień swój smartfon w zaawansowany skaner pola elektromagnetycznego (EMF), syntezator dźwięku w czasie rzeczywistym i narzędzie do tworzenia map cieplnych 2D z FieldTrace!
-
-Niezależnie od tego, czy prowadzisz badania zjawisk paranormalnych, wykrywasz ukryte przewody elektryczne w ścianach, czy mierzysz promieniowanie urządzeń, FieldTrace zapewnia wizualizację klasy naukowej z wykorzystaniem 3-osiowego magnetometru i GPS.
+Wykrywaj ukryte przewody w ścianach, mierz promieniowanie urządzeń lub prowadź badania terenowe za pomocą 3-osiowego magnetometru i GPS.
 
 =========================================
 ⚡ GŁÓWNE FUNKCJE
 =========================================
 
 🧲 SKANER EMF I OSCYLOSKOP NA ŻYWO
-• Odczyt natężenia pola w mikroteslach (µT) w 3 osiach.
-• Wykres sygnału na żywo z wskaźnikiem wartości szczytowych.
+• Odczyt w mikroteslach (µT) i miligausach (mG) ze wskazaniem szczytowym i analizą harmoniczną.
+• Własne alerty wibracyjne, skanowanie w tle oraz widżet ekranu głównego.
 
-🗺️ TWÓRCA MAP CIEPLNYCH 2D
-• Rejestruj punkty z współrzędnymi GPS podczas przemieszczania się.
-• Generowanie map cieplnych 2D w czasie rzeczywistym.
+🗺️ MAPA CIEPLNA 2D I RADAR RF / NOAA
+• Twórz mapy cieplne 2D z GPS w czasie rzeczywistym z regulacją progu szumów.
+• Podgląd indeksu geomagnetycznego NOAA Kp oraz pobliskich nadajników RF.
 
-🔊 SONIFIKACJA DŹWIĘKOWA W CZASIE RZECZYWISTYM
-• Słuchaj zmian pola elektromagnetycznego dzięki syntezatorowi dźwięku.
+🤖 DIAGNOSTYKA ANOMALII AI
+• Inteligentna analiza źródła z trybem Eco Lite, silnikiem offline i opcjonalnym kluczem BYOK.
 
-🎛️ KALIBRACJA 3D W KSZTAŁCIE ÓSEMKI (∞)
-• Narzędzie do usuwania lokalnych zakłóceń magnetycznych.
+🔊 SONIFIKACJA I KALIBRACJA 3D (∞)
+• Słuchaj zmian pola magnetycznego i usuń zakłócenia ruchem ósemkowym.
 
-📁 ARCHIWUM
-• Zapisuj i przeglądaj swoje sesje.
+📁 ARCHIWUM, PORÓWNANIE I CHMURA
+• Porównuj sesje, eksportuj CSV/JSON i korzystaj z opcjonalnej synchronizacji Google. W 100% bez reklam."
+"sv-SE","FieldTrace: EMF Scanner","Skanna, lyssna, 2D-värmekartor & AI-analys av EMF-fält.","Förvandla din smartphone till en avancerad EMF-scanner, ljudsynthesizer, 2D-värmekartläggare och AI-anomalidiagnostiker med FieldTrace!
 
-Pobierz FieldTrace już dziś i odkryj niewidzialny świat magnetyczny!"
-"sv-SE","FieldTrace: EMF Scanner","Skanna, lyssna och kartlägg EMF-fält med 2D-värmekartor.","Förvandla din smartphone till en avancerad elektromagnetisk fältscanner (EMF), ljudsynthesizer i realtid och 2D-värmekartläggare med FieldTrace!
-
-Oavsett om du utför paranormala undersökningar, lokaliserar dolda elledningar i väggar eller mäter strålning från apparater, ger FieldTrace vetenskapliga visualiseringar med hjälp av enhetens 3-axliga magnetometer och GPS.
+Perfekt för att hitta dolda elledningar i väggar, mäta strålning från elektronik eller fältundersökningar med 3-axlig magnetometer och GPS.
 
 =========================================
 ⚡ HUVUDFUNKTIONER
 =========================================
 
 🧲 LIVE EMF SCANNER & OSCILLOSKOP
-• Realtidsmätning av magnetisk fältstyrka i mikrotesla (µT).
-• Livediagram med toppvärdesindikator.
+• Mätning i realtid i mikrotesla (µT) och milligauss (mG) med toppvärde och frekvensanalys.
+• Anpassade vibrationslarm, bakgrundsskanning och hemskärmswidget.
 
-🗺️ 2D SPATIAL VÄRMEKARTA
-• Spela in GPS-taggade mätsessioner när du går genom rum.
-• Genererar 2D-värmekartor i realtid.
+🗺️ 2D VÄRMEKARTA & RF/RYMDVÄDERRADAR
+• Spela in GPS-taggade mätningar till 2D-värmekartor i realtid.
+• Live NOAA geomagnetiskt Kp-index och radar för närliggande mobilmaster.
 
-🔊 REALTIDS LJUDSONIFIERING
-• Lyssna på elektromagnetiska fält via den inbyggda ljudsynthesizern.
+🤖 AI-ANOMALIDIAGNOSTIK
+• Kontexthämtad analys med Eco Lite-läge, offline-regelmotor och valfri egen API-nyckel (BYOK).
 
-🎛️ 3D FIGUR-ÅTTA KALIBRERING
-• Interaktivt verktyg för att nollställa lokala magnetiska störningar.
+🔊 LJUDSONIFIERING & 3D-KALIBRERING (∞)
+• Hör magnetfält i realtid och nollställ lokala störningar med åtta-rörelse.
 
-📁 LOKALT ARKIV
-• Spara och granska dina mätningar.
+📁 ARKIV, JÄMFÖRELSE & MOLNSYNK
+• Jämför sessioner sida vid sida, exportera CSV/JSON och använd valfri Google-synk. 100% reklamfri."
+"th-TH","FieldTrace: ตรวจจับ EMF","สแกน ฟังเสียง สร้างแผนที่ 2D และวิเคราะห์ความผิดปกติ EMF ด้วย AI","เปลี่ยนสมาร์ทโฟนของคุณให้เป็นเครื่องตรวจจับสนามแม่เหล็กไฟฟ้า (EMF) ตัวสังเคราะห์เสียง แผนที่ความร้อน 2D และระบบวิเคราะห์ความผิดปกติด้วย AI กับ FieldTrace!
 
-Ladda ner FieldTrace idag och upptäck den osynliga magnetiska världen!"
-"th-TH","FieldTrace: ตรวจจับ EMF","ตรวจจับ ฟังเสียง และสร้างแผนที่ความร้อน 2D ของสนามแม่เหล็ก EMF","เปลี่ยนสมาร์ทโฟนของคุณให้เป็นเครื่องตรวจจับสนามแม่เหล็กไฟฟ้า (EMF) ขั้นสูง ตัวสังเคราะห์เสียงเรียลไทม์ และเครื่องสร้างแผนที่ความร้อน 2D ด้วย FieldTrace!
-
-ไม่ว่าคุณจะทำการสำรวจสิ่งลี้ลับ ตรวจหาสายไฟ AC ที่ซ่อนอยู่ตามผนัง หรือวัดการแผ่รังสีของเครื่องใช้ไฟฟ้า FieldTrace ให้การแสดงผลระดับวิทยาศาสตร์โดยใช้เข็มทิศแม่เหล็ก 3 แกนและ GPS ในเครื่อง
+เหมาะสำหรับค้นหาสายไฟที่ซ่อนในผนัง วัดคลื่นจากเครื่องใช้ไฟฟ้า หรือสำรวจภาคสนามด้วยเซนเซอร์แม่เหล็ก 3 แกนและ GPS ในเครื่อง
 
 =========================================
 ⚡ คุณสมบัติหลัก
 =========================================
 
 🧲 เครื่องตรวจจับ EMF & ออสซิลโลสโคปสด
-• อ่านค่าความเข้มสนามแม่เหล็ก 3 แกนแบบเรียลไทม์ในหน่วยไมโครเทสลา (µT)
-• กราฟสัญญาณสดพร้อมตัวระบุค่าสูงสุด
+• อ่านค่าแบบเรียลไทม์ทั้งหน่วย µT และ mG พร้อมตัวระบุค่าสูงสุดและการวิเคราะห์ความถี่
+• แจ้งเตือนการสั่นแบบกำหนดเอง การสแกนเบื้องหลัง และวิดเจ็ตหน้าจอหลัก
 
-🗺️ แผนที่ความร้อน 2D แบบเรียลไทม์
-• บันทึกเซสชันพร้อมพิกัด GPS ขณะเดินสำรวจสถานที่
-• แสดงแผนที่ความร้อน 2D บนตารางพิกัด
+🗺️ แผนที่ความร้อน 2D & เรดาร์สภาพอวกาศ/RF
+• บันทึกพิกัด GPS สร้างแผนที่ความร้อน 2D สด พร้อมปรับระดับสัญญาณรบกวนได้
+• แสดงค่าดัชนีพายุแม่เหล็กโลก NOAA Kp และเรดาร์เสาสัญญาณ RF ใกล้เคียง
 
-🔊 การแปลงสนามแม่เหล็กเป็นเสียง (Sonification)
-• ฟังการเปลี่ยนแปลงของสนามแม่เหล็กไฟฟ้าผ่านตัวสังเคราะห์เสียงสด
+🤖 ระบบวิเคราะห์ความผิดปกติ EMF ด้วย AI
+• วิเคราะห์สาเหตุของสนามแม่เหล็ก รองรับโหมดประหยัด Eco Lite ระบบวิเคราะห์ออฟไลน์ และคีย์ส่วนตัว (BYOK)
 
-🎛️ การปรับเทียบเซนเซอร์รูปเลข 8 (∞)
-• เครื่องมือปรับเทียบ 3D เพื่อขจัดสัญญาณรบกวนแม่เหล็กในท้องถิ่น
+🔊 แปลงสัญญาณเป็นเสียง & ปรับเทียบ 3D รูปเลข 8 (∞)
+• ฟังเสียงการเปลี่ยนแปลงของสนามแม่เหล็กและปรับค่าความแม่นยำด้วยการขยับรูปเลข 8
 
-📁 คลังเก็บข้อมูล
-• บันทึกประวัติการสแกนไว้ดูย้อนหลัง
+📁 คลังข้อมูล เปรียบเทียบ และซิงค์คลาวด์
+• เปรียบเทียบข้อมูลย้อนหลัง ส่งออก CSV/JSON และสำรองข้อมูลผ่าน Google ได้ตามต้องการ ไม่มีโฆษณา"
+"vi-VN","FieldTrace: Máy Quét EMF","Quét, nghe, vẽ bản đồ nhiệt 2D & chẩn đoán EMF bằng AI.","Biến điện thoại của bạn thành máy quét từ trường điện từ (EMF), bộ tổng hợp âm thanh, công cụ vẽ bản đồ nhiệt 2D và chẩn đoán bất thường bằng AI với FieldTrace!
 
-ดาวน์โหลด FieldTrace วันนี้เพื่อเปิดมุมมองใหม่สู่โลกแม่เหล็กที่มองไม่เห็น!"
-"vi-VN","FieldTrace: Máy Quét EMF","Quét, nghe và vẽ bản đồ nhiệt 2D cho từ trường EMF và bất thường.","Biến điện thoại thông minh của bạn thành máy quét từ trường điện từ (EMF) tiên tiến, bộ tổng hợp âm thanh thời gian thực và công cụ vẽ bản đồ nhiệt 2D với FieldTrace!
-
-Cho dù bạn đang thực hiện các cuộc điều tra hiện tượng siêu nhiên, phát hiện dây điện AC ẩn trong tường hay đo bức xạ từ trường của thiết bị gia dụng, FieldTrace cung cấp khả năng trực quan hóa cấp độ khoa học dựa trên cảm biến từ kế 3 trục và GPS.
+Phù hợp để dò dây điện ẩn trong tường, đo bức xạ thiết bị gia dụng hoặc khảo sát thực địa nhờ cảm biến từ kế 3 trục và GPS tích hợp.
 
 =========================================
 ⚡ TÍNH NĂNG CHÍNH
 =========================================
 
 🧲 MÁY QUÉT & DAO ĐỘNG KÝ EMF TRỰC TIẾP
-• Đọc cường độ từ trường 3 trục theo thời gian thực tính bằng Microtesla (µT).
-• Biểu đồ tín hiệu trực tiếp với chỉ báo giữ đỉnh và phân tích dải tần số.
+• Đo 3 trục theo thời gian thực với đơn vị Microtesla (µT) & Milligauss (mG), giữ đỉnh và phân tích dải tần.
+• Tùy chỉnh rung cảnh báo, quét chạy nền và tiện ích (widget) màn hình chính.
 
-🗺️ BẢN ĐỒ NHIỆT KHÔNG GIAN 2D
-• Ghi lại các phiên quét đính kèm tọa độ GPS khi bạn di chuyển trong phòng hoặc ngoài trời.
-• Hiển thị bản đồ nhiệt 2D thời gian thực trên lưới tọa độ.
+🗺️ BẢN ĐỒ NHIỆT 2D & RADAR THỜI TIẾT KHÔNG GIAN / RF
+• Ghi tọa độ GPS tạo bản đồ nhiệt 2D trực tiếp với thanh lọc ngưỡng nhiễu.
+• Tích hợp chỉ số địa từ NOAA Kp trực tiếp và radar trạm phát sóng RF lân cận.
 
-🔊 CHUYỂN ĐỔI TỪ TRƯỜNG THÀNH ÂM THANH (SONIFICATION)
-• Lắng nghe biến thiên từ trường thông qua bộ tổng hợp âm thanh tần số thời gian thực.
+🤖 CHẨN ĐOÁN BẤT THƯỜNG EMF BẰNG AI
+• Phân tích nguyên nhân từ trường thông minh với chế độ Eco Lite, bộ quy tắc ngoại tuyến và tùy chọn khóa API cá nhân (BYOK).
 
-🎛️ HIỆU CHỈNH CẢM BIẾN HÌNH SỐ 8 (∞) 3D
-• Công cụ hiệu chỉnh chuyển động hình số 8 để loại bỏ nhiễu từ tính cục bộ.
+🔊 CHUYỂN ĐỔI ÂM THANH & HIỆU CHỈNH 3D SỐ 8 (∞)
+• Nghe biến thiên từ trường theo thời gian thực và hiệu chỉnh chuyển động số 8 loại bỏ nhiễu cục bộ.
 
-📁 KHO LƯU TRỮ
-• Lưu lịch sử quét trực tiếp trên thiết bị của bạn.
+📁 LƯU TRỮ, SO SÁNH & ĐỒNG BỘ ĐÁM MÂY
+• So sánh các phiên đo song song, xuất file CSV/JSON và đồng bộ đám mây tùy chọn qua Google. 100% không quảng cáo."
+"id-ID","FieldTrace: Pemindai EMF","Pindai, dengarkan, peta panas 2D & diagnosis anomali AI.","Ubah smartphone Anda menjadi pemindai EMF canggih, sintetis audio real-time, pemeta peta panas 2D, dan penganalisis anomali AI dengan FieldTrace!
 
-Tải xuống FieldTrace ngay hôm nay để khám phá thế giới từ trường vô hình quanh bạn!"
-"id-ID","FieldTrace: Pemindai EMF","Pindai, dengarkan & petakan medan EMF dalam peta panas 2D.","Ubah smartphone Anda menjadi pemindai Medan Elektromagnetik (EMF) canggih, sintetis suara real-time, dan pemeta peta panas 2D dengan FieldTrace!
-
-Baik Anda melakukan investigasi paranormal, mendeteksi kabel listrik AC tersembunyi di dinding, atau mengukur radiasi alat rumah tangga, FieldTrace memberikan visualisasi kelas sains memanfaatkan magnetometer 3-sumbu dan GPS perangkat Anda.
+Ideal untuk mendeteksi kabel listrik tersembunyi di dinding, mengukur radiasi perangkat rumah tangga, atau survei lapangan dengan magnetometer 3-sumbu dan GPS.
 
 =========================================
 ⚡ FITUR UTAMA
 =========================================
 
 🧲 PEMINDAI & OSILOSKOP EMF LANGSUNG
-• Pembacaan magnitudo magnetik 3-sumbu real-time dalam Microtesla (µT).
-• Grafik sinyal langsung dengan indikator nilai puncak.
+• Pembacaan real-time dalam Microtesla (µT) dan Milligauss (mG) dengan penahan puncak & analisis harmonik.
+• Peringatan getaran kustom, pemindaian latar belakang, serta widget layar beranda.
 
-🗺️ PEMETA PETA PANAS SPASIAL 2D
-• Rekam sesi pemindaian berlabel koordinat GPS saat berjalan di ruangan.
-• Menampilkan peta panas 2D real-time di atas kisi koordinat.
+🗺️ PETA PANAS 2D & RADAR CUACA ANTARIKSA/RF
+• Rekam sesi berbasis GPS ke dalam peta panas 2D langsung dengan ambang batas noise.
+• Dilengkapi indeks geomagnetik NOAA Kp langsung dan radar menara RF terdekat.
 
-🔊 SONIFIKASI AUDIO REAL-TIME
-• Dengarkan medan elektromagnetik melalui sintetis frekuensi audio langsung.
+🤖 DIAGNOSIS ANOMALI EMF BERBASIS AI
+• Analisis sumber medan cerdas dengan mode Eco Lite, mesin aturan offline, dan opsi kunci pribadi (BYOK).
 
-🎛️ KALIBRASI SENSOR ANGKA 8 (∞) 3D
-• Alat kalibrasi gerakan angka delapan untuk menghilangkan interferensi magnetik lokal.
+🔊 SONIFIKASI AUDIO & KALIBRASI 3D (∞)
+• Dengarkan perubahan medan magnet secara langsung dan kalibrasi dengan gerakan angka 8.
 
-📁 ARSIP LOKAL
-• Simpan riwayat pemindaian Anda.
+📁 ARSIP, BANDINGKAN & SINKRONISASI CLOUD
+• Bandingkan sesi berdampingan, ekspor CSV/JSON, serta cadangan cloud opsional via Google. Bebas iklan sepenuhnya."
+"uk-UA","FieldTrace: EMF Сканер","Скануйте, слухайте та картуйте EMF у 2D з ШІ-діагностикою.","Перетворіть смартфон на передовий сканер електромагнітного поля (EMF), аудіосинтезатор, 2D тепловий картограф і ШІ-діагност аномалій із FieldTrace!
 
-Unduh FieldTrace hari ini dan jelajahi dunia magnetik yang tak terlihat!"
-"uk-UA","FieldTrace: EMF Сканер","Скануйте, слухайте та картуйте поля EMF у 2D теплових картах.","Перетворіть свій смартфон на просунутий сканер електромагнітного поля (EMF), звуковий синтезатор у реальному часі та картограф 2D теплових карт із FieldTrace!
-
-Незалежно від того, чи проводите ви паранормальні дослідження, шукаєте приховану електропроводку в стінах або вимірюєте випромінювання побутових приладів — FieldTrace забезпечує наукову візуалізацію завдяки 3-осьовому магнітометру та GPS.
+Шукаєте приховану проводку в стінах, вимірюєте випромінювання приладів чи проводите польові дослідження — FieldTrace використовує 3-осьовий магнітометр і GPS для точної візуалізації.
 
 =========================================
 ⚡ ОСНОВНІ МОЖЛИВОСТІ
 =========================================
 
-🧲 EMF СКАНИРОВАНИЕ И ОСЦИЛЛОГРАФ
-• Вимірювання магнітної індукції в мікротеслах (µT) по 3 осях у реальному часі.
-• Живий графік сигналу з фіксацією пікових значень.
+🧲 EMF СКАНЕР ТА ОСЦИЛОГРАФ НАЖИВО
+• Вимірювання в мікротеслах (µT) і мілігаусах (mG) з фіксацією піків та аналізом гармонік.
+• Налаштування вібросповіщень, фонове сканування та віджет головного екрана.
 
-🗺️ 2D ТЕПЛОВА КАРТА ПРОСТОРУ
-• Запис точок із GPS-координатами під час переміщення приміщеннями.
-• Побудова 2D теплових карт у реальному часі.
+🗺️ 2D ТЕПЛОВА КАРТА ТА RF/КОСМОС-РАДАР
+• Побудова 2D теплових карт за GPS у реальному часі з фільтрацією шуму.
+• Живий геомагнітний індекс NOAA Kp і радар найближчих веж зв'язку.
 
-🔊 ОЗВУЧЕННЯ ПОЛЯ (SONIFICATION)
-• Слухайте зміни електромагнітного поля через аудіосинтезатор.
+🤖 ШІ-ДІАГНОСТИКА АНОМАЛІЙ
+• Розумний аналіз джерел поля з режимом Eco Lite, офлайн-рушієм правил і підтримкою власного ключа (BYOK).
 
-🎛️ 3D КАЛІБРУВАННЯ «ВІСІМКОЮ» (∞)
-• Усунення локальних магнітних перешкод смартфона.
+🔊 ОЗВУЧЕННЯ ПОЛЯ ТА 3D КАЛІБРУВАННЯ (∞)
+• Аудіосинтезатор передає силу поля; калібрування «вісімкою» усуває локальні перешкоди.
 
-📁 ЛОКАЛЬНИЙ АРХІВ
-• Збереження та перегляд сесій.
+📁 АРХІВ, ПОРІВНЯННЯ ТА ХМАРНА СИНХРОНІЗАЦІЯ
+• Порівнюйте сесії поруч, експортуйте CSV/JSON та використовуйте опційну синхронізацію Google. Без реклами."
+"zh-TW","FieldTrace: EMF電磁場掃描儀","即時掃描、聲音化、2D熱力圖與AI電磁異常診斷。","使用 FieldTrace 將您的智慧型手機變成集即時電磁場 (EMF) 掃描儀、音訊合成器、2D 空間熱圖繪製工具和 AI 異常診斷於一身的測量儀器！
 
-Завантажте FieldTrace сьогодні та відкрийте невидимий магнітний світ!"
-"zh-TW","FieldTrace: EMF電磁場掃描儀","實時檢測、聲音化與2D熱力圖繪製電磁場(EMF)與異常。","使用 FieldTrace 將您的智慧型手機變成先進的電磁場 (EMF) 掃描儀、實時音訊合成器和 2D 空間熱圖繪製工具！
-
-無論是用於超自然現象調查、檢測牆內隱藏的交流電線，還是測量家用電器的電磁輻射，FieldTrace 都能通過利用設備的 3 軸地磁傳感器和 GPS 提供科學級的磁場可視化。
+無論用於異常現象調查、探測牆內隱藏交流電線、檢測家電輻射或監測地磁暴，FieldTrace 都能透過內建 3 軸磁力計與 GPS 提供精準視覺化分析。
 
 =========================================
 ⚡ 核心功能
 =========================================
 
-🧲 實時 EMF 掃描儀與示波器
-• 以微特斯拉 (µT) 為單位實時讀取 3 軸磁場強度。
-• 帶有峰值保持與頻率分析的實時訊號圖表。
+🧲 即時 EMF 掃描與示波器
+• 支援微特斯拉 (µT) 與毫高斯 (mG) 雙單位 3 軸即時讀數，附峰值保持與諧波頻率分析。
+• 支援自訂震動警報、背景掃描服務與桌面小工具。
 
-🗺️ 2D 空間熱圖繪製
-• 在行走時記錄帶有 GPS 坐標的磁場數據點。
-• 在坐標網格上實時生成 2D 空間熱圖。
+🗺️ 2D 空間熱圖與太空天氣/射頻雷達
+• 行走即可生成帶 GPS 座標的即時 2D 空間熱圖，支援雜訊閾值與模糊半徑調整。
+• 整合 NOAA 即時地磁 Kp 指數與鄰近基地台射頻雷達。
 
-🔊 實時聲音化 (Sonification)
-• 通過內置音訊合成器將電磁場強度轉化為實時聲音音調。
+🤖 AI 電磁異常診斷
+• 結合磁場數據、地磁指數與射頻環境提供來源判斷，支援節能輕量模式、離線規則引擎與自備金鑰 (BYOK)。
 
-🎛️ 3D 8字形傳感器校準
-• 通過 8 字形搖晃動作消除手機本地磁場干擾。
+🔊 即時聲音化與 3D 8字校準
+• 將磁場波動轉為音調變化，配合 8 字形 (∞) 校準消除裝置干擾。
 
-📁 空間檔案庫
-• 保存測量記錄並隨時回顧。
+📁 檔案比較與雲端同步
+• 支援歷史記錄並列比較、CSV/JSON 匯出及可選 Google 登入雲端備份。全程無廣告。"
+"ms-MY","FieldTrace: Pengimbas EMF","Imbas, dengar, peta haba 2D & diagnosis anomali AI.","Tukarkan telefon pintar anda menjadi pengimbas EMF termaju, penyintesis audio masa nyata, pemeta haba 2D dan penganalisis anomali AI dengan FieldTrace!
 
-立即下載 FieldTrace，探索身邊不可見的電磁世界！"
-"ms-MY","FieldTrace: Pengimbas EMF","Imbas, dengar & petakan medan EMF dalam peta haba 2D.","Tukarkan telefon pintar anda menjadi pengimbas Medan Elektromagnet (EMF) termaju, penyintesis audio masa nyata dan pemeta haba 2D dengan FieldTrace!
-
-Sama ada anda menjalankan penyiasatan paranormal, mengesan pendawaian elektrik tersembunyi di dalam dinding, atau mengukur radiasi perkakas rumah, FieldTrace menyampaikan visualisasi tahap sains menggunakan magnetometer 3-paksi dan GPS peranti anda.
+Sesuai untuk mengesan pendawaian elektrik tersembunyi di dalam dinding, mengukur radiasi perkakas rumah atau tinjauan lapangan menggunakan magnetometer 3-paksi dan GPS.
 
 =========================================
 ⚡ CIRI-CIRI UTAMA
 =========================================
 
 🧲 PENGIMBAS & OSILOSKOP EMF LANGSUNG
-• Bacaan magnitud magnetik 3-paksi masa nyata dalam Microtesla (µT).
-• Graf isyarat langsung dengan penunjuk nilai puncak.
+• Bacaan masa nyata dalam Mikrotesla (µT) dan Miligauss (mG) dengan penunjuk puncak & analisis harmonik.
+• Amaran getaran tersuai, pengimbasan latar belakang dan widget skrin utama.
 
-🗺️ PEMETA PETA HABA SPASIAL 2D
-• Rakam sesi medan berlabel koordinat GPS semasa berjalan.
-• Memaparkan peta haba 2D masa nyata pada grid koordinat.
+🗺️ PETA HABA 2D & RADAR CUACA ANGKASA/RF
+• Rakam sesi berlabel GPS ke peta haba 2D secara langsung dengan kawalan ambang hingar.
+• Termasuk indeks geomagnet NOAA Kp langsung dan radar menara RF berhampiran.
 
-🔊 SONIFIKASI AUDIO MASA NYATA
-• Dengar medan elektromagnet melalui penyintesis frekuensi audio langsung.
+🤖 DIAGNOSIS ANOMALI EMF AI
+• Analisis sumber medan pintar dengan mod Eco Lite, enjin peraturan luar talian dan pilihan kunci peribadi (BYOK).
 
-🎛️ KALIBRASI SENSOR ANGKA 8 (∞) 3D
-• Alat kalibrasi gerakan angka lapan untuk menghapuskan gangguan magnetik tempatan.
+🔊 SONIFIKASI AUDIO & KALIBRASI 3D (∞)
+• Dengar perubahan medan magnet secara langsung dan kalibrasi dengan gerakan angka 8.
 
-📁 ARSIP TEMPATAN
-• Simpan sejarah imbasan anda pada peranti.
+📁 ARSIP, BANDING & SINKRONISASI AWAN
+• Bandingkan sesi bersebelahan, eksport CSV/JSON serta sandaran awan Google pilihan. Bebas iklan sepenuhnya."
+"cs-CZ","FieldTrace: EMF Skener","Skenujte, poslouchejte, 2D mapy a AI diagnostika EMF polí.","Proměňte svůj smartphone v pokročilý EMF skener, zvukový syntetizátor v reálném čase, 2D mapovač teplotních map a AI diagnostiku anomálií s FieldTrace!
 
-Muat turun FieldTrace hari ini dan terokai dunia magnetik yang tidak kelihatan!"
-"cs-CZ","FieldTrace: EMF Skener","Skenujte, poslouchejte a mapujte EMF pole v 2D teplotních mapách.","Proměňte svůj smartphone v pokročilý skener elektromagnetického pole (EMF), zvukový syntetizér v reálném čase a 2D mapovač teplotních map s FieldTrace!
-
-Ať už provádíte paranormální výzkum, zjišťujete skryté elektrické vedení ve zdech nebo měříte vyzařování spotřebičů, FieldTrace poskytuje vědeckou vizualizaci pomocí 3osého magnetometru a GPS.
+Ideální pro hledání skrytých rozvodů ve zdech, měření vyzařování spotřebičů i terénní výzkum pomocí 3osého magnetometru a GPS.
 
 =========================================
 ⚡ HLAVNÍ FUNKCE
 =========================================
 
 🧲 ŽIVÝ EMF SKENER A OSCILOSKOP
-• Měření magnetické indukce v mikroteslách (µT) ve 3 osách.
-• Živý graf signálu s indikátorem špičkových hodnot.
+• Měření v mikroteslách (µT) a miligaussech (mG) s indikátorem špiček a harmonickou analýzou.
+• Vlastní vibrační upozornění, měření na pozadí a widget na plochu.
 
-🗺️ 2D PROSTOROVÁ TEPLOTNÍ MAPA
-• Záznam bodů s GPS souřadnicemi při průchodu prostorem.
-• Vytváření 2D teplotních map v reálném čase.
+🗺️ 2D TEPLOTNÍ MAPA A RADAR NOAA / RF
+• Živé 2D teplotní mapy s GPS souřadnicemi a nastavitelným prahem šumu.
+• Aktuální geomagnetický index NOAA Kp a radar okolních vysílačů RF.
 
-🔊 ZVUKOVÁ SONIFIKACE V REÁLNÉM ČASE
-• Poslouchejte změny elektromagnetického pole prostřednictvím syntetizéru.
+🤖 AI DIAGNOSTIKA ANOMÁLIÍ
+• Chytrá analýza původu pole s režimem Eco Lite, offline pravidly a volitelným vlastním klíčem (BYOK).
 
-🎛️ 3D KALIBRACE OSMIČKOU (∞)
-• Nástroj pro odstranění lokálního magnetického rušení.
+🔊 SONIFIKACE A 3D KALIBRACE (∞)
+• Poslouchejte změny pole a odstraňte lokální rušení pohybem do osmičky.
 
-📁 LOKÁLNÍ ARCHIV
-• Ukládejte a prohlížejte své relace.
+📁 ARCHIV, POROVNÁNÍ A CLOUD
+• Porovnání měření vedle sebe, export CSV/JSON a volitelná synchronizace přes Google. Zcela bez reklam."
+"hu-HU","FieldTrace: EMF Szkenner","Mérje, hallgassa, 2D hőtérképen és AI elemzéssel az EMF-et.","Alakítsa okostelefonját fejlett EMF-szkennerré, valós idejű hangszintetizátorrá, 2D hőtérkép-készítővé és AI anomália-elemzővé a FieldTrace segítségével!
 
-Stáhněte si FieldTrace ještě dnes a objevte neviditelný magnetický svět!"
-"hu-HU","FieldTrace: EMF Szkenner","Mérje, hallgassa és térképezze fel az EMF mezőket 2D hőtérképen.","Alakítsa okostelefonját fejlett elektromágneses mező (EMF) szkennerré, valós idejű hangszintetizátorrá és 2D hőtérkép-készítővé a FieldTrace segítségével!
-
-Legyen szó paranormális kutatásról, falban lévő rejtett elektromos vezetékek kereséséről vagy háztartási gépek sugárzásának méréséről, a FieldTrace tudományos szintű vizualizációt biztosít a 3 tengelyes magnetométer és a GPS segítségével.
+Ideális rejtett falvezetékek keresésére, háztartási gépek sugárzásának mérésére vagy terepmunkára a 3 tengelyes magnetométerrel és GPS-szel.
 
 =========================================
 ⚡ FŐBB JELLEMZŐK
 =========================================
 
 🧲 ÉLŐ EMF SZKENNER ÉS OSZCILLOSZKÓP
-• 3 tengelyes mágneses térerősség mérése mikrotetlában (µT).
-• Élő jelgrafikon csúcsérték-kijelzővel.
+• Valós idejű mérés mikroteslában (µT) és milligaussban (mG) csúcsérték-tartással és harmonikus elemzéssel.
+• Egyedi rezgésriasztások, háttérmérés és kezdőképernyő widget.
 
-🗺️ 2D TÉRBELLIS HŐTÉRKÉP
-• GPS-koordinátákkal ellátott mérések rögzítése séta közben.
-• Valós idejű 2D hőtérképek megjelenítése.
+🗺️ 2D HŐTÉRKÉP ÉS ŰRIDŐJÁRÁS / RF RADAR
+• Valós idejű 2D hőtérképek GPS-koordinátákkal és állítható zajszintküszöbbel.
+• Élő NOAA geomágneses Kp-index és közeli RF adótorony radar.
 
-🔊 VALÓS IDEJŰ HANGZÁS (SONIFICATION)
-• Hallgassa az elektromágneses mezők változását a hangszintetizátoron keresztül.
+🤖 AI ANOMÁLIA-DIAGNOSZTIKA
+• Intelligens forráselemzés Eco Lite móddal, offline szabálymotorral és opcionális saját kulccsal (BYOK).
 
-🎛️ 3D NYOLCAS KALIBRÁCIÓ (∞)
-• Interaktív kalibrációs eszköz a helyi mágneses interferencia kiszűrésére.
+🔊 HANGZÁS ÉS 3D NYOLCAS KALIBRÁCIÓ (∞)
+• Hallgassa a mágneses tér változását és szűrje ki a helyi zavarokat nyolcas mozdulattal.
 
-📁 HELYI ARCHÍVUM
-• Mentse el és tekintse át korábbi méréseit.
+📁 ARCHÍVUM, ÖSSZEHASONLÍTÁS ÉS FELHŐ
+• Mérések összehasonlítása egymás mellett, CSV/JSON export és opcionális Google felhőszinkron. Reklámmentes."
+"ro-RO","FieldTrace: Scanner EMF","Scanați, ascultați, hărți 2D și diagnoză AI pentru câmpuri EMF.","Transformați-vă smartphone-ul într-un scanner EMF avansat, sintetizator audio, generator de hărți termice 2D și analizor de anomalii AI cu FieldTrace!
 
-Töltse le a FieldTrace-t még ma, és fedezze fel a láthatatlan mágneses világot!"
-"ro-RO","FieldTrace: Scanner EMF","Scanați, ascultați și hartați câmpurile EMF în hărți termice 2D.","Transformați-vă smartphone-ul într-un scanner avansat de câmp electromagnetic (EMF), sintetizator audio în timp real și generator de hărți termice 2D cu FieldTrace!
-
-Fie că efectuați investigații paranormale, detectați cabluri electrice ascunse în pereți sau măsurați radiațiile electrocasnicelor, FieldTrace oferă vizualizări de nivel științific utilizând magnetometrul cu 3 axe și GPS-ul dispozitivului.
+Ideal pentru detectarea cablurilor ascunse în pereți, măsurarea radiațiilor aparatelor sau cercetări de teren cu magnetometrul pe 3 axe și GPS.
 
 =========================================
 ⚡ CARACTERISTICI PRINCIPALE
 =========================================
 
 🧲 SCANNER ȘI OSCILOSCOP EMF ÎN DIRECT
-• Măsurarea magnitudinii magnetice pe 3 axe în microtesla (µT).
-• Grafic de semnal în direct cu indicator de vârf.
+• Citiri în microtesla (µT) și miligauss (mG) cu reținere vârf și analiză armonică.
+• Alerte tactile personalizate, scanare în fundal și widget pentru ecranul principal.
 
-🗺️ GENERATOR DE HĂRȚI TERMICE 2D
-• Înregistrați sesiuni cu coordonate GPS în timp ce vă deplasați.
-• Afișează hărți termice 2D în timp real.
+🗺️ HARTĂ TERMICĂ 2D ȘI RADAR NOAA / RF
+• Hărți termice 2D live cu coordonate GPS și prag de zgomot reglabil.
+• Indice geomagnetic NOAA Kp în timp real și radar pentru turnurile RF din apropiere.
 
-🔊 SONIFICARE AUDIO ÎN TIMP REAL
-• Ascultați variațiile câmpului electromagnetic prin sintetizatorul integrat.
+🤖 DIAGNOZĂ ANOMALII CU AI
+• Analiză contextuală a sursei cu mod Eco Lite, motor offline și suport opțional pentru cheie proprie (BYOK).
 
-🎛️ CALIBRARE 3D ÎN FORMĂ DE OPT (∞)
-• Instrument interactiv pentru eliminarea interferențelor magnetice locale.
+🔊 SONIFICARE AUDIO ȘI CALIBRARE 3D (∞)
+• Ascultați variațiile câmpului și eliminați interferențele printr-o mișcare în formă de opt.
 
-📁 ARHIVĂ LOCALĂ
-• Salvați și revedeți sesiunile anterioare.
+📁 ARHIVĂ, COMPARAȚIE ȘI CLOUD
+• Comparați sesiunile, exportați CSV/JSON și activați opțional sincronizarea Google. 100% fără reclame."
+"el-GR","FieldTrace: Σκανερ EMF","Σαρώστε, ακούστε, 2D θερμικοί χάρτες & ανάλυση EMF με AI.","Μετατρέψτε το smartphone σας σε προηγμένο σαρωτή EMF, συνθετητή ήχου, χαρτογράφο 2D θερμικών χαρτών και διαγνωστικό ανωμαλιών AI με το FieldTrace!
 
-Descărcați FieldTrace astăzi și explorați lumea magnetică invizibilă!"
-"el-GR","FieldTrace: Σκανερ EMF","Σαρώστε, ακούστε και χαρτογραφήστε πεδία EMF σε 2D θερμικούς χάρτες.","Μετατρέψτε το smartphone σας σε έναν προηγμένο σαρωτή ηλεκτρομαγνητικού πεδίου (EMF), συνθετητή ήχου πραγματικού χρόνου και χαρτογράφο 2D θερμικών χαρτών με το FieldTrace!
-
-Είτε διεξάγετε παραφυσικές έρευνες, είτε εντοπίζετε κρυμμένα καλώδια ρεύματος σε τοίχους, είτε μετράτε την ακτινοβολία συσκευών, το FieldTrace παρέχει επιστημονική οπτικοποίηση χρησιμοποιώντας το μαγνητόμετρο 3 αξόνων και το GPS της συσκευής σας.
+Ιδανικό για εντοπισμό κρυμμένων καλωδίων, μέτρηση ακτινοβολίας συσκευών ή έρευνες πεδίου με το μαγνητόμετρο 3 αξόνων και το GPS.
 
 =========================================
 ⚡ ΚΥΡΙΑ ΧΑΡΑΚΤΗΡΙΣΤΙΚΑ
 =========================================
 
 🧲 ΖΩΝΤΑΝΟΣ ΣΑΡΩΤΗΣ & ΠΑΛΜΟΓΡΑΦΟΣ EMF
-• Μέτρηση μαγνητικού μεγέθους 3 αξόνων σε μικροτέσλα (µT).
-• Ζωντανό γράφημα σήματος με δείκτη κορυφής.
+• Μετρήσεις σε μικροτέσλα (µT) και milligauss (mG) με ένδειξη κορυφής και ανάλυση αρμονικών.
+• Προσαρμοσμένες ειδοποιήσεις δόνησης, σάρωση παρασκηνίου και widget αρχικής οθόνης.
 
-🗺️ 2D ΧΑΡΤΟΓΡΑΦΗΣΗ ΘΕΡΜΟΤΗΤΑΣ
-• Καταγράψτε συνεδρίες με συντεταγμένες GPS καθώς μετακινείστε.
-• Δημιουργία 2D θερμικών χαρτών σε πραγματικό χρόνο.
+🗺️ 2D ΘΕΡΜΙΚΟΣ ΧΑΡΤΗΣ & ΡΑΝΤΑΡ NOAA / RF
+• Δημιουργία 2D θερμικών χαρτών με GPS σε πραγματικό χρόνο.
+• Ζωντανός γεωμαγνητικός δείκτης NOAA Kp και ραντάρ κοντινών κεραιών RF.
 
-🔊 ΗΧΗΤΙΚΗ ΣΥΝΘΕΣΗ ΠΡΑΓΜΑΤΙΚΟΥ ΧΡΟΝΟΥ
-• Ακούστε τις μεταβολές του ηλεκτρομαγνητικού πεδίου μέσω του συνθετητή ήχου.
+🤖 ΔΙΑΓΝΩΣΤΙΚΟ ΑΝΩΜΑΛΙΩΝ AI
+• Έξυπνη ανάλυση πηγής με λειτουργία Eco Lite, μηχανή κανόνων εκτός σύνδεσης και προαιρετικό δικό σας κλειδί (BYOK).
 
-🎛️ 3D ΒΑΘΜΟΝΟΜΗΣΗ ΣΧΗΜΑΤΟΣ ΟΚΤΩ (∞)
-• Διαδραστικό εργαλείο για την εξάλειψη τοπικών παρεμβολών.
+🔊 ΗΧΗΤΙΚΗ ΣΥΝΘΕΣΗ & ΒΑΘΜΟΝΟΜΗΣΗ 3D (∞)
+• Ακούστε τις αλλαγές πεδίου και εξαλείψτε τοπικές παρεμβολές με κίνηση οκτώ.
 
-📁 ΤΟΠΙΚΟ ΑΡΧΕΙΟ
-• Αποθηκεύστε και επανεξετάστε τις καταγραφές σας.
+📁 ΑΡΧΕΙΟ, ΣΥΓΚΡΙΣΗ & CLOUD SYNC
+• Συγκρίνετε συνεδρίες, εξάγετε CSV/JSON και χρησιμοποιήστε προαιρετικό συγχρονισμό Google. Χωρίς διαφημίσεις."
+"da-DK","FieldTrace: EMF Scanner","Scan, lyt, kortlæg 2D-varmekort & AI-analyse af EMF-felter.","Forvandl din smartphone til en avanceret EMF-scanner, lydsynthesizer, 2D-varmekortlægger og AI-anomalianalyse med FieldTrace!
 
-Κατεβάστε το FieldTrace σήμερα και ανακαλύψτε τον αόρατο μαγνητικό κόσμο!"
-"da-DK","FieldTrace: EMF Scanner","Scan, lyt til og kortlæg EMF-felter i 2D-varmekort.","Forvandl din smartphone til en avanceret elektromagnetisk feltscanner (EMF), lydsynthesizer i realtid og 2D-varmekortlægger med FieldTrace!
-
-Uanset om du udfører paranormale undersøgelser, lokalisere skjulte elledninger i vægge eller måler stråling fra apparater, leverer FieldTrace videnskabelig visualisering ved hjælp af enhedens 3-aksede magnetometer og GPS.
+Ideel til at finde skjulte elledninger i vægge, måle apparaters stråling eller feltundersøgelser med 3-akset magnetometer og GPS.
 
 =========================================
 ⚡ NØGLEFUNKTIONER
 =========================================
 
 🧲 LIVE EMF SCANNER & OSCILLOSKOP
-• Realtidsmåling af magnetisk feltstyrke i mikrotesla (µT).
-• Livediagram med spidsværdiindikator.
+• Måling i mikrotesla (µT) og milligauss (mG) med spidsværdi og frekvensanalyse.
+• Brugerdefinerede vibrationsalarmer, baggrundsscanning og startskærmswidget.
 
-🗺️ 2D RUMMELIGT VARMEKORT
-• Optag GPS-tagged mÅlesessioner, mens du går gennem rum.
-• Genererer 2D-varmekort i realtid.
+🗺️ 2D VARMEKORT & RUMVEJR / RF-RADAR
+• Optag GPS-mærkede målesessioner i 2D-varmekort i realtid.
+• Live NOAA geomagnetisk Kp-indeks og radar for nærliggende mobilmaster.
 
-🔊 REALTIDS LYDSONIFIKATION
-• Lyt til elektromagnetiske felter via den indbyggede synthesizer.
+🤖 AI ANOMALIDIAGNOSTIK
+• Kontekstbaseret analyse med Eco Lite-tilstand, offline regelmotor og valgfri egen nøgle (BYOK).
 
-🎛️ 3D FIGUR-OTTE KALIBRERING
-• Interaktivt værktøj til at nulstille lokale magnetiske forstyrrelser.
+🔊 LYDSONIFIKATION & 3D-KALIBRERING (∞)
+• Lyt til magnetiske ændringer og nulstil støj med en ottetalsbevægelse.
 
-📁 LOKALT ARKIV
-• Gem og gennemse dine målinger.
+📁 ARKIV, SAMMENLIGNING & CLOUD-SYNC
+• Sammenlign sessioner side om side, eksportér CSV/JSON og brug valgfri Google-synkronisering. 100% reklamefri."
+"fi-FI","FieldTrace: EMF-skanneri","Skannaa, kuuntele, 2D-lämpökartat & AI-analyysi EMF-kentistä.","Muuta älypuhelimesi edistyneeksi EMF-skanneriksi, äänisyntetisaattoriksi, 2D-lämpökarttojen piirtäjäksi ja AI-poikkeama-analysaattoriksi FieldTracella!
 
-Download FieldTrace i dag, og udforsk den usynlige magnetiske verden!"
-"fi-FI","FieldTrace: EMF-skanneri","Skannaa, kuuntele ja kartoita EMF-kenttiä 2D-lämpökartoilla.","Muuta älypuhelimesi edistyneeksi sähkömagneettisen kentän (EMF) skanneriksi, reaaliaikaiseksi äänisyntetisaattoriksi ja 2D-lämpökarttakartoittajaksi FieldTracella!
-
-Teetpä sitten paranormaaleja tutkimuksia, paikannat piilotettuja sähköjohtoja seinistä tai mittaat laitteiden säteilyä, FieldTrace tarjoaa tieteellisen tason visualisoinnin laitteesi 3-akselisen magnetometrin ja GPS:n avulla.
+Sopii piilotettujen sähköjohtojen etsimiseen, laitteiden säteilyn mittaamiseen ja kenttätutkimuksiin 3-akselisen magnetometrin ja GPS:n avulla.
 
 =========================================
 ⚡ TÄRKEIMMÄT OMINAISUUDET
 =========================================
 
 🧲 REAALIAIKAINEN EMF-SKANNERI & OSKILLOSKOOPPI
-• 3-akselinen magnitudi reaaliajassa mikrotestoina (µT).
-• Live-signaalikaavio huippuarvon ilmaisimella.
+• Mittaukset mikrotesloina (µT) ja milligausseina (mG) huippuarvon pidolla ja harmonisella analyysillä.
+• Mukautetut värinähälytykset, taustaskannaus ja aloitusnäytön widget.
 
-🗺️ 2D-LÄMPÖKARTTAKARTOITUS
-• Tallenna GPS-koordinaatein varustettuja mittauksia kävellessäsi.
-• Muodostaa 2D-lämpökarttoja reaaliajassa.
+🗺️ 2D-LÄMPÖKARTTA & AVARUUSSÄÄ / RF-TUTKA
+• Tallenna GPS-koordinaateilla varustettuja 2D-lämpökarttoja reaaliajassa.
+• Reaaliaikainen NOAA Kp-indeksi ja lähialueen tukiasemien RF-tutka.
 
-🔊 REAALIAIKAINEN ÄÄNISONIFIKAATIO
-• Kuuntele sähkömagneettisia kenttiä sisäänrakennetun syntetisaattorin kautta.
+🤖 AI-POIKKEAMADIAGNOSTIIKKA
+• Älykäs lähdeanalyysi Eco Lite -tilalla, offline-sääntömoottorilla ja valinnaisella omalla avaimella (BYOK).
 
-🎛️ 3D-KAHDEKSISKALIBROINTI (∞)
-• Interaktiivinen työkalu paikallisten häiriöiden poistamiseen.
+🔊 ÄÄNISONIFIKAATIO & 3D-KALIBROINTI (∞)
+• Kuuntele kentän muutoksia ja poista häiriöt kahdeksikkoliikkeellä.
 
-📁 PAIKALLINEN ARKOSTO
-• Tallenna ja tarkastele aiempia mittauksia.
+📁 ARKISTO, VERTAILU & PILVISYNKRONOINTI
+• Vertaile mittauksia rinnakkain, vie CSV/JSON-muodossa ja käytä valinnaista Google-pilvivarmistusta. Täysin mainokseton."
+"no-NO","FieldTrace: EMF Scanner","Skann, lytt, 2D-varmekart og AI-analyse av EMF-felt.","Forvandle smarttelefonen til en avansert EMF-scanner, lydsynthesizer, 2D-varmekartlegger og AI-anomalianalyse med FieldTrace!
 
-Lataa FieldTrace tänään ja tutki näkymätöntä magneettista maailmaa!"
-"no-NO","FieldTrace: EMF Scanner","Skann, lytt til og kartlegg EMF-felt i 2D-varmekart.","Forvandle smarttelefonen din til en avansert elektromagnetisk feltscanner (EMF), lydsynthesizer i sanntid og 2D-varmekartlegger med FieldTrace!
-
-Enten du utfører paranormale undersøkelser, lokaliserer skjulte el-ledninger i vegger eller måler stråling fra apparater, leverer FieldTrace vitenskapelig visualisering ved hjelp av enhetens 3-aksede magnetometer og GPS.
+Perfekt for å finne skjulte strømledninger i vegger, måle stråling fra apparater eller feltundersøkelser med 3-akset magnetometer og GPS.
 
 =========================================
 ⚡ NØKKELEGENSKAPER
 =========================================
 
-🧲 LIVE EMF SCANNER OG OSISLLOSKOP
-• Sanntidsmåling av magnetisk feltstyrke i mikrotesla (µT).
-• Live signalgraf med toppverdiindikator.
+🧲 LIVE EMF SCANNER OG OSCILLOSKOP
+• Sanntidsmåling i mikrotesla (µT) og milligauss (mG) med toppverdiindikator og frekvensanalyse.
+• Tilpassede vibrasjonsvarsler, bakgrunnsskanning og hjemskjerm-widget.
 
-🗺️ 2D VARMEKARTLEGGING
-• Ta opp GPS-tagged målesesjoner mens du går gjennom rom.
-• Genererer 2D-varmekart i sanntid.
+🗺️ 2D VARMEKART OG ROMVÆR / RF-RADAR
+• Ta opp GPS-merkede målesesjoner på 2D-varmekart i sanntid.
+• Live NOAA geomagnetisk Kp-indeks og radar for nærliggende basestasjoner.
 
-🔊 SANNTIDS LYDSONIFISERING
-• Lytt til elektromagnetiske felt via den innebygde synthesizeren.
+🤖 AI ANOMALIDIAGNOSTIKK
+• Kontekstuell kildeanalyse med Eco Lite-modus, frakoblet regelmotor og valgfri egen nøkkel (BYOK).
 
-🎛️ 3D FIGUR-ÅTTE KALIBRERING
-• Interaktivt verktøy for å nullstille lokale magnetiske forstyrrelser.
+🔊 LYDSONIFISERING OG 3D-KALIBRERING (∞)
+• Lytt til elektromagnetiske felt og nullstill forstyrrelser med åttetallsbevegelse.
 
-📁 LOKALT ARKIV
-• Lagre og gå gjennom målingene dine.
+📁 ARKIV, SAMMENLIGNING OG SKYSYNK
+• Sammenlign økter side ved side, eksporter CSV/JSON og bruk valgfri Google-synkronisering. 100 % reklamefri."
+"sk-SK","FieldTrace: EMF Skener","Skenujte, počúvajte, 2D mapy a AI diagnostika EMF polí.","Premeňte svoj smartfón na pokročilý EMF skener, zvukový syntetizátor v reálnom čase, 2D mapovač tepelných máp a AI diagnostiku anomálií s FieldTrace!
 
-Last ned FieldTrace i dag og utforsk den usynlige magnetiske verdenen!"
-"sk-SK","FieldTrace: EMF Skener","Skenujte, počúvajte a mapujte EMF polia v 2D tepelných mapách.","Premeňte svoj smartfón na pokročilý skener elektromagnetického poľa (EMF), zvukový syntetizátor v reálnom čase a 2D mapovač tepelných máp s FieldTrace!
-
-Či už vykonávate paranormálny výskum, zisťujete skryté elektrické vedenie v stennách alebo meriate vyžarovanie spotrebičov, FieldTrace poskytuje vedeckú vizualizáciu pomocou 3-osového magnetometra a GPS.
+Ideálne na hľadanie skrytých rozvodov v stenách, meranie vyžarovania spotrebičov či terénny výskum pomocou 3-osového magnetometra a GPS.
 
 =========================================
 ⚡ HLAVNÉ FUNKCIE
 =========================================
 
 🧲 ŽIVÝ EMF SKENER A OSCILOSKOP
-• Meranie magnetickej indukcie v mikroteslách (µT) v 3 osiach.
-• Živý graf signálu s indikátorom špičkových hodnôt.
+• Meranie v mikroteslách (µT) a miligaussoch (mG) s indikátorom špičiek a harmonickou analýzou.
+• Vlastné vibračné upozornenia, meranie na pozadí a widget na plochu.
 
-🗺️ 2D PRIESTOROVÁ TEPELNÁ MAPA
-• Záznam bodov s GPS súradnicami pri prechode priestorom.
-• Vytváranie 2D tepelných máp v reálnom čase.
+🗺️ 2D TEPELNÁ MAPA A RADAR NOAA / RF
+• Živé 2D tepelné mapy s GPS súradnicami a nastaviteľným prahom šumu.
+• Aktuálny geomagnetický index NOAA Kp a radar okolitých RF vysielačov.
 
-🔊 ZVUKOVÁ SONIFIKÁCIA V REÁLNOM ČASE
-• Počúvajte zmeny elektromagnetického poľa prostredníctvom syntetizátora.
+🤖 AI DIAGNOSTIKA ANOMÁLIÍ
+• Inteligentná analýza zdroja s režimom Eco Lite, offline pravidlami a voliteľným vlastným kľúčom (BYOK).
 
-🎛️ 3D KALIBRÁCIA OSMIČKOU (∞)
-• Nástroj na odstránenie lokálneho magnetického rušenia.
+🔊 SONIFIKÁCIA A 3D KALIBRÁCIA (∞)
+• Počúvajte zmeny poľa a odstráňte lokálne rušenie pohybom do osmičky.
 
-📁 LOKÁLNY ARCHÍV
-• Ukladajte a prezerajte si svoje relácie.
+📁 ARCHÍV, POROVNANIE A CLOUD
+• Porovnávajte relácie vedľa seba, exportujte CSV/JSON a využite voliteľnú synchronizáciu Google. Úplne bez reklám."
+"bg-BG","FieldTrace: EMF Сканер","Сканирайте, слушайте, 2D карти и AI анализ на EMF полета.","Превърнете смартфона си в усъвършенстван EMF скенер, звуков синтезатор, 2D генератор на топлинни карти и AI диагностик на аномалии с FieldTrace!
 
-Stiahnite si FieldTrace ešte dnes a objavte neviditeľný magnetický svet!"
-"bg-BG","FieldTrace: EMF Сканер","Сканирайте, слушайте и картирайте EMF полета в 2D топлинни карти.","Превърнете вашия смартфон в усъвършенстван скенер за електромагнитно поле (EMF), звуков синтезатор в реално време и 2D генератор на топлинни карти с FieldTrace!
-
-Независимо дали извършвате паранормални разследвания, откривате скрито електрическо окабеляване в стените или измервате радиацията на уредите, FieldTrace осигурява научно ниво на визуализация с 3-осов магнитометър и GPS.
+Подходящо за откриване на скрити кабели в стени, измерване на излъчване от уреди или теренни проучвания чрез 3-осов магнитометър и GPS.
 
 =========================================
 ⚡ ОСНОВНИ ХАРАКТЕРИСТИКИ
 =========================================
 
 🧲 EMF СКЕНЕР И ОСЦИЛОСКОП НА ЖИВО
-• Измерване на магнитната индукция в микротесла (µT) по 3 оси.
-• Графика на сигнала на живо с индикатор за пикови стойности.
+• Измервания в микротесла (µT) и милигаус (mG) с пиков индикатор и хармоничен анализ.
+• Персонализирани вибрационни сигнали, фоново сканиране и уиджет за началния екран.
 
-🗺️ 2D ТОПЛИННА КАРТА НА ПРОСТРАНСТВОТО
-• Запис на точки с GPS координати по време на движение.
-• Генериране на 2D топлинни карти в реално време.
+🗺️ 2D ТОПЛИННА КАРТА И NOAA / RF РАДАР
+• 2D топлинни карти с GPS координати в реално време и филтър за шум.
+• Жив геомагнитен индекс NOAA Kp и радар за близки RF антени.
 
-🔊 ЗВУКОВА СОНИФИКАЦИЯ В РЕАЛНО ВРЕМЕ
-• Слушайте промените в електромагнитното поле чрез аудио синтезатор.
+🤖 AI ДИАГНОСТИКА НА АНОМАЛИИ
+• Контекстен анализ с режим Eco Lite, офлайн правила и опционален собствен ключ (BYOK).
 
-🎛️ 3D КАЛИБРИРАНЕ С ДВИЖЕНИЕ «ОСМИЦА» (∞)
-• Инструмент за елиминиране на локални магнитни смущения.
+🔊 ЗВУКОВА СОНИФИКАЦИЯ И 3D КАЛИБРИРАНЕ (∞)
+• Слушайте промените на полето и премахнете смущенията с движение «осмица».
 
-📁 ЛОКАЛЕН АРХИВ
-• Запазвайте и преглеждайте вашите сесии.
+📁 АРХИВ, СРАВНЕНИЕ И ОБЛАЧЕН СИНХРОН
+• Сравнявайте сесии, експортирайте CSV/JSON и ползвайте опционален Google облачен архив. Без реклами."
+"hr-HR","FieldTrace: EMF Skener","Skenirajte, slušajte, 2D karte i AI analiza EMF polja.","Pretvorite svoj pametni telefon u napredni EMF skener, sintesajzer zvuka, 2D generator toplinskih karata i AI analizator anomalija uz FieldTrace!
 
-Изтеглете FieldTrace днес и открийте невидимия магнитен свят!"
-"hr-HR","FieldTrace: EMF Skener","Skenirajte, slušajte i mapirajte EMF polja na 2D toplinskim kartama.","Pretvorite svoj pametni telefon u napredni skener elektromagnetnog polja (EMF), sintetski generator zvuka u stvarnom vremenu i 2D maper toplinskih karata uz FieldTrace!
-
-Bilo da provodite paranormalna istraživanja, otkrivate skrivene električne kabele u zidovima ili mjerite zračenje kućanskih aparata, FieldTrace pruža znanstvenu vizualizaciju pomoću 3-osnog magnetometra i GPS-a.
+Idealno za otkrivanje skrivenih električnih kabela u zidovima, mjerenje zračenja uređaja i terenska istraživanja pomoću 3-osnog magnetometra i GPS-a.
 
 =========================================
 ⚡ GLAVNE ZNAČAJKE
 =========================================
 
-🧲 EMF SKENER I OSCILOSKOP U STVARNOM VREMENU
-• Mjerenje magnetske indukcije u mikroteInternal (µT) po 3 osi.
-• Grafikon signala uživo s indikatorom vršnih vrijednosti.
+🧲 EMF SKENER I OSCILOSKOP UŽIVO
+• Mjerenje u mikroteslama (µT) i miligausima (mG) s indikatorom vršnih vrijednosti i analizom harmonika.
+• Prilagodljiva vibracijska upozorenja, skeniranje u pozadini i widget za početni zaslon.
 
-🗺️ 2D PROSTORNA TOPLINSKA KARTA
-• Snimajte točke s GPS koordinatama tijekom kretanja.
-• Izrada 2D toplinskih karata u stvarnom vremenu.
+🗺️ 2D TOPLINSKA KARTA I NOAA / RF RADAR
+• 2D toplinske karte s GPS koordinatama u stvarnom vremenu i pragom šuma.
+• Uživo NOAA geomagnetski Kp indeks i radar obližnjih RF odašiljača.
 
-🔊 ZVUKOVNA SONIFIKACIJA U STVARNOM VREMENU
-• Slušajte promjene elektromagnetskog polja putem sintesajzera.
+🤖 AI DIJAGNOSTIKA ANOMALIJA
+• Kontekstualna analiza izvora uz Eco Lite način rada, izvanmrežni sustav pravila i opcijski vlastiti ključ (BYOK).
 
-🎛️ 3D KALIBRACIJA U OBLIKU OSMICE (∞)
-• Alat za uklanjanje lokalnih magnetskih smetnji.
+🔊 SONIFIKACIJA ZVUKA I 3D KALIBRACIJA (∞)
+• Slušajte promjene polja i uklonite lokalne smetnje pokretom osmice.
 
-📁 LOKALNI ARHIV
-• Spremite i pregledajte svoje sesije.
+📁 ARHIV, USPOREDBA I OBLAK
+• Usporedite sesije, izvezite CSV/JSON i koristite opcijsku Google sinkronizaciju. Potpuno bez oglasa."
+"he-IL","FieldTrace: סורק EMF","סרוק, האזן ומפה שדות EMF ב-2D עם אבחון AI.","הפוך את הסמארטפון שלך לסורק שדות אלקטרומגנטיים (EMF) מתקדם, סינתיסייזר שמע, ממפה חום 2D ומאבחן אנומליות מבוסס AI עם FieldTrace!
 
-Preuzmite FieldTrace danas i otkrijte nevidljivi magnetski svijet!"
-"he-IL","FieldTrace: סורק EMF","סרוק, האזן ومפה שדות מגנטיים EMF במפות חום 2D.","הפוך את הסמארטפון שלך לסורק שדות אלקטרומגנטיים (EMF) מתקדם, סינתיסייזר שמע בזמן אמת ומיפוי מפות חום מרחביות ב-2D עם FieldTrace!
-
-בין אם אתה מבצע חקירות פראנורמליות, מאתר חיווט חשמלי מוסתר בקירות או מודד קרינת מכשירים, FieldTrace מספק ויזואליזציה ברמה מדעית באמצעות המגנטומטר 3 צירים ורכיב ה-GPS.
+מתאים לאיתור חיווט חשמלי נסתר בקירות, מדידת קרינת מכשירים או מחקר שטח באמצעות מגנטומטר 3 צירים ו-GPS.
 
 =========================================
 ⚡ תכונות עיקריות
 =========================================
 
 🧲 סורק EMF ואוסצילוסקופ בזמן אמת
-• קריאת עוצמה מגנטית ב-3 צירים במיקרו-טסלה (µT).
-• גרף אות חי עם מחוון שיא.
+• מדידות במיקרו-טסלה (µT) ובמיליגאוס (mG) עם מחוון שיא וניתוח הרמוניות.
+• התראות רטט מותאמות אישית, סריקה ברקע ווידג'ט למסך הבית.
 
-🗺️ מיפוי מפות חום מרחביות 2D
-• הקלטת סשנים עם קואורדינטות GPS בזמן הליכה.
-• יצירת מפות חום 2D בזמן אמת.
+🗺️ מפת חום 2D ומכ״ם מזג אוויר חללי / RF
+• הקלטת סשנים עם GPS ליצירת מפות חום דו-ממדיות בזמן אמת.
+• מדד גיאומגנטי NOAA Kp חי ומכ״ם אנטנות RF קרובות.
 
-🔊 סוניפיקציית שמע בזמן אמת
-• האזן לשינויים בשדה האלקטרומגנטי דרך סינתיסייזר שמע.
+🤖 אבחון אנומליות ב-AI
+• ניתוח חכם של מקור השדה עם מצב Eco Lite, מנוע כללים לא מקוון ותמיכה אופציונלית במפתח אישי (BYOK).
 
-🎛️ כיול חיישן בתנועת 8 (∞)
-• כלי כיול אינטראקטיבי לביטול הפרעות מגנטיות מקומיות.
+🔊 סוניפיקציה וכיול תלת-ממדי (∞)
+• האזן לשינויים בשדה וכייל בתנועת שמונה לביטול הפרעות מקומיות.
 
-📁 ארכיון מקומי
-• שמירה וסקירה של סשנים קודמים.
+📁 ארכיון, השוואה וסנכרון ענן
+• השוואת סשנים זה לצד זה, ייצוא CSV/JSON וגיבוי ענן אופציונלי עם Google. ללא פרסומות."
+"ca-ES","FieldTrace: Escàner EMF","Escaneja, escolta i mapeja camps EMF en 2D amb diagnòstic IA.","Converteix el teu telèfon en un avançat escàner EMF, sintetitzador d'àudio, mapejador de calor 2D i diagnosticador d'anomalies amb IA amb FieldTrace!
 
-הורד את FieldTrace היום וגלה את העולם המגנטי הבלתי נראה!"
-"ca-ES","FieldTrace: Escàner EMF","Escaneja, escolta i mapeja camps EMF i anomalies en mapes de calor 2D.","Converteix el teu telèfon intel·ligent en un avançat escàner de camp electromagnètic (EMF), sintetitzador d'àudio en temps real i mapejador de calor 2D amb FieldTrace!
-
-Ja sigui que realitzis investigacions paranormals, detectis cablejat elèctric ocult a les parets o mesuris radiació d'electrodomèstics, FieldTrace ofereix visualitzacions de grau científic mitjançant el magnetòmetre de 3 eixos i GPS del teu dispositiu.
+Ideal per detectar cablejat elèctric ocult en parets, mesurar la radiació d'electrodomèstics o fer estudis de camp amb el magnetòmetre de 3 eixos i GPS.
 
 =========================================
 ⚡ CARACTERÍSTIQUES PRINCIPALS
 =========================================
 
 🧲 ESCÀNER I OSCIL·LOSCOPI EMF EN DIRECTE
-• Lectura en temps real de magnitud magnètica de 3 eixos en microtesles (µT).
-• Gràfic de senyal en directe amb indicador de pic.
+• Lectures en microtesles (µT) i mil·ligauss (mG) amb indicador de pic i anàlisi harmònica.
+• Alertes de vibració personalitzables, escaneig en segon pla i giny d'inici.
 
-🗺️ MAPEJADOR DE CALOR ESPACIAL 2D
-• Enregistra sessions amb coordinades GPS mentre camines per espais.
-• Renderitza mapes de calor tèrmics 2D en temps real.
+🗺️ MAPEJADOR DE CALOR 2D I RADAR NOAA / RF
+• Enregistra sessions amb GPS i genera mapes de calor 2D en temps real.
+• Índex geomagnètic NOAA Kp en directe i radar de torres RF properes.
 
-🔊 SONIFICACIÓ D'ÀUDIO EN TEMPS REAL
-• Escolta els camps electromagnètics mitjançant un sintetitzador de freqüència en directe.
+🤖 DIAGNÒSTIC D'ANOMALIES AMB IA
+• Anàlisi contextual amb mode Eco Lite, motor local fora de línia i suport opcional de clau pròpia (BYOK).
 
-🎛️ CALIBRATGE EN FORMA D'HUIT (∞) 3D
-• Eina interactiva per eliminar interferències magnètiques locals.
+🔊 SONIFICACIÓ I CALIBRATGE 3D (∞)
+• Escolta les variacions del camp i elimina interferències amb un moviment en vuit.
 
-📁 ARXIU LOCAL
-• Desa i revisa les teves sessions anteriors.
+📁 ARXIU, COMPARACIÓ I NÚVOL
+• Compara sessions, exporta en CSV/JSON i utilitza sincronització opcional amb Google. Sense anuncis."
+"sr-RS","FieldTrace: EMF Сканер","Скенирајте, слушајте, 2D мапе и AI анализа EMF поља.","Претворите паметни телефон у напредни EMF скенер, аудио синтетизатор, 2D картиграф топлотних мапа и AI аналитичар аномалија уз FieldTrace!
 
-Descarrega FieldTrace avui mateix i explora el món magnètic invisible!"
-"sr-RS","FieldTrace: EMF Сканер","Скенирајте, слушајте и мапирајте EMF поља у 2D топлотним картама.","Претворите ваш паметни телефон у напредни скенер електромагнетног поља (EMF), звучни синтетизатор у реалном времену и 2D картиграф топлотних карата уз FieldTrace!
-
-Било да вршите паранормална истраживања, откривате скривене електричне каблове у зидовима или мерите зрачење кућних апарата, FieldTrace пружа научно прецизну визуализацију помоћу 3-осног магнетометра и GPS-а.
+Идеално за откривање скривених каблова у зидовима, мерење зрачења уређаја или теренска истраживања уз 3-осни магнетометар и GPS.
 
 =========================================
 ⚡ ГЛАВНЕ ФУНКЦИЈЕ
 =========================================
 
-🧲 EMF СКЕНЕР И ОСЦИЛОСКОП У УЖИВО
-• Мерење магнетне индукције у микротеслама (µT) по 3 осе.
-• График сигнала уживо са индикатором вршних вредности.
+🧲 EMF СКЕНЕР И ОСЦИЛОСКОП УЖИВО
+• Очитавања у микротеслама (µT) и милигаусима (mG) са приказом врха и анализом хармоника.
+• Прилагођена вибро упозорења, скенирање у позадини и виџет за почетни екран.
 
-🗺️ 2D ТОПЛОТНА КАРТА ПРОСТОРА
-• Запис тачака са GPS координатама током кретања.
-• Израда 2D топлотних карата у реалном времену.
+🗺️ 2D ТОПЛОТНА МАПА И NOAA / RF РАДАР
+• Снимајте GPS тачке у 2D топлотне мапе у реалном времену.
+• Уживо NOAA геомагнетни Kp индекс и радар оближњих RF предајника.
 
-🔊 ЗВУЧНА СОНИФИКАЦИЈА У РЕАЛНОМ ВРЕМЕНУ
-• Слушајте промене електромагнетног поља путем синтетизатора.
+🤖 AI ДИЈАГНОСТИКА АНОМАЛИЈА
+• Паметна анализа извора са Eco Lite режимом, офлајн правилима и опционим сопственим кључем (BYOK).
 
-🎛️ 3D КАЛИБРАЦИЈА У ОБЛИКУ ОСМИЦЕ (∞)
-• Алат за уклањање локалних магнетних сметњи.
+🔊 СОНИФИКАЦИЈА И 3D КАЛИБРАЦИЈА (∞)
+• Слушајте промене поља и уклоните сметње покретом осмице.
 
-📁 ЛОКАЛНИ АРХИВ
-• Сачувајте и прегледајте своје сесије.
+📁 АРХИВ, ПОРЕЂЕЊЕ И ОБЛАК
+• Поредите сесије, извозите CSV/JSON и користите опциону Google синхронизацију. Потпуно без огласа."
+"sl-SI","FieldTrace: EMF Skener","Skenirajte, poslušajte, 2D karte in AI analiza EMF polj.","Spremenite pametni telefon v napreden EMF skener, zvočni sintetizator, 2D izdelovalec toplotnih kart in AI analizator anomalij z FieldTrace!
 
-Преузмите FieldTrace данас и откријте невидљиви магнетни свет!"
-"sl-SI","FieldTrace: EMF Skener","Skenirajte, poslušajte in preslikajte EMF polja v 2D toplotnih kartah.","Spremenite svoj pametni telefon v napreden skener elektromagnetnega polja (EMF), zvočni sintetizator v realnem času in 2D generator toplotnih kart z FieldTrace!
-
-Ne glede na to, ali izvajate paranormalne raziskave, odkrivate skrito električno napeljavo v stenah ali merite sevanje naprav, FieldTrace zagotavlja znanstveno vizualizacijo z uporabo 3-osnega magnetometra in GPS-a.
+Odlično za odkrivanje skritih električnih vodov v stenah, merjenje sevanja naprav ali terenske raziskave s 3-osnim magnetometrom in GPS-om.
 
 =========================================
 ⚡ GLAVNE ZNAČILNOSTI
 =========================================
 
 🧲 EMF SKENER IN OSCILOSKOP V ŽIVO
-• Merjenje magnetne indukcije v mikroteslah (µT) po 3 osi.
-• Graf signala v živo z indikatorjem vrhov.
+• Meritve v mikroteslah (µT) in miligavsih (mG) s prikazom vrhov in analizo harmonikov.
+• Prilagodljiva vibracijska opozorila, merjenje v ozadju in pripomoček za začetni zaslon.
 
-🗺️ 2D PROSTORSKA TOPLOTNA KARTA
-• Snemajte točke z GPS koordinatami med hojo.
-• Izdelava 2D toplotnih kart v realnem času.
+🗺️ 2D TOPLOTNA KARTA IN NOAA / RF RADAR
+• Zajemajte GPS točke v 2D toplotne karte v realnem času.
+• Živi geomagnetni indeks NOAA Kp in radar bližnjih RF oddajnikov.
 
-🔊 ZVOČNA SONIFIKACIJA V REALNEM ČASU
-• Poslušajte spremembe elektromagnetnega polja preko sintetizatorja.
+🤖 AI DIAGNOSTIKA ANOMALIJ
+• Kontekstualna analiza z načinom Eco Lite, pravilnikom brez povezave in opcijskim lastnim ključem (BYOK).
 
-🎛️ 3D KALIBRACIJA V OBLIKI OSMICE (∞)
-• Orodje za odstranjevanje lokalnih magnetnih motenj.
+🔊 SONIFIKACIJA IN 3D KALIBRACIJA (∞)
+• Poslušajte spremembe polja in odpravite lokalne motnje s gibom osmice.
 
-📁 LOKALNI ARHIV
-• Shranite in pregledajte svoje seje.
+📁 ARHIV, PRIMERJAVA IN OBLAK
+• Primerjajte seje, izvozite CSV/JSON ter uporabite izbirno Google sinhronizacijo. Popolnoma brez oglasov."
+"lt-LT","FieldTrace: EMF Skeneris","Skenuokite, klausykite, 2D žemėlapiai ir AI EMF analizė.","Paverskite savo išmanųjį telefoną pažangiu EMF skeneriu, garso sintezatoriumi, 2D šilumos žemėlapių kūrėju ir AI anomalijų diagnostika su FieldTrace!
 
-Prenesite FieldTrace danes in odkrijte neviden magnetni svet!"
-"lt-LT","FieldTrace: EMF Skeneris","Skenuokite, klausykitės ir žemėlapyje atvaizduokite EMF laukus 2D žemėlapiuose.","Paverskite savo išmanųjį telefoną pažangiu elektromagnetinio lauko (EMF) skeneriu, garso sintezatoriumi realiuoju laiku ir 2D šilumos žemėlapių kūrėju su FieldTrace!
-
-Nors atliekate paranormalius tyrimus, aptinkate paslėptus elektros laidus sienose ar matuojate prietaisų spinduliuotę, FieldTrace užtikrina mokslinio lygio vizualizaciją naudodamas 3 ašių magnetometrą ir GPS.
+Puikiai tinka paslėptiems elektros laidams sienose aptikti, prietaisų spinduliuotei matuoti ar lauko tyrimams naudojant 3 ašių magnetometrą ir GPS.
 
 =========================================
 ⚡ PAGRINDINĖS FUNKCIJOS
 =========================================
 
 🧲 EMF SKENERIS IR OSCILOSKOPAS REALIUOJU LAIKU
-• 3 ašių magnetinio stiprumo matavimas mikroteslomis (µT).
-• Tiesioginis signalo grafikas su viršūnių indikatoriumi.
+• Rodmenys mikroteslomis (µT) ir miligausais (mG) su piko fiksavimu bei harmonikų analize.
+• Pasirinktiniai vibracijos įspėjimai, foninis skenavimas ir pradžios ekrano valdiklis.
 
-🗺️ 2D ERDVINIS ŠILUMOS ŽEMĖLAPIS
-• Fiksuokite GPS koordinates vaikščiodami patalpose.
-• 2D šilumos žemėlapių generavimas realiuoju laiku.
+🗺️ 2D ŠILUMOS ŽEMĖLAPIS IR NOAA / RF RADARAS
+• Kurkite 2D šilumos žemėlapius pagal GPS realiuoju laiku.
+• Tiesioginis NOAA geomagnetinis Kp indeksas ir artimiausių RF bokštų radaras.
 
-🔊 GARSO SONIFIKACIJA REALIUOJU LAIKU
-• Klausykitės elektromagnetinio lauko pokyčių per garso sintezatorių.
+🤖 AI ANOMALIJŲ DIAGNOSTIKA
+• Kontekstinė šaltinio analizė su Eco Lite režimu, taisyklių varikliu neprisijungus ir pasirenkamu asmeniniu raktu (BYOK).
 
-🎛️ 3D AŠTUONIUKĖS KALIBRAVIMAS (∞)
-• Įrankis vietiniams magnetiniams trukdžiams pašalinti.
+🔊 SONIFIKACIJA IR 3D KALIBRAVIMAS (∞)
+• Klausykitės lauko pokyčių ir pašalinkite trukdžius aštuoniukės judesiu.
 
-📁 VIETINIS ARCHYVAS
-• Išsaugokite ir peržiūrėkite savo seansus.
+📁 ARCHYVAS, PALYGINIMAS IR DEBESIES SINCHRONIZAVIMAS
+• Palyginkite seansus, eksportuokite CSV/JSON ir naudokite pasirenkamą Google sinchronizaciją. Visiškai be reklamų."
+"lv-LV","FieldTrace: EMF Skeneris","Skenējiet, klausieties, 2D kartes un AI EMF analīze.","Pārvērtiet viedtālruni par uzlabotu EMF skeneri, audio sintezatoru, 2D siltuma karšu veidotāju un AI anomāliju diagnostiku ar FieldTrace!
 
-Atsisiųskite FieldTrace šiandien ir tyrinėkite nematomą magnetinį pasaulį!"
-"lv-LV","FieldTrace: EMF Skeneris","Skenējiet, klausieties un kartējiet EMF laukus 2D siltuma kartēs.","Pārvērtiet savu viedtālruni par uzlabotu elektromagnētiskā lauka (EMF) skeneri, reāllaika audio sintezatoru un 2D siltuma karšu veidotāju ar FieldTrace!
-
-Neatkarīgi no tā, vai veicat paranormālos pētījumus, atklājat slēptus elektriskos vadus sienās vai mērat ierīču starojumu, FieldTrace nodrošina zinātniska līmeņa vizualizāciju, izmantojot 3 asu magnetometru un GPS.
+Lieliski piemērots slēpto elektrības vadu meklēšanai sienās, ierīču starojuma mērīšanai vai lauka pētījumiem ar 3 asu magnetometru un GPS.
 
 =========================================
 ⚡ GALVENĀS IEZĪMES
 =========================================
 
 🧲 REĀLLAIKA EMF SKENERIS UN OSCILOSKOPS
-• 3 asu magnētiskās indukcijas mērīšana mikroteslās (µT).
-• Tiešraides signāla grafiks ar maksimuma rādītāju.
+• Mērījumi mikroteslās (µT) un miligausos (mG) ar maksimuma fiksāciju un harmoniku analīzi.
+• Pielāgojami vibrācijas brīdinājumi, fona skenēšana un sākuma ekrāna logrīks.
 
-🗺️ 2D TELPISKĀ SILTUMA KARTA
-• Ierakstiet GPS koordinātas pārvietošanās laikā.
-• Reāllaika 2D siltuma karšu ģenerēšana.
+🗺️ 2D SILTUMA KARTA UN NOAA / RF RADARS
+• Reāllaika 2D siltuma kartes ar GPS koordinātām un trokšņu slieksni.
+• Tiešsaistes NOAA ģeomagnētiskais Kp indekss un tuvāko RF torņu radars.
 
-🔊 AUDIO SONIFIKĀCIJA REĀLLAIKĀ
-• Klausieties elektromagnētiskā lauka izmaiņas caur sintezatoru.
+🤖 AI ANOMĀLIJU DIAGNOSTIKA
+• Kontekstuāla avota analīze ar Eco Lite režīmu, bezsaistes noteikumu dzini un izvēles personīgo atslēgu (BYOK).
 
-🎛️ 3D ASTOŅNIEKA KALIBRĒŠANA (∞)
-• Rīks vietējo magnētisko traucējumu novēršanai.
+🔊 SONIFIKĀCIJA UN 3D KALIBRĒŠANA (∞)
+• Klausieties lauka izmaiņas un novērsiet traucējumus ar astoņnieka kustību.
 
-📁 LOKĀLAIS ARHĪVS
-• Saglabājiet un pārskatiet savas sesijas.
+📁 ARHĪVS, SALĪDZINĀŠANA UN MĀKOŅSINHRONIZĀCIJA
+• Salīdziniet sesijas, eksportējiet CSV/JSON un izmantojiet izvēles Google sinhronizāciju. Pilnībā bez reklāmām."
+"et-EE","FieldTrace: EMF Skanner","Skannige, kuulake, 2D kaardid ja AI EMF-analüüs.","Muutke oma nutitelefon täiustatud EMF-skanneriks, helisüntesaatoriks, 2D soojuskaartide loojaks ja AI anomaaliate diagnostikaks rakendusega FieldTrace!
 
-Lejupielādējiet FieldTrace šodien un atklājiet neredzamo magnētisko pasauli!"
-"et-EE","FieldTrace: EMF Skanner","Skannige, kuulake ja kaardistage EMF-välju 2D soojuskaartidel.","Muutke oma nutitelefon täiustatud elektromagnetvälja (EMF) skanneriks, reaalajas helisüntesaatoriks ja 2D soojuskaartide kaardistajaks FieldTrace'iga!
-
-Hoolimata sellest, kas teete paranormaalseid uuringuid, tuvastate seintes peidetud elektrijuhtmeid või mõõdate seadmete kiirgust, pakub FieldTrace teadusliku tasemega visualiseerimist 3-teljelise magnetomeetri ja GPS-i abil.
+Sobib seintes peidetud elektrijuhtmete tuvastamiseks, seadmete kiirguse mõõtmiseks ja väliuuringuteks 3-teljelise magnetomeetri ja GPS-i abil.
 
 =========================================
 ⚡ PÕHIOMADUSED
 =========================================
 
 🧲 REAALAJAS EMF SKANNER JA OSTSILLOSKOOP
-• 3-teljeline magnetvälja tugevuse mõõtmine mikroteslades (µT).
-• Reaalajas signaaligraafik tipunäidikuga.
+• Näidud mikroteslades (µT) ja milligaussides (mG) koos tipunäidu ning harmoonilise analüüsiga.
+• Kohandatud vibratsioonihoiatused, taustaskannimine ja avakuva vidin.
 
-🗺️ 2D RUUMILINE SOOJUSKAART
-• Salvestage GPS-koordinaatidega punkte liikudes.
-• 2D soojuskaartide kuvamine reaalajas.
+🗺️ 2D SOOJUSKAART JA NOAA / RF RADAR
+• Looge reaalajas GPS-iga 2D soojuskaarte reguleeritava müratasemega.
+• Reaalajas NOAA geomagnetiline Kp-indeks ja lähedalasuvate RF-mastide radar.
 
-🔊 REAALAJAS HELI SONIFIKATSIOON
-• Kuulake elektromagnetvälja muutusi helisüntesaatori kaudu.
+🤖 AI ANOMAALIATE DIAGNOSTIKA
+• Nutikas allikaanalüüs Eco Lite režiimi, võrguühenduseta reeglimootori ja valikulise oma võtme (BYOK) toega.
 
-🎛️ 3D KAHEKSA-KUJULINE KALIBREERIMINE (∞)
-• Tööriist kohalike magnetiliste häirete eemaldamiseks.
+🔊 SONIFIKATSIOON JA 3D KALIBREERIMINE (∞)
+• Kuulake välja muutusi ning nullige kohalikud häired kaheksakujulise liigutusega.
 
-📁 KOHALIK ARHIIV
-• Salvestage ja vaadake oma eelnevaid seansse.
+📁 ARHIIV, VÕRDLUS JA PILVESÜNKROON
+• Võrrelge seansse kõrvuti, eksportige CSV/JSON ja kasutage valikulist Google'i sünkroonimist. Täielikult reklaamivaba."
+"sw-KE","FieldTrace: Kichanganuzi EMF","Changanua, sikiliza, ramani za 2D na uchambuzi wa AI wa EMF.","Badilisha simu yako kuwa kichanganuzi cha EMF, kisawazisha sauti, mchoraji wa ramani za joto za 2D na uchunguzi wa AI ukitumia FieldTrace!
 
-Laadige FieldTrace alla juba täna ja avastage nähtamatu magnetmaailm!"
-"sw-KE","FieldTrace: Kichanganuzi EMF","Changanua, sikiliza na ramani nyanja za EMF katika ramani za joto za 2D.","Badilisha simu yako mahiri kuwa kichanganuzi cha Hali ya Usumaku ya Umeme (EMF), kisawazisha sauti cha wakati halisi, na mchoraji wa ramani za joto za 2D ukitumia FieldTrace!
-
-Iwe unafanya uchunguzi wa matukio yasiyo ya kawaida, kugundua nyaya za umeme zilizofichwa ukutani, au kupima mionzi ya vifaa vya nyumbani, FieldTrace inatoa taswira ya kiwango cha kisayansi kwa kutumia kihisi cha usumaku cha shoka 3 na GPS.
+Inafaa kwa kugundua nyaya za umeme ukutani, kupima mionzi ya vifaa au uchunguzi wa uwandani kwa kihisi cha usumaku cha shoka 3 na GPS.
 
 =========================================
 ⚡ SIFA KUU
 =========================================
 
 🧲 KICHANGANUZI CHA EMF CHA WAKATI HALISI
-• Kipimo cha usumaku cha shoka 3 katika Microteslas (µT).
-• Grafu ya ishara ya moja kwa moja iliyo na kiashiria cha kilele.
+• Vipimo katika Microteslas (µT) na Milligauss (mG) pamoja na kilele na uchambuzi wa masafa.
+• Arifa za mtetemo maalum, uchanganuzi wa chinichini na wijeti ya skrini ya kwanza.
 
-🗺️ RAMANI YA JOTO YA 2D
-• Rekodi vipindi vilivyo na kuratibu za GPS unapotembea.
-• Huonyesha ramani za joto za 2D za wakati halisi.
+🗺️ RAMANI YA JOTO YA 2D NA RADA YA NOAA / RF
+• Rekodi vipindi vya GPS kwenye ramani za joto za 2D za wakati halisi.
+• Kielezo cha moja kwa moja cha NOAA Kp na rada ya minara ya RF iliyo karibu.
 
-🔊 SAUTI YA WAKATI HALISI (SONIFICATION)
-• Sikiliza mabadiliko ya usumaku kupitia kisawazisha sauti.
+🤖 UCHUNGUZI WA AI WA MABADILIKO YA EMF
+• Uchambuzi mahiri wenye hali ya Eco Lite, injini ya nje ya mtandao na ufunguo binafsi (BYOK).
 
-🎛️ UREKEBISHAJI WA SHOKA 3 WA NAMBA NANE (∞)
-• Zana ya kuondoa mwingiliano wa usumaku wa eneo husika.
+🔊 SAUTI NA UREKEBISHAJI WA 3D (∞)
+• Sikiliza mabadiliko ya usumaku na uondoe mwingiliano kwa mwendo wa namba nane.
 
-📁 HIFADHI YA ENEO HUSIKA
-• Hifadhi na ukague vipindi vyako vilivyopita.
-
-Pakua FieldTrace leo na ugundue ulimwengu wa usumaku usioonekana!"
+📁 HIFADHI, LINGANISHA NA USAWAZISHAJI WA WINGU
+• Linganisha vipindi, hamisha CSV/JSON na tumia hifadhi ya Google kwa hiari. Bila matangazo kabisa."

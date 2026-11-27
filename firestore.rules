@@ -1,0 +1,186 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsageQuota(data, userId) {
+      return data.keys().hasOnly([
+          'userId',
+          'dateIso',
+          'emfScansUsed',
+          'aiAnalysisUsed',
+          'mappingUsed',
+          'bonusGraceCredits',
+          'graceClaimed',
+          'ecoLiteMode',
+          'fallbackCascadeCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId.size() >= 1 && data.userId.size() <= 128
+        && data.dateIso is string && data.dateIso.size() >= 7 && data.dateIso.size() <= 16 && data.dateIso.matches('^[0-9\\-]+$')
+        && data.emfScansUsed is int && data.emfScansUsed >= 0 && data.emfScansUsed <= 100000
+        && data.aiAnalysisUsed is int && data.aiAnalysisUsed >= 0 && data.aiAnalysisUsed <= 10000
+        && data.mappingUsed is int && data.mappingUsed >= 0 && data.mappingUsed <= 10000
+        && data.bonusGraceCredits is int && data.bonusGraceCredits >= 0 && data.bonusGraceCredits <= 30
+        && data.graceClaimed is bool
+        && data.ecoLiteMode is bool
+        && data.fallbackCascadeCount is int && data.fallbackCascadeCount >= 0 && data.fallbackCascadeCount <= 10000
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTraceSession(data, userId) {
+      return data.keys().hasOnly([
+          'id',
+          'userId',
+          'name',
+          'timestamp',
+          'maxEmf',
+          'avgEmf',
+          'notes',
+          'pointsCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id is int && data.id >= 0 && data.id <= 2147483647
+        && data.userId is string && data.userId == userId && data.userId.size() >= 1 && data.userId.size() <= 128
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+        && data.timestamp is int && data.timestamp >= 0
+        && data.maxEmf is number && data.maxEmf >= 0 && data.maxEmf <= 100000
+        && data.avgEmf is number && data.avgEmf >= 0 && data.avgEmf <= 100000
+        && data.notes is string && data.notes.size() <= 1000
+        && data.pointsCount is int && data.pointsCount >= 0 && data.pointsCount <= 100000
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTracePoint(data, userId) {
+      return data.keys().hasOnly([
+          'id',
+          'userId',
+          'sessionId',
+          'timestamp',
+          'emfMagnitude',
+          'emfX',
+          'emfY',
+          'emfZ',
+          'latitude',
+          'longitude',
+          'photoPath',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id is int && data.id >= 0 && data.id <= 2147483647
+        && data.userId is string && data.userId == userId && data.userId.size() >= 1 && data.userId.size() <= 128
+        && data.sessionId is int && data.sessionId >= 0 && data.sessionId <= 2147483647
+        && data.timestamp is int && data.timestamp >= 0
+        && data.emfMagnitude is number && data.emfMagnitude >= 0 && data.emfMagnitude <= 100000
+        && data.emfX is number && data.emfX >= -100000 && data.emfX <= 100000
+        && data.emfY is number && data.emfY >= -100000 && data.emfY <= 100000
+        && data.emfZ is number && data.emfZ >= -100000 && data.emfZ <= 100000
+        && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
+        && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
+        && (!('photoPath' in data) || data.photoPath == null || (data.photoPath is string && data.photoPath.size() <= 500))
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // ===============================================================
+    // Per-User Collections
+    // ===============================================================
+
+    match /users/{userId}/usageQuota/{periodId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && periodId == 'daily'
+        && isValidUsageQuota(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && periodId == 'daily'
+        && isValidUsageQuota(request.resource.data, userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'dateIso',
+          'emfScansUsed',
+          'aiAnalysisUsed',
+          'mappingUsed',
+          'bonusGraceCredits',
+          'graceClaimed',
+          'ecoLiteMode',
+          'fallbackCascadeCount',
+          'updatedAt'
+        ])
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/sessions/{sessionId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && isValidId(sessionId)
+        && isValidTraceSession(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidId(sessionId)
+        && isValidTraceSession(request.resource.data, userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name',
+          'timestamp',
+          'maxEmf',
+          'avgEmf',
+          'notes',
+          'pointsCount',
+          'updatedAt'
+        ])
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+
+      match /points/{pointId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(pointId)
+          && isValidTracePoint(request.resource.data, userId);
+        allow update: if isOwner(userId)
+          && isValidId(pointId)
+          && isValidTracePoint(request.resource.data, userId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'timestamp',
+            'emfMagnitude',
+            'emfX',
+            'emfY',
+            'emfZ',
+            'latitude',
+            'longitude',
+            'photoPath',
+            'updatedAt'
+          ])
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.sessionId == resource.data.sessionId
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

@@ -36,7 +36,7 @@ class FirestoreSyncWorker(
 
                 for (session in localSessions) {
                     val points = repository.getPointsForSession(session.id).first()
-                    FirestoreSyncService.syncSessionToFirestore(session, points)
+                    FirestoreSyncService.syncSessionToFirestore(applicationContext, session, points)
                 }
 
                 Log.d(TAG, "Auto-sync Work completed successfully.")

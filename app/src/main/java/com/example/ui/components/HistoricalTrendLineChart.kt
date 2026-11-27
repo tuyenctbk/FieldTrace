@@ -35,12 +35,16 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.EmfUnit
 import com.example.data.TracePoint
 import com.example.ui.theme.GlowAmber
@@ -51,10 +55,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/**
- * Data visualization component for displaying historical magnetic field intensity (µT)
- * trends over time for saved EMF scan sessions on an interactive line chart.
- */
 @Composable
 fun HistoricalTrendLineChart(
     points: List<TracePoint>,
@@ -71,11 +71,22 @@ fun HistoricalTrendLineChart(
     val minValInPoints = (values.minOrNull() ?: 0f).coerceAtMost(0f)
     val avgVal = if (values.isNotEmpty()) values.average().toFloat() else 0f
 
+    val density = LocalDensity.current
+    val yAxisPaint = remember(density) {
+        android.graphics.Paint().apply {
+            color = android.graphics.Color.parseColor("#64748B")
+            textSize = with(density) { 9.sp.toPx() }
+            textAlign = android.graphics.Paint.Align.RIGHT
+            isAntiAlias = true
+            typeface = android.graphics.Typeface.MONOSPACE
+        }
+    }
+
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFF0F172A).copy(alpha = 0.8f))
+            .background(Color(0xFF0B1324))
             .border(0.5.dp, Color(0xFF1E293B), RoundedCornerShape(16.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -87,6 +98,7 @@ fun HistoricalTrendLineChart(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -96,26 +108,30 @@ fun HistoricalTrendLineChart(
                         .clip(CircleShape)
                         .background(GlowCyan)
                 )
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "HISTORICAL INTENSITY TREND",
+                        text = stringResource(R.string.realtime_fluctuation_graph),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
-                        letterSpacing = 1.sp
+                        letterSpacing = 0.8.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "RECORDED EMF OVER SESSION TIME (${points.size} DATA POINTS)",
+                        text = stringResource(R.string.heatmap_samples_fmt, points.size),
                         fontSize = 9.sp,
                         color = TextMuted,
-                        letterSpacing = 0.5.sp
+                        letterSpacing = 0.5.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(text = "PEAK", fontSize = 8.sp, fontWeight = FontWeight.Bold, color = TextMuted)
+                    Text(text = stringResource(R.string.peak_field), fontSize = 8.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                     Text(
                         text = emfUnit.formatValueOnly(maxValInPoints),
                         fontSize = 11.sp,
@@ -125,7 +141,7 @@ fun HistoricalTrendLineChart(
                     )
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(text = "AVG", fontSize = 8.sp, fontWeight = FontWeight.Bold, color = TextMuted)
+                    Text(text = stringResource(R.string.avg_field), fontSize = 8.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                     Text(
                         text = emfUnit.formatValueOnly(avgVal),
                         fontSize = 11.sp,
@@ -151,14 +167,14 @@ fun HistoricalTrendLineChart(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "POINT #${selectedPointIndex!! + 1} · ${timeSdf.format(Date(pt.timestamp))}",
+                    text = "#${selectedPointIndex!! + 1} · ${timeSdf.format(Date(pt.timestamp))}",
                     fontSize = 9.sp,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
                     color = GlowCyan
                 )
                 Text(
-                    text = "FIELD: ${emfUnit.format(pt.emfMagnitude)}",
+                    text = emfUnit.format(pt.emfMagnitude),
                     fontSize = 11.sp,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Black,
@@ -204,7 +220,7 @@ fun HistoricalTrendLineChart(
                 val width = size.width
                 val height = size.height
 
-                val leftPadding = 36.dp.toPx()
+                val leftPadding = 38.dp.toPx()
                 val rightPadding = 12.dp.toPx()
                 val topPadding = 16.dp.toPx()
                 val bottomPadding = 24.dp.toPx()
@@ -237,16 +253,10 @@ fun HistoricalTrendLineChart(
                     )
 
                     drawContext.canvas.nativeCanvas.drawText(
-                        String.format(Locale.US, "%.0f", v),
+                        emfUnit.formatValueOnly(v),
                         leftPadding - 6.dp.toPx(),
                         y + 3.dp.toPx(),
-                        android.graphics.Paint().apply {
-                            color = android.graphics.Color.parseColor("#64748B")
-                            textSize = 9.sp.toPx()
-                            textAlign = android.graphics.Paint.Align.RIGHT
-                            isAntiAlias = true
-                            typeface = android.graphics.Typeface.MONOSPACE
-                        }
+                        yAxisPaint
                     )
                 }
 
@@ -278,7 +288,6 @@ fun HistoricalTrendLineChart(
                     areaPath.moveTo(firstX, height - bottomPadding)
                     areaPath.lineTo(firstX, firstY)
 
-                    // Touch inspection calculation
                     val curTouchX = touchX
                     if (curTouchX != null) {
                         val clampedX = curTouchX.coerceIn(leftPadding, width - rightPadding)
@@ -296,22 +305,15 @@ fun HistoricalTrendLineChart(
                         val x1 = leftPadding + (i + 1) * stepX
                         val y1 = topPadding + (1f - ((p1Val - minVal) / range)) * drawHeight
 
-                        val controlX1 = x0 + (x1 - x0) / 2f
-                        val controlY1 = y0
-                        val controlX2 = x0 + (x1 - x0) / 2f
-                        val controlY2 = y1
-
-                        linePath.cubicTo(controlX1, controlY1, controlX2, controlY2, x1, y1)
-                        areaPath.cubicTo(controlX1, controlY1, controlX2, controlY2, x1, y1)
+                        val controlX = x0 + (x1 - x0) / 2f
+                        linePath.cubicTo(controlX, y0, controlX, y1, x1, y1)
+                        areaPath.cubicTo(controlX, y0, controlX, y1, x1, y1)
                     }
 
                     val lastX = leftPadding + (points.size - 1) * stepX
-                    val lastY = topPadding + (1f - ((points.last().emfMagnitude - minVal) / range)) * drawHeight
-
                     areaPath.lineTo(lastX, height - bottomPadding)
                     areaPath.close()
 
-                    // Gradient area
                     drawPath(
                         path = areaPath,
                         brush = Brush.verticalGradient(
@@ -325,21 +327,18 @@ fun HistoricalTrendLineChart(
                         )
                     )
 
-                    // Glow line stroke
                     drawPath(
                         path = linePath,
                         color = GlowCyan.copy(alpha = 0.3f),
                         style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                     )
 
-                    // Main stroke
                     drawPath(
                         path = linePath,
                         color = GlowCyan,
                         style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                     )
 
-                    // Touch selection crosshair
                     val selIdx = selectedPointIndex
                     if (selIdx != null && selIdx in points.indices) {
                         val inspectX = leftPadding + selIdx * stepX

@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "UsageQuota": {
+      "title": "UsageQuota",
+      "description": "Per-user daily feature usage counters, grace credits, Eco Lite preference, and fallback telemetry for FieldTrace.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this quota ledger."
+        },
+        "dateIso": {
+          "type": "string",
+          "description": "UTC/local calendar period key (YYYY-MM-DD) for automatic daily rollover reset."
+        },
+        "emfScansUsed": {
+          "type": "integer",
+          "description": "Number of EMF scan snapshots / calibrations performed in the current period."
+        },
+        "aiAnalysisUsed": {
+          "type": "integer",
+          "description": "Number of cloud AI EMF anomaly diagnostics performed in the current period."
+        },
+        "mappingUsed": {
+          "type": "integer",
+          "description": "Number of GPS/spatial field trace mapping sessions started in the current period."
+        },
+        "bonusGraceCredits": {
+          "type": "integer",
+          "description": "Bonus AI diagnostic grace credits remaining in the current period."
+        },
+        "graceClaimed": {
+          "type": "boolean",
+          "description": "Whether the one-time daily +3 grace credit grant has been claimed today."
+        },
+        "ecoLiteMode": {
+          "type": "boolean",
+          "description": "User preference to route AI diagnostics through the high-efficiency Economy Lite model tier."
+        },
+        "fallbackCascadeCount": {
+          "type": "integer",
+          "description": "Count of automatic Tier 1 -> Tier 2/Tier 3 fallback cascades in the current period."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the quota ledger was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the quota ledger was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "dateIso",
+        "emfScansUsed",
+        "aiAnalysisUsed",
+        "mappingUsed",
+        "bonusGraceCredits",
+        "graceClaimed",
+        "ecoLiteMode",
+        "fallbackCascadeCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TraceSession": {
+      "title": "TraceSession",
+      "description": "Cloud-synced EMF field mapping session summary owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Local Room session identifier."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this session."
+        },
+        "name": {
+          "type": "string",
+          "description": "User-provided name of the field trace session."
+        },
+        "timestamp": {
+          "type": "integer",
+          "description": "Epoch milliseconds when the session started."
+        },
+        "maxEmf": {
+          "type": "number",
+          "description": "Peak EMF magnitude recorded in microtesla."
+        },
+        "avgEmf": {
+          "type": "number",
+          "description": "Average EMF magnitude recorded in microtesla."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional field survey notes."
+        },
+        "pointsCount": {
+          "type": "integer",
+          "description": "Number of recorded trace points in this session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when first synced."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest sync."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "timestamp",
+        "maxEmf",
+        "avgEmf",
+        "notes",
+        "pointsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TracePoint": {
+      "title": "TracePoint",
+      "description": "Individual geo-tagged 3-axis magnetometer sample belonging to a TraceSession.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Local Room point identifier."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this point."
+        },
+        "sessionId": {
+          "type": "integer",
+          "description": "Parent session identifier."
+        },
+        "timestamp": {
+          "type": "integer",
+          "description": "Epoch milliseconds when sample was captured."
+        },
+        "emfMagnitude": {
+          "type": "number",
+          "description": "Total magnetic flux density in microtesla."
+        },
+        "emfX": {
+          "type": "number",
+          "description": "X-axis magnetic vector component in microtesla."
+        },
+        "emfY": {
+          "type": "number",
+          "description": "Y-axis magnetic vector component in microtesla."
+        },
+        "emfZ": {
+          "type": "number",
+          "description": "Z-axis magnetic vector component in microtesla."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "WGS84 latitude in degrees."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "WGS84 longitude in degrees."
+        },
+        "photoPath": {
+          "type": "string",
+          "description": "Optional local photo reference path."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when first synced."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest sync."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "sessionId",
+        "timestamp",
+        "emfMagnitude",
+        "emfX",
+        "emfY",
+        "emfZ",
+        "latitude",
+        "longitude",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/usageQuota/{periodId}": {
+      "schema": {
+        "$ref": "#/entities/UsageQuota"
+      },
+      "description": "Per-user usage quota ledger (document ID 'daily') used as source of truth by UsageQuotaManager."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/TraceSession"
+      },
+      "description": "Per-user cloud-backed EMF trace sessions."
+    },
+    "/users/{userId}/sessions/{sessionId}/points/{pointId}": {
+      "schema": {
+        "$ref": "#/entities/TracePoint"
+      },
+      "description": "Geo-tagged magnetometer points within a user's synced trace session."
+    }
+  }
+}

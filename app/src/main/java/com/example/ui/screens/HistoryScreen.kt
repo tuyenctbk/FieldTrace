@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import android.content.Context
 import android.content.Intent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -24,12 +26,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -41,10 +42,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,16 +64,24 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
+import com.example.data.EmfUnit
+import com.example.data.ScanHistoryEntity
 import com.example.data.TracePoint
 import com.example.data.TraceSession
 import com.example.ui.FieldTraceViewModel
-import com.example.ui.components.SpatialHeatmapGrid
 import com.example.ui.components.CloudProfileSyncCard
+import com.example.ui.components.HistoricalTrendLineChart
+import com.example.ui.components.PostOperationSupportCard
+import com.example.ui.components.ScanHistoryDetailDialog
+import com.example.ui.components.ScanHistorySection
+import com.example.ui.components.SpatialHeatmapGrid
 import com.example.ui.theme.GlowAmber
 import com.example.ui.theme.GlowCyan
 import com.example.ui.theme.GlowRed
@@ -92,8 +103,16 @@ fun HistoryScreen(
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
-    val sessions by viewModel.savedSessions.collectAsState()
-    val warningThreshold by viewModel.warningThreshold.collectAsState()
+    val sessions by viewModel.savedSessions.collectAsStateWithLifecycle()
+    val scanHistory by viewModel.scanHistory.collectAsStateWithLifecycle()
+    val warningThreshold by viewModel.warningThreshold.collectAsStateWithLifecycle()
+    val donationState by viewModel.donationState.collectAsStateWithLifecycle()
+    val activeUnit by viewModel.emfUnit.collectAsStateWithLifecycle()
+
+    var selectedHistoryTab by remember { mutableIntStateOf(0) } // 0 = Scan History (Last 10), 1 = Trace Vault
+    var selectedScanForDetail by remember { mutableStateOf<ScanHistoryEntity?>(null) }
+    var scanToDelete by remember { mutableStateOf<ScanHistoryEntity?>(null) }
+    var showClearScansConfirm by remember { mutableStateOf(false) }
 
     var selectedSessionForMapViewer by remember { mutableStateOf<TraceSession?>(null) }
     var selectedSessionForExport by remember { mutableStateOf<TraceSession?>(null) }
@@ -103,7 +122,7 @@ fun HistoryScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(androidx.compose.material3.MaterialTheme.colorScheme.background),
+            .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -112,238 +131,430 @@ fun HistoryScreen(
                 .widthIn(max = 840.dp)
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-        // Module Header
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Bottom
-        ) {
-            Column {
-                Text(
-                    text = stringResource(R.string.vault_title),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = GlowCyan,
-                    letterSpacing = 2.sp
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = stringResource(R.string.vault_subtitle),
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Black,
-                    color = Color.White,
-                    letterSpacing = (-1).sp
-                )
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    text = "TOTAL RECORDS",
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextMuted,
-                    letterSpacing = 1.sp
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "${sessions.size}",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace,
-                    color = GlowCyan
-                )
-            }
-        }
-
-        // Cloud Profile & Firestore Sync Card
-        CloudProfileSyncCard(
-            repository = viewModel.repository,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        if (sessions.size >= 2) {
-            Button(
-                onClick = { showComparisonScreen = true },
+            // Module Header
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(44.dp)
-                    .testTag("compare_sessions_trigger_button"),
-                colors = ButtonDefaults.buttonColors(containerColor = GlowCyan.copy(alpha = 0.15f)),
-                border = androidx.compose.foundation.BorderStroke(1.dp, GlowCyan)
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Bottom
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.CompareArrows,
-                    contentDescription = null,
-                    tint = GlowCyan,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("OVERLAY & COMPARE TWO SESSIONS", color = GlowCyan, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = 1.sp)
-            }
-        }
-
-        if (sessions.isEmpty()) {
-            EmptyHistoryPlaceholder()
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .testTag("sessions_list"),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(sessions, key = { it.id }) { session ->
-                    val activeUnit by viewModel.emfUnit.collectAsState()
-                    SessionHistoryCard(
-                        session = session,
-                        emfUnit = activeUnit,
-                        onShare = { selectedSessionForExport = session },
-                        onDelete = { sessionToDelete = session },
-                        onViewMapAndAnalytics = { selectedSessionForMapViewer = session }
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                    Text(
+                        text = stringResource(R.string.vault_title),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = GlowCyan,
+                        letterSpacing = 1.5.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = stringResource(R.string.vault_subtitle),
+                        fontSize = 28.sp,
+                        fontWeight = FontWeight.Black,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        letterSpacing = (-0.5).sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        text = stringResource(R.string.record_data),
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextMuted,
+                        letterSpacing = 0.8.sp,
+                        maxLines = 1
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = if (selectedHistoryTab == 0) "${scanHistory.size}/10" else "${sessions.size}",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Monospace,
+                        color = GlowCyan
                     )
                 }
             }
-        }
 
-        // Export Format Selector Dialog
-        selectedSessionForExport?.let { session ->
-            AlertDialog(
-                onDismissRequest = { selectedSessionForExport = null },
-                title = { Text("EXPORT SESSION DATA") },
-                text = {
-                    Text(
-                        text = "Select format to export '${session.name}':",
-                        color = TextMuted,
-                        fontSize = 13.sp
-                    )
-                },
-                confirmButton = {
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+            // Segmented Switcher: Scan History (Last 10) vs GPS Trace Vault
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0xFF060B16))
+                    .border(0.5.dp, Color(0xFF1E293B), RoundedCornerShape(12.dp))
+                    .padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                val tabs = listOf(
+                    0 to stringResource(R.string.tab_scans_fmt, scanHistory.size),
+                    1 to stringResource(R.string.tab_traces_fmt, sessions.size)
+                )
+                tabs.forEach { (idx, label) ->
+                    val isSelected = selectedHistoryTab == idx
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(if (isSelected) GlowCyan.copy(alpha = 0.2f) else Color.Transparent)
+                            .border(0.75.dp, if (isSelected) GlowCyan else Color.Transparent, RoundedCornerShape(9.dp))
+                            .clickable { selectedHistoryTab = idx }
+                            .padding(vertical = 10.dp, horizontal = 8.dp)
+                            .testTag(if (idx == 0) "history_tab_scans" else "history_tab_traces"),
+                        contentAlignment = Alignment.Center
                     ) {
+                        Text(
+                            text = label,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Black,
+                            color = if (isSelected) GlowCyan else TextMuted,
+                            letterSpacing = 0.5.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+
+            if (selectedHistoryTab == 0) {
+                ScanHistorySection(
+                    scans = scanHistory,
+                    emfUnit = activeUnit,
+                    onCaptureSnapshot = { viewModel.captureQuickScanSnapshot() },
+                    onSelectScan = { selectedScanForDetail = it },
+                    onDeleteScan = { scanToDelete = it },
+                    onClearAll = { showClearScansConfirm = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                )
+            } else {
+                // Cloud Profile & Firestore Sync Card
+                val quotaSnapshot by viewModel.quotaSnapshot.collectAsStateWithLifecycle()
+                CloudProfileSyncCard(
+                    repository = viewModel.repository,
+                    quotaSnapshot = quotaSnapshot,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                // Post-Export Value Realization Card (hidden for Active Supporters)
+                PostOperationSupportCard(
+                    operationMessage = donationState.postOpSuccessMessage,
+                    onSupportClick = { viewModel.openDonationDialog() },
+                    onDismiss = { viewModel.dismissPostOpSupportCard() }
+                )
+
+                if (sessions.size >= 2) {
+                    Button(
+                        onClick = { showComparisonScreen = true },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("compare_sessions_trigger_button"),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0B1324)),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, GlowCyan)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.CompareArrows,
+                            contentDescription = null,
+                            tint = GlowCyan,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.compare_title),
+                            color = GlowCyan,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp,
+                            letterSpacing = 0.8.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                if (sessions.isEmpty()) {
+                    EmptyHistoryPlaceholder()
+                } else {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .testTag("sessions_list"),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        items(sessions, key = { it.id }) { session ->
+                            SessionHistoryCard(
+                                session = session,
+                                emfUnit = activeUnit,
+                                onShare = { selectedSessionForExport = session },
+                                onDelete = { sessionToDelete = session },
+                                onViewMapAndAnalytics = { selectedSessionForMapViewer = session }
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Export Format Selector Dialog
+            selectedSessionForExport?.let { session ->
+                AlertDialog(
+                    onDismissRequest = { selectedSessionForExport = null },
+                    containerColor = Color(0xFF0F172A),
+                    title = {
+                        Text(
+                            text = stringResource(R.string.export_title),
+                            color = Color.White,
+                            fontWeight = FontWeight.Black,
+                            fontSize = 14.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    text = {
+                        Text(
+                            text = session.name,
+                            color = TextMuted,
+                            fontSize = 13.sp,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    confirmButton = {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Button(
+                                onClick = {
+                                    coroutineScope.launch {
+                                        viewModel.getPointsForSession(session.id).take(1).collect { points ->
+                                            val gpx = GpxExporter.exportToGpx(session, points)
+                                            shareTextData(context, session, gpx, "application/gpx+xml", "gpx")
+                                            viewModel.onExportCompleted("GPX", points.size)
+                                            selectedSessionForExport = null
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = GlowCyan)
+                            ) {
+                                Text(stringResource(R.string.export_gpx), color = Color.Black, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+
+                            OutlinedButton(
+                                onClick = {
+                                    coroutineScope.launch {
+                                        viewModel.getPointsForSession(session.id).take(1).collect { points ->
+                                            val csv = CsvJsonExporter.exportToCsv(session, points)
+                                            shareTextData(context, session, csv, "text/csv", "csv")
+                                            viewModel.onExportCompleted("CSV", points.size)
+                                            selectedSessionForExport = null
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                            ) {
+                                Text(stringResource(R.string.export_csv), color = GlowCyan, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+
+                            OutlinedButton(
+                                onClick = {
+                                    coroutineScope.launch {
+                                        viewModel.getPointsForSession(session.id).take(1).collect { points ->
+                                            val json = CsvJsonExporter.exportToJson(session, points)
+                                            shareTextData(context, session, json, "application/json", "json")
+                                            viewModel.onExportCompleted("JSON", points.size)
+                                            selectedSessionForExport = null
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                            ) {
+                                Text(stringResource(R.string.export_json), color = GlowAmber, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                )
+            }
+
+            // Delete Session Confirmation Alert
+            sessionToDelete?.let { session ->
+                AlertDialog(
+                    onDismissRequest = { sessionToDelete = null },
+                    containerColor = Color(0xFF0F172A),
+                    title = {
+                        Text(
+                            text = stringResource(R.string.purge_title),
+                            color = Color.White,
+                            fontWeight = FontWeight.Black,
+                            fontSize = 14.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    text = {
+                        Text(
+                            text = stringResource(R.string.purge_confirm),
+                            color = TextMuted
+                        )
+                    },
+                    confirmButton = {
                         Button(
                             onClick = {
-                                coroutineScope.launch {
-                                    viewModel.getPointsForSession(session.id).take(1).collect { points ->
-                                        val gpx = GpxExporter.exportToGpx(session, points)
-                                        shareTextData(context, session, gpx, "application/gpx+xml", "gpx")
-                                        viewModel.onExportCompleted("GPX", points.size)
-                                        selectedSessionForExport = null
-                                    }
-                                }
+                                viewModel.deleteSession(session.id)
+                                sessionToDelete = null
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = GlowCyan)
+                            colors = ButtonDefaults.buttonColors(containerColor = GlowRed)
                         ) {
-                            Text("EXPORT GPX (GPS TRACK)", color = Color.Black, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.btn_purge), color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                         }
-
-                        OutlinedButton(
-                            onClick = {
-                                coroutineScope.launch {
-                                    viewModel.getPointsForSession(session.id).take(1).collect { points ->
-                                        val csv = CsvJsonExporter.exportToCsv(session, points)
-                                        shareTextData(context, session, csv, "text/csv", "csv")
-                                        viewModel.onExportCompleted("CSV", points.size)
-                                        selectedSessionForExport = null
-                                    }
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text("EXPORT CSV (SPREADSHEET)", color = GlowCyan, fontWeight = FontWeight.Bold)
-                        }
-
-                        OutlinedButton(
-                            onClick = {
-                                coroutineScope.launch {
-                                    viewModel.getPointsForSession(session.id).take(1).collect { points ->
-                                        val json = CsvJsonExporter.exportToJson(session, points)
-                                        shareTextData(context, session, json, "application/json", "json")
-                                        viewModel.onExportCompleted("JSON", points.size)
-                                        selectedSessionForExport = null
-                                    }
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text("EXPORT JSON (DATA OBJECT)", color = GlowAmber, fontWeight = FontWeight.Bold)
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { sessionToDelete = null }) {
+                            Text(stringResource(R.string.btn_cancel), color = TextMuted, maxLines = 1, softWrap = false)
                         }
                     }
-                }
-            )
-        }
+                )
+            }
 
-        // Delete Confirmation Alert
-        sessionToDelete?.let { session ->
-            AlertDialog(
-                onDismissRequest = { sessionToDelete = null },
-                title = { Text(stringResource(R.string.purge_title)) },
-                text = {
-                    Text(
-                        stringResource(R.string.purge_confirm),
-                        color = TextMuted
+            // Full-Screen Interactive Session Map & Analytics Modal
+            selectedSessionForMapViewer?.let { session ->
+                Dialog(
+                    onDismissRequest = { selectedSessionForMapViewer = null },
+                    properties = DialogProperties(
+                        usePlatformDefaultWidth = false,
+                        dismissOnBackPress = true,
+                        dismissOnClickOutside = false
                     )
-                },
-                confirmButton = {
-                    Button(
-                        onClick = {
-                            viewModel.deleteSession(session.id)
-                            sessionToDelete = null
-                        }
-                    ) {
-                        Text(stringResource(R.string.btn_purge))
-                    }
-                },
-                dismissButton = {
-                    Button(onClick = { sessionToDelete = null }) {
-                        Text(stringResource(R.string.btn_cancel))
-                    }
+                ) {
+                    TraceSessionViewerModal(
+                        session = session,
+                        viewModel = viewModel,
+                        warningThreshold = warningThreshold,
+                        onDismiss = { selectedSessionForMapViewer = null }
+                    )
                 }
-            )
-        }
+            }
 
-        // Full-Screen Interactive Session Map & Analytics Modal
-        selectedSessionForMapViewer?.let { session ->
-            Dialog(
-                onDismissRequest = { selectedSessionForMapViewer = null },
-                properties = DialogProperties(
-                    usePlatformDefaultWidth = false,
-                    dismissOnBackPress = true,
-                    dismissOnClickOutside = false
-                )
-            ) {
-                TraceSessionViewerModal(
-                    session = session,
-                    viewModel = viewModel,
-                    warningThreshold = warningThreshold,
-                    onDismiss = { selectedSessionForMapViewer = null }
+            // Full-Screen Session Comparison Modal
+            if (showComparisonScreen) {
+                Dialog(
+                    onDismissRequest = { showComparisonScreen = false },
+                    properties = DialogProperties(
+                        usePlatformDefaultWidth = false,
+                        dismissOnBackPress = true,
+                        dismissOnClickOutside = false
+                    )
+                ) {
+                    SessionCompareScreen(
+                        viewModel = viewModel,
+                        onDismiss = { showComparisonScreen = false }
+                    )
+                }
+            }
+
+            // Scan History Detail Review Dialog
+            selectedScanForDetail?.let { scan ->
+                ScanHistoryDetailDialog(
+                    scan = scan,
+                    emfUnit = activeUnit,
+                    onDelete = {
+                        viewModel.deleteScanHistoryItem(scan.id)
+                        selectedScanForDetail = null
+                    },
+                    onDismiss = { selectedScanForDetail = null }
                 )
             }
-        }
 
-        // Full-Screen Session Comparison Modal
-        if (showComparisonScreen) {
-            Dialog(
-                onDismissRequest = { showComparisonScreen = false },
-                properties = DialogProperties(
-                    usePlatformDefaultWidth = false,
-                    dismissOnBackPress = true,
-                    dismissOnClickOutside = false
-                )
-            ) {
-                SessionCompareScreen(
-                    viewModel = viewModel,
-                    onDismiss = { showComparisonScreen = false }
+            // Single Scan Finding Delete Confirmation
+            scanToDelete?.let { scan ->
+                AlertDialog(
+                    onDismissRequest = { scanToDelete = null },
+                    containerColor = Color(0xFF0F172A),
+                    title = {
+                        Text(
+                            text = stringResource(R.string.purge_title),
+                            color = Color.White,
+                            fontWeight = FontWeight.Black,
+                            fontSize = 14.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    text = {
+                        Text(
+                            text = "${stringResource(R.string.purge_confirm)} (${scan.probableSource})",
+                            color = TextMuted
+                        )
+                    },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                viewModel.deleteScanHistoryItem(scan.id)
+                                scanToDelete = null
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = GlowRed)
+                        ) {
+                            Text(stringResource(R.string.btn_purge), color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { scanToDelete = null }) {
+                            Text(stringResource(R.string.btn_cancel), color = TextMuted, maxLines = 1, softWrap = false)
+                        }
+                    }
                 )
             }
-        }
 
-        Spacer(modifier = Modifier.height(72.dp))
+            // Clear All Scan History Confirmation
+            if (showClearScansConfirm) {
+                AlertDialog(
+                    onDismissRequest = { showClearScansConfirm = false },
+                    containerColor = Color(0xFF0F172A),
+                    title = {
+                        Text(
+                            text = stringResource(R.string.history_btn_clear),
+                            color = Color.White,
+                            fontWeight = FontWeight.Black,
+                            fontSize = 14.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    text = {
+                        Text(
+                            text = stringResource(R.string.purge_confirm),
+                            color = TextMuted
+                        )
+                    },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                viewModel.clearScanHistory()
+                                showClearScansConfirm = false
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = GlowRed)
+                        ) {
+                            Text(stringResource(R.string.history_btn_clear), color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showClearScansConfirm = false }) {
+                            Text(stringResource(R.string.btn_cancel), color = TextMuted, maxLines = 1, softWrap = false)
+                        }
+                    }
+                )
+            }
+
+            Spacer(modifier = Modifier.height(72.dp))
         }
     }
 }
@@ -355,6 +566,8 @@ private fun TraceSessionViewerModal(
     warningThreshold: Float,
     onDismiss: () -> Unit
 ) {
+    BackHandler { onDismiss() }
+
     val points = remember { mutableStateListOf<TracePoint>() }
 
     LaunchedEffect(session.id) {
@@ -386,11 +599,16 @@ private fun TraceSessionViewerModal(
         "ELEVATED" -> GlowAmber
         else -> GlowCyan
     }
+    val localizedRisk = when (riskRating) {
+        "CRITICAL" -> stringResource(R.string.risk_critical)
+        "ELEVATED" -> stringResource(R.string.risk_elevated)
+        else -> stringResource(R.string.risk_safe)
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(androidx.compose.material3.MaterialTheme.colorScheme.background)
+            .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -401,19 +619,23 @@ private fun TraceSessionViewerModal(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 Text(
-                    text = "HISTORICAL SPATIAL MAP",
+                    text = stringResource(R.string.historical_spatial_map),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = GlowCyan,
-                    letterSpacing = 1.5.sp
+                    letterSpacing = 1.2.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = session.name,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Black,
-                    color = Color.White
+                    color = MaterialTheme.colorScheme.onBackground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = formattedDate,
@@ -424,9 +646,15 @@ private fun TraceSessionViewerModal(
 
             IconButton(
                 onClick = onDismiss,
-                modifier = Modifier.testTag("close_session_viewer_button")
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("close_session_viewer_button")
             ) {
-                Icon(imageVector = Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = stringResource(R.string.btn_close),
+                    tint = MaterialTheme.colorScheme.onBackground
+                )
             }
         }
 
@@ -437,9 +665,8 @@ private fun TraceSessionViewerModal(
             emfUnit = activeUnit
         )
 
-        // Historical Trend Line Chart for EMF intensity
         if (points.isNotEmpty()) {
-            com.example.ui.components.HistoricalTrendLineChart(
+            HistoricalTrendLineChart(
                 points = points,
                 warningThreshold = warningThreshold,
                 emfUnit = activeUnit
@@ -450,7 +677,7 @@ private fun TraceSessionViewerModal(
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF0F172A).copy(alpha = 0.8f)),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFF0B1324)),
             border = androidx.compose.foundation.BorderStroke(0.5.dp, Color(0xFF1E293B))
         ) {
             Column(
@@ -463,11 +690,14 @@ private fun TraceSessionViewerModal(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "SESSION ANALYTICS & INSIGHTS",
+                        text = stringResource(R.string.session_analytics_insights),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = GlowCyan,
-                        letterSpacing = 1.sp
+                        letterSpacing = 1.sp,
+                        modifier = Modifier.weight(1f).padding(end = 8.dp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
 
                     Box(
@@ -478,84 +708,102 @@ private fun TraceSessionViewerModal(
                             .padding(horizontal = 8.dp, vertical = 3.dp)
                     ) {
                         Text(
-                            text = "RISK: $riskRating",
+                            text = localizedRisk,
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Black,
-                            color = riskColor
+                            color = riskColor,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Column {
-                        Text(text = "PATH DISTANCE", fontSize = 9.sp, color = TextMuted)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = stringResource(R.string.path_distance), fontSize = 9.sp, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             text = if (distanceMeters >= 1000) String.format(Locale.US, "%.2f km", distanceMeters / 1000.0) else String.format(Locale.US, "%.1f m", distanceMeters),
-                            fontSize = 14.sp,
+                            fontSize = 13.sp,
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
-                            color = TextWhite
+                            color = TextWhite,
+                            maxLines = 1
                         )
                     }
 
-                    Column {
-                        Text(text = "DURATION", fontSize = 9.sp, color = TextMuted)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = stringResource(R.string.duration), fontSize = 9.sp, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             text = formattedDuration,
-                            fontSize = 14.sp,
+                            fontSize = 13.sp,
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
-                            color = TextWhite
+                            color = TextWhite,
+                            maxLines = 1
                         )
                     }
 
-                    Column(horizontalAlignment = Alignment.End) {
-                        Text(text = "ANOMALY RATE", fontSize = 9.sp, color = TextMuted)
+                    Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                        Text(text = stringResource(R.string.anomaly_rate), fontSize = 9.sp, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             text = String.format(Locale.US, "%.1f%%", anomalyPct),
-                            fontSize = 14.sp,
+                            fontSize = 13.sp,
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
-                            color = if (anomalyPct > 20f) GlowRed else GlowCyan
+                            color = if (anomalyPct > 20f) GlowRed else GlowCyan,
+                            maxLines = 1
                         )
                     }
                 }
 
                 HorizontalDivider(color = Color.DarkGray.copy(alpha = 0.5f))
 
-                // Peak Anomaly Node Summary
                 peakPoint?.let { pt ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column {
-                            Text(text = "PEAK MAGNITUDE NODE", fontSize = 9.sp, color = GlowAmber, fontWeight = FontWeight.Bold)
+                        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                             Text(
-                                text = String.format(Locale.US, "GPS: %.5f, %.5f", pt.latitude, pt.longitude),
+                                text = stringResource(R.string.peak_magnitude_node),
+                                fontSize = 9.sp,
+                                color = GlowAmber,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = if (pt.latitude == 0.0 && pt.longitude == 0.0) {
+                                    stringResource(R.string.indoor_grid)
+                                } else {
+                                    stringResource(R.string.gps_coords_fmt, pt.latitude, pt.longitude)
+                                },
                                 fontSize = 10.sp,
                                 fontFamily = FontFamily.Monospace,
-                                color = TextMuted
+                                color = TextMuted,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
-                        val activeUnit by viewModel.emfUnit.collectAsState()
                         Text(
                             text = activeUnit.format(pt.emfMagnitude),
                             fontSize = 16.sp,
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Black,
-                            color = GlowRed
+                            color = GlowRed,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
 
                 if (session.notes.isNotBlank()) {
                     Text(
-                        text = "Notes: ${session.notes}",
+                        text = session.notes,
                         fontSize = 11.sp,
                         color = TextMuted
                     )
@@ -568,11 +816,11 @@ private fun TraceSessionViewerModal(
             onClick = onDismiss,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(48.dp),
+                .heightIn(min = 48.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B)),
             shape = RoundedCornerShape(12.dp)
         ) {
-            Text(text = "CLOSE MAP VIEWER", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(text = stringResource(R.string.btn_close), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
         }
     }
 }
@@ -582,29 +830,30 @@ fun EmptyHistoryPlaceholder() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(32.dp),
+            .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Image(
             painter = painterResource(id = R.drawable.ic_vault_vector_illustration),
-            contentDescription = "Empty history vault illustration",
-            modifier = Modifier.size(140.dp)
+            contentDescription = stringResource(R.string.no_records_title),
+            modifier = Modifier.size(120.dp)
         )
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = stringResource(R.string.no_records_title),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = TextWhite
+            color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = stringResource(R.string.no_records_desc),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
             textAlign = TextAlign.Center,
-            lineHeight = 20.sp
+            lineHeight = 18.sp
         )
     }
 }
@@ -612,7 +861,7 @@ fun EmptyHistoryPlaceholder() {
 @Composable
 fun SessionHistoryCard(
     session: TraceSession,
-    emfUnit: com.example.data.EmfUnit = com.example.data.EmfUnit.MICROTESLA,
+    emfUnit: EmfUnit = EmfUnit.MICROTESLA,
     onShare: () -> Unit,
     onDelete: () -> Unit,
     onViewMapAndAnalytics: () -> Unit
@@ -626,22 +875,24 @@ fun SessionHistoryCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("session_card_${session.id}")
-            .border(0.5.dp, Color(0xFF1E293B).copy(alpha = 0.5f), RoundedCornerShape(16.dp)),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF0F172A).copy(alpha = 0.3f)),
+            .border(0.5.dp, Color(0xFF1E293B), RoundedCornerShape(16.dp)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF0B1324)),
         shape = RoundedCornerShape(16.dp)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(14.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                     Text(
                         text = session.name,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = TextWhite
+                        color = TextWhite,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         text = formattedDate,
@@ -656,9 +907,9 @@ fun SessionHistoryCard(
                     else -> GlowCyan
                 }
                 val severityText = when {
-                    session.maxEmf > 100f -> "HIGH"
-                    session.maxEmf > 60f -> "ELEVATED"
-                    else -> "SAFE"
+                    session.maxEmf > 100f -> stringResource(R.string.risk_high)
+                    session.maxEmf > 60f -> stringResource(R.string.risk_elevated)
+                    else -> stringResource(R.string.risk_safe)
                 }
 
                 Box(
@@ -672,62 +923,68 @@ fun SessionHistoryCard(
                         text = severityText,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold,
-                        color = severityColor
+                        color = severityColor,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             // Quick Stats summary row
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Column {
-                    Text(text = "PEAK FIELD", fontSize = 10.sp, color = TextMuted)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = stringResource(R.string.peak_field), fontSize = 9.sp, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         text = emfUnit.format(session.maxEmf),
-                        fontSize = 15.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextWhite,
-                        fontFamily = FontFamily.Monospace
+                        fontFamily = FontFamily.Monospace,
+                        maxLines = 1
                     )
                 }
-                Column {
-                    Text(text = "AVG FIELD", fontSize = 10.sp, color = TextMuted)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = stringResource(R.string.avg_field), fontSize = 9.sp, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         text = emfUnit.format(session.avgEmf),
-                        fontSize = 15.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextWhite,
-                        fontFamily = FontFamily.Monospace
+                        fontFamily = FontFamily.Monospace,
+                        maxLines = 1
                     )
                 }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(text = "RECORD DATA", fontSize = 10.sp, color = TextMuted)
+                Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                    Text(text = stringResource(R.string.record_data), fontSize = 9.sp, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         text = "GPX/CSV/JSON",
-                        fontSize = 11.sp,
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
-                        color = GlowCyan
+                        color = GlowCyan,
+                        maxLines = 1
                     )
                 }
             }
 
             if (session.notes.isNotBlank()) {
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Notes: ${session.notes}",
+                    text = session.notes,
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
             HorizontalDivider(color = Color.DarkGray.copy(alpha = 0.5f))
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
             // Footer Action Row
             Row(
@@ -737,42 +994,53 @@ fun SessionHistoryCard(
             ) {
                 Button(
                     onClick = onViewMapAndAnalytics,
-                    modifier = Modifier.testTag("view_session_map_button_${session.id}"),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp)
+                        .heightIn(min = 48.dp)
+                        .testTag("view_session_map_button_${session.id}"),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B)),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.Map, contentDescription = "View Map", tint = GlowCyan, modifier = Modifier.size(16.dp))
-                        Text(text = "MAP & ANALYTICS", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = GlowCyan)
+                        Icon(imageVector = Icons.Default.Map, contentDescription = null, tint = GlowCyan, modifier = Modifier.size(16.dp))
+                        Text(
+                            text = stringResource(R.string.session_analytics_insights),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = GlowCyan,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
 
-                Row {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(
                         onClick = onShare,
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(48.dp)
                             .testTag("share_data_button_${session.id}")
                     ) {
                         Icon(
                             imageVector = Icons.Default.Share,
-                            contentDescription = "Share data file",
+                            contentDescription = stringResource(R.string.export_title),
                             tint = GlowCyan
                         )
                     }
-                    Spacer(modifier = Modifier.width(8.dp))
                     IconButton(
                         onClick = onDelete,
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(48.dp)
                             .testTag("delete_session_button_${session.id}")
                     ) {
                         Icon(
                             imageVector = Icons.Default.DeleteOutline,
-                            contentDescription = "Delete record",
+                            contentDescription = stringResource(R.string.btn_purge),
                             tint = GlowRed
                         )
                     }
@@ -786,10 +1054,10 @@ fun shareTextData(context: Context, session: TraceSession, content: String, mime
     try {
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = mimeType
-            putExtra(Intent.EXTRA_SUBJECT, "FieldTrace Export [${fileExt.uppercase()}]: ${session.name}")
+            putExtra(Intent.EXTRA_SUBJECT, "FieldTrace [${fileExt.uppercase()}]: ${session.name}")
             putExtra(Intent.EXTRA_TEXT, content)
         }
-        context.startActivity(Intent.createChooser(shareIntent, "Export Session ($fileExt)"))
+        context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.export_title)))
     } catch (e: Exception) {
         e.printStackTrace()
     }

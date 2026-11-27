@@ -1,6 +1,5 @@
 package com.example.data
 
-import android.location.Location
 import com.example.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -25,11 +24,11 @@ class CellTowerRepository {
         val apiKey = try {
             val keyField = BuildConfig::class.java.getField("OPENCELLID_API_KEY")
             keyField.get(null) as? String ?: ""
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             ""
         }
 
-        if (apiKey.isNotEmpty() && apiKey != "null") {
+        if (apiKey.isNotBlank() && apiKey != "null") {
             try {
                 val url = "https://opencellid.org/cell/getBbox?key=$apiKey&bbox=${userLat - 0.02},${userLon - 0.02},${userLat + 0.02},${userLon + 0.02}&format=json"
                 val request = Request.Builder().url(url).build()
@@ -45,24 +44,38 @@ class CellTowerRepository {
                                     val cellObj = cellsArray.getJSONObject(i)
                                     val lat = cellObj.optDouble("lat", userLat)
                                     val lon = cellObj.optDouble("lon", userLon)
-                                    val radio = cellObj.optString("radio", "LTE")
-                                    val cellId = cellObj.optString("cell", "CID-$i")
+                                    val radio = cellObj.optString("radio", "LTE").uppercase()
+                                    val cellId = cellObj.optString("cell", "$i")
+                                    val mcc = cellObj.optInt("mcc", 0)
+                                    val mnc = cellObj.optInt("mnc", 0)
 
                                     val distMeters = calculateDistanceMeters(userLat, userLon, lat, lon).toInt()
-                                    val dbm = -50 - (distMeters / 15)
+                                    val dbm = (-50 - (distMeters / 15)).coerceAtLeast(-115)
                                     val rfPowerMw = (10.0.pow((dbm - 30) / 10.0) * 1000.0).toFloat()
                                     val emfContrib = (0.05f + (100f / maxOf(distMeters, 10)))
+
+                                    val bandLabel = when {
+                                        radio.contains("NR") || radio.contains("5G") -> "n78 • 3.5 GHz"
+                                        radio.contains("LTE") -> "LTE • 1800 MHz"
+                                        radio.contains("UMTS") -> "UMTS • 2100 MHz"
+                                        else -> "GSM • 900 MHz"
+                                    }
+                                    val operatorLabel = if (mcc > 0 && mnc > 0) {
+                                        "MCC $mcc / MNC $mnc"
+                                    } else {
+                                        "Cell #$cellId"
+                                    }
 
                                     towerList.add(
                                         CellTowerInfo(
                                             id = "CELL-$cellId",
-                                            radioType = radio.uppercase(),
-                                            carrierName = "Cellular Base Station $i",
-                                            frequencyBand = if (radio.lowercase().contains("lte")) "B3 (1800 MHz)" else "n78 (3.5 GHz)",
+                                            radioType = radio,
+                                            carrierName = operatorLabel,
+                                            frequencyBand = bandLabel,
                                             latitude = lat,
                                             longitude = lon,
                                             distanceMeters = distMeters,
-                                            signalStrengthDbm = maxOf(dbm, -110),
+                                            signalStrengthDbm = dbm,
                                             rfPowerDensityMwM2 = rfPowerMw,
                                             estimatedEmfContributionuT = emfContrib
                                         )
@@ -91,68 +104,26 @@ class CellTowerRepository {
             }
         }
 
-        // Fallback: Accurate local spatial cell tower infrastructure model around user GPS coordinates
-        return@withContext generateLocalRfInfrastructureModel(userLat, userLon)
-    }
-
-    private fun generateLocalRfInfrastructureModel(userLat: Double, userLon: Double): RfInfrastructureSummary {
-        // Generate 4 local RF towers positioned around the current GPS location
-        val offsets = listOf(
-            Triple(0.0018, 0.0012, "5G NR (n78 3.5 GHz)"),
-            Triple(-0.0025, 0.0019, "LTE-A (B3 1800 MHz)"),
-            Triple(0.0031, -0.0028, "LTE (B13 700 MHz)"),
-            Triple(-0.0014, -0.0022, "5G High-Band (n260 28 GHz)")
-        )
-
-        val carriers = listOf("T-Mobile 5G", "Verizon Ultra Wideband", "AT&T 5G+", "Regional Cell Tower")
-
-        val towers = offsets.mapIndexed { idx, (latOff, lonOff, band) ->
-            val towerLat = userLat + latOff
-            val towerLon = userLon + lonOff
-            val distM = calculateDistanceMeters(userLat, userLon, towerLat, towerLon).toInt()
-
-            val radio = if (band.contains("5G")) "5G NR" else "LTE"
-            val dbm = -55 - (distM / 20)
-            val powerMwM2 = (0.5f + (250f / maxOf(distM, 20))).coerceAtMost(15.0f)
-            val emfContrib = (0.02f + (80f / maxOf(distM, 30))).coerceAtMost(2.5f)
-
-            CellTowerInfo(
-                id = "CELL-${1000 + idx}",
-                radioType = radio,
-                carrierName = carriers[idx % carriers.size],
-                frequencyBand = band,
-                latitude = towerLat,
-                longitude = towerLon,
-                distanceMeters = distM,
-                signalStrengthDbm = dbm.coerceAtLeast(-115),
-                rfPowerDensityMwM2 = powerMwM2,
-                estimatedEmfContributionuT = emfContrib
-            )
-        }.sortedBy { it.distanceMeters }
-
-        val nearestDist = towers.first().distanceMeters
-        val totalPower = towers.sumOf { it.rfPowerDensityMwM2.toDouble() }.toFloat()
-        val status = getRfStatus(nearestDist, totalPower)
-
-        return RfInfrastructureSummary(
-            nearbyTowers = towers,
-            nearestTowerDistanceM = nearestDist,
-            totalRfPowerDensityMwM2 = totalPower,
-            rfDensityStatus = status,
+        // No OpenCelliD key configured or offline — never return fabricated cell towers
+        return@withContext RfInfrastructureSummary(
+            nearbyTowers = emptyList(),
+            nearestTowerDistanceM = null,
+            totalRfPowerDensityMwM2 = 0f,
+            rfDensityStatus = "UNAVAILABLE",
             isLiveOpenCellData = false
         )
     }
 
     private fun getRfStatus(nearestDistanceM: Int, totalPowerMwM2: Float): String {
         return when {
-            nearestDistanceM < 150 -> "HIGH RF TOWER PROXIMITY"
-            totalPowerMwM2 > 4.0f -> "MODERATE CELL DENSITY"
-            else -> "LOW RF EXPOSURE ZONE"
+            nearestDistanceM < 150 -> "HIGH"
+            totalPowerMwM2 > 4.0f -> "MODERATE"
+            else -> "LOW"
         }
     }
 
     private fun calculateDistanceMeters(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
-        val r = 6371000.0 // Earth radius in meters
+        val r = 6371000.0
         val dLat = Math.toRadians(lat2 - lat1)
         val dLon = Math.toRadians(lon2 - lon1)
         val a = sin(dLat / 2) * sin(dLat / 2) +

@@ -14,7 +14,14 @@ import com.example.R
 
 class EmfWidgetProvider : AppWidgetProvider() {
 
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        EmfWidgetUpdateWorker.schedulePeriodicUpdates(context)
+        EmfWidgetUpdateWorker.enqueueImmediateUpdate(context)
+    }
+
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        EmfWidgetUpdateWorker.schedulePeriodicUpdates(context)
         for (appWidgetId in appWidgetIds) {
             updateAppWidget(context, appWidgetManager, appWidgetId)
         }
@@ -22,72 +29,126 @@ class EmfWidgetProvider : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action == ACTION_TOGGLE_SCAN) {
-            val prefs = context.getSharedPreferences("fieldtrace_prefs", Context.MODE_PRIVATE)
-            val isScanning = prefs.getBoolean("is_widget_scanning", false)
+        when (intent.action) {
+            ACTION_TOGGLE_SCAN -> {
+                val prefs = context.getSharedPreferences(EmfWidgetUpdateWorker.PREFS_NAME, Context.MODE_PRIVATE)
+                val isScanning = prefs.getBoolean("is_widget_scanning", false)
 
-            val serviceIntent = Intent(context, EmfScanningService::class.java)
-            if (isScanning) {
-                context.stopService(serviceIntent)
-                prefs.edit().putBoolean("is_widget_scanning", false).apply()
-            } else {
-                context.startService(serviceIntent)
-                prefs.edit().putBoolean("is_widget_scanning", true).apply()
+                val serviceIntent = Intent(context, EmfScanningService::class.java)
+                if (isScanning) {
+                    context.stopService(serviceIntent)
+                    prefs.edit().putBoolean("is_widget_scanning", false).apply()
+                } else {
+                    ContextCompat.startForegroundService(context, serviceIntent)
+                    prefs.edit().putBoolean("is_widget_scanning", true).apply()
+                }
+
+                refreshAllWidgets(context)
             }
-
-            // Update widgets immediately
-            val appWidgetManager = AppWidgetManager.getInstance(context)
-            val component = ComponentName(context, EmfWidgetProvider::class.java)
-            val appWidgetIds = appWidgetManager.getAppWidgetIds(component)
-            onUpdate(context, appWidgetManager, appWidgetIds)
+            ACTION_REFRESH_WIDGET -> {
+                refreshAllWidgets(context)
+            }
         }
     }
 
     companion object {
         const val ACTION_TOGGLE_SCAN = "com.example.sensor.ACTION_TOGGLE_SCAN"
+        const val ACTION_REFRESH_WIDGET = "com.example.sensor.ACTION_REFRESH_WIDGET"
+        const val ACTION_QUICK_SCAN = "com.example.sensor.ACTION_QUICK_SCAN"
+        const val EXTRA_QUICK_SCAN = "extra_launch_quick_scan"
+
+        /**
+         * Persists the latest captured EMF reading and triggers an immediate widget update.
+         */
+        fun recordCapturedEmfReading(
+            context: Context,
+            lastEmfUt: Float,
+            peakEmfUt: Float = lastEmfUt,
+            timestampMs: Long = System.currentTimeMillis()
+        ) {
+            val prefs = context.getSharedPreferences(EmfWidgetUpdateWorker.PREFS_NAME, Context.MODE_PRIVATE)
+            val existingPeak = prefs.getFloat(EmfWidgetUpdateWorker.KEY_PEAK_EMF, 0f)
+            val resolvedPeak = maxOf(existingPeak, peakEmfUt, lastEmfUt)
+            prefs.edit()
+                .putFloat(EmfWidgetUpdateWorker.KEY_LAST_EMF, lastEmfUt)
+                .putFloat(EmfWidgetUpdateWorker.KEY_PEAK_EMF, resolvedPeak)
+                .putLong(EmfWidgetUpdateWorker.KEY_LAST_TIMESTAMP, timestampMs)
+                .apply()
+            refreshAllWidgets(context)
+        }
+
+        fun refreshAllWidgets(context: Context) {
+            val appWidgetManager = AppWidgetManager.getInstance(context)
+            val component = ComponentName(context, EmfWidgetProvider::class.java)
+            val appWidgetIds = appWidgetManager.getAppWidgetIds(component)
+            for (appWidgetId in appWidgetIds) {
+                updateAppWidget(context, appWidgetManager, appWidgetId)
+            }
+        }
 
         fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
-            val prefs = context.getSharedPreferences("fieldtrace_prefs", Context.MODE_PRIVATE)
+            val prefs = context.getSharedPreferences(EmfWidgetUpdateWorker.PREFS_NAME, Context.MODE_PRIVATE)
             val isScanning = prefs.getBoolean("is_widget_scanning", false)
-            val peakValue = prefs.getFloat("widget_peak_emf", 0f)
+            val peakValue = prefs.getFloat(EmfWidgetUpdateWorker.KEY_PEAK_EMF, 0f)
+            val lastCaptured = prefs.getFloat(EmfWidgetUpdateWorker.KEY_LAST_EMF, peakValue)
+            val displayEmf = if (lastCaptured > 0f) lastCaptured else peakValue
+            val displayPeak = maxOf(peakValue, displayEmf)
 
             val views = RemoteViews(context.packageName, R.layout.emf_widget_layout)
 
-            // Setup display values
-            views.setTextViewText(R.id.widget_peak_value, String.format("%.1f uT", peakValue))
+            views.setTextViewText(R.id.widget_title, context.getString(R.string.widget_title))
+            views.setTextViewText(R.id.widget_peak_label, context.getString(R.string.widget_last_reading))
+            views.setTextViewText(R.id.widget_peak_value, context.getString(R.string.widget_peak_fmt, displayEmf))
+            views.setTextViewText(R.id.widget_quick_scan_button, context.getString(R.string.widget_quick_scan))
 
-            if (isScanning) {
-                views.setTextViewText(R.id.widget_status, "SCAN ACTIVE")
-                views.setTextColor(R.id.widget_status, Color.parseColor("#10B981")) // active emerald green
-                views.setTextViewText(R.id.widget_toggle_button, "STOP")
-            } else {
-                views.setTextViewText(R.id.widget_status, "SCAN INACTIVE")
-                views.setTextColor(R.id.widget_status, Color.parseColor("#64748B")) // slate gray
-                views.setTextViewText(R.id.widget_toggle_button, "START")
+            val (severityLabel, severityColor) = when {
+                displayEmf >= 80f -> context.getString(R.string.status_strong) to Color.parseColor("#EF4444")
+                displayEmf >= 35f -> context.getString(R.string.status_elevated) to Color.parseColor("#F59E0B")
+                else -> context.getString(R.string.status_ambient) to Color.parseColor("#10B981")
             }
 
-            // PendingIntent for button click to toggle scanner
+            views.setTextViewText(
+                R.id.widget_last_meta,
+                context.getString(R.string.widget_updated_fmt, displayPeak, severityLabel)
+            )
+            views.setTextColor(R.id.widget_last_meta, severityColor)
+
+            if (isScanning) {
+                views.setTextViewText(R.id.widget_status, context.getString(R.string.widget_scan_active))
+                views.setTextColor(R.id.widget_status, Color.parseColor("#10B981"))
+                views.setTextViewText(R.id.widget_toggle_button, context.getString(R.string.widget_btn_stop))
+            } else {
+                views.setTextViewText(R.id.widget_status, context.getString(R.string.widget_scan_inactive))
+                views.setTextColor(R.id.widget_status, Color.parseColor("#94A3B8"))
+                views.setTextViewText(R.id.widget_toggle_button, context.getString(R.string.widget_btn_start))
+            }
+
             val toggleIntent = Intent(context, EmfWidgetProvider::class.java).apply {
                 action = ACTION_TOGGLE_SCAN
             }
             val togglePendingIntent = PendingIntent.getBroadcast(
                 context,
-                0,
+                1001,
                 toggleIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.widget_toggle_button, togglePendingIntent)
 
-            // PendingIntent to launch MainActivity when clicking the widget body
-            val openAppIntent = Intent(context, MainActivity::class.java)
-            val openAppPendingIntent = PendingIntent.getActivity(
+            val quickScanIntent = Intent(context, MainActivity::class.java).apply {
+                action = ACTION_QUICK_SCAN
+                putExtra(EXTRA_QUICK_SCAN, true)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            val quickScanPendingIntent = PendingIntent.getActivity(
                 context,
-                0,
-                openAppIntent,
+                1002,
+                quickScanIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(R.id.widget_title, openAppPendingIntent)
-            views.setOnClickPendingIntent(R.id.widget_peak_value, openAppPendingIntent)
+            views.setOnClickPendingIntent(R.id.widget_quick_scan_button, quickScanPendingIntent)
+            views.setOnClickPendingIntent(R.id.widget_root_container, quickScanPendingIntent)
+            views.setOnClickPendingIntent(R.id.widget_title, quickScanPendingIntent)
+            views.setOnClickPendingIntent(R.id.widget_peak_value, quickScanPendingIntent)
 
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }

@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -29,7 +29,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -42,12 +41,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.R
 import com.example.sensor.VibrationPattern
 import com.example.ui.FieldTraceViewModel
 import com.example.ui.theme.GlowAmber
@@ -60,7 +61,6 @@ fun VibrationCustomizerDialog(
     viewModel: FieldTraceViewModel,
     onDismiss: () -> Unit
 ) {
-    val isVibeEnabled by viewModel.isVibrationEnabled.collectAsState()
     val patternLow by viewModel.patternLow.collectAsState()
     val patternMedium by viewModel.patternMedium.collectAsState()
     val patternHigh by viewModel.patternHigh.collectAsState()
@@ -98,6 +98,7 @@ fun VibrationCustomizerDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(
+                        modifier = Modifier.weight(1f).padding(end = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
@@ -107,30 +108,43 @@ fun VibrationCustomizerDialog(
                             tint = GlowCyan,
                             modifier = Modifier.size(24.dp)
                         )
-                        Column {
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "TACTILE SYNTHESIZER",
+                                text = stringResource(R.string.vibe_dialog_sub),
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = GlowCyan,
-                                letterSpacing = 1.5.sp
+                                letterSpacing = 1.2.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = "Vibration Patterns",
+                                text = stringResource(R.string.vibe_dialog_title),
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Black,
-                                color = Color.White
+                                color = Color.White,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
 
-                    IconButton(onClick = onDismiss, modifier = Modifier.testTag("close_vibration_customizer")) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("close_vibration_customizer")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.btn_close),
+                            tint = Color.White
+                        )
                     }
                 }
 
                 Text(
-                    text = "Assign distinct haptic profiles to different EMF field intensities. This lets you blind-survey magnetic boundaries entirely through physical touch sensations.",
+                    text = stringResource(R.string.vibe_dialog_desc),
                     fontSize = 11.sp,
                     color = TextMuted,
                     lineHeight = 16.sp
@@ -138,7 +152,7 @@ fun VibrationCustomizerDialog(
 
                 // 1. LOW INTENSITY CONFIG (< 35 uT)
                 VibrationTierSelector(
-                    label = "LOW INTENSITY FIELD (< 35 uT)",
+                    label = stringResource(R.string.vibe_low_label),
                     color = GlowCyan,
                     currentPattern = patternLow,
                     expanded = expandedLow,
@@ -148,7 +162,6 @@ fun VibrationCustomizerDialog(
                         expandedLow = false
                     },
                     onTestClick = {
-                        // Test haptic response instantly
                         viewModel.setVibrationPatternForTier("low", patternLow)
                         viewModel.triggerManualVibrationTest(30f)
                     },
@@ -157,7 +170,7 @@ fun VibrationCustomizerDialog(
 
                 // 2. MEDIUM INTENSITY CONFIG (35 - 80 uT)
                 VibrationTierSelector(
-                    label = "MEDIUM INTENSITY FIELD (35 - 80 uT)",
+                    label = stringResource(R.string.vibe_med_label),
                     color = GlowAmber,
                     currentPattern = patternMedium,
                     expanded = expandedMedium,
@@ -175,7 +188,7 @@ fun VibrationCustomizerDialog(
 
                 // 3. HIGH INTENSITY CONFIG (> 80 uT)
                 VibrationTierSelector(
-                    label = "HIGH / WARNING FIELD (> 80 uT)",
+                    label = stringResource(R.string.vibe_high_label),
                     color = GlowRed,
                     currentPattern = patternHigh,
                     expanded = expandedHigh,
@@ -191,16 +204,23 @@ fun VibrationCustomizerDialog(
                     testTag = "high"
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(4.dp))
 
                 Button(
                     onClick = onDismiss,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp),
+                        .heightIn(min = 48.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = GlowCyan)
                 ) {
-                    Text("SAVE & CONFIRM", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text(
+                        text = stringResource(R.string.vibe_save),
+                        color = Color.Black,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
         }
@@ -233,7 +253,9 @@ private fun VibrationTierSelector(
                 fontSize = 9.sp,
                 fontWeight = FontWeight.Bold,
                 color = color,
-                letterSpacing = 1.sp
+                letterSpacing = 1.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
 
             Row(
@@ -241,25 +263,39 @@ private fun VibrationTierSelector(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Dropdown selector
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(Color(0xFF0F172A))
                         .border(0.5.dp, Color(0xFF1E293B), RoundedCornerShape(8.dp))
                         .clickable { onExpandedChange(true) }
                         .padding(horizontal = 10.dp, vertical = 8.dp)
-                        .testTag("pattern_selector_$testTag")
+                        .testTag("pattern_selector_$testTag"),
+                    contentAlignment = Alignment.CenterStart
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column {
-                            Text(currentPattern.displayName, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                            Text(currentPattern.description, fontSize = 8.sp, color = TextMuted)
+                        Column(modifier = Modifier.weight(1f).padding(end = 6.dp)) {
+                            Text(
+                                text = stringResource(currentPattern.titleResId),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = stringResource(currentPattern.descResId),
+                                fontSize = 8.sp,
+                                color = TextMuted,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                         Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = null, tint = Color.White)
                     }
@@ -269,12 +305,25 @@ private fun VibrationTierSelector(
                         onDismissRequest = { onExpandedChange(false) },
                         modifier = Modifier.background(Color(0xFF0F172A))
                     ) {
-                        VibrationPattern.values().forEach { pattern ->
+                        VibrationPattern.entries.forEach { pattern ->
                             DropdownMenuItem(
                                 text = {
                                     Column {
-                                        Text(pattern.displayName, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                                        Text(pattern.description, color = TextMuted, fontSize = 8.sp)
+                                        Text(
+                                            text = stringResource(pattern.titleResId),
+                                            color = Color.White,
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        Text(
+                                            text = stringResource(pattern.descResId),
+                                            color = TextMuted,
+                                            fontSize = 9.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
                                     }
                                 },
                                 onClick = { onPatternSelect(pattern) }
@@ -283,11 +332,10 @@ private fun VibrationTierSelector(
                     }
                 }
 
-                // Test click haptic button
                 IconButton(
                     onClick = onTestClick,
                     modifier = Modifier
-                        .size(36.dp)
+                        .size(48.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(color.copy(alpha = 0.15f))
                         .border(0.5.dp, color, RoundedCornerShape(8.dp))
@@ -295,7 +343,7 @@ private fun VibrationTierSelector(
                 ) {
                     Icon(
                         imageVector = Icons.Default.PlayArrow,
-                        contentDescription = "Test vibration",
+                        contentDescription = label,
                         tint = color,
                         modifier = Modifier.size(18.dp)
                     )

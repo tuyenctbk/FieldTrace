@@ -1,71 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="12dp"
-    android:background="@android:color/black"
+    android:background="@drawable/bg_emf_widget_card"
     android:gravity="center_vertical">
 
-    <TextView
-        android:id="@+id/widget_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="FIELDTRACE MINI"
-        android:textColor="#0288D1"
-        android:textSize="10sp"
-        android:textStyle="bold"
-        android:letterSpacing="0.1" />
-
+    <!-- Top Header Row: Brand Title + Background Audio Status Toggle -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="6dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/widget_title"
+            android:textColor="#00E5FF"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/widget_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:text="@string/widget_scan_inactive"
+            android:textColor="#94A3B8"
+            android:textSize="8sp"
+            android:textStyle="bold"
+            android:maxLines="1" />
+
+        <Button
+            android:id="@+id/widget_toggle_button"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:minWidth="54dp"
+            android:minHeight="30dp"
+            android:background="@drawable/bg_emf_widget_secondary_btn"
+            android:textColor="#E2E8F0"
+            android:text="@string/widget_btn_start"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:paddingHorizontal="8dp" />
+    </LinearLayout>
+
+    <!-- Main Content Row: Last Captured EMF Reading + Quick Scan Action Button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
         android:gravity="center_vertical">
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_marginEnd="8dp"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/widget_peak_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="SESSION PEAK"
+                android:text="@string/widget_last_reading"
                 android:textColor="#94A3B8"
-                android:textSize="9sp" />
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
 
             <TextView
                 android:id="@+id/widget_peak_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="0.0 uT"
+                android:layout_marginTop="1dp"
+                android:text="@string/widget_default_peak"
                 android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
 
             <TextView
-                android:id="@+id/widget_status"
+                android:id="@+id/widget_last_meta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="SCAN INACTIVE"
-                android:textColor="#64748B"
-                android:textSize="8sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="1dp"
+                android:text="@string/status_ambient"
+                android:textColor="#10B981"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
         </LinearLayout>
 
         <Button
-            android:id="@+id/widget_toggle_button"
+            android:id="@+id/widget_quick_scan_button"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:background="#0F172A"
-            android:textColor="#FFFFFF"
-            android:text="START"
+            android:layout_height="48dp"
+            android:minWidth="104dp"
+            android:minHeight="48dp"
+            android:background="@drawable/bg_emf_widget_quick_scan_btn"
+            android:textColor="#020617"
+            android:text="@string/widget_quick_scan"
             android:textSize="11sp"
             android:textStyle="bold"
-            android:paddingHorizontal="12dp" />
+            android:paddingHorizontal="14dp" />
     </LinearLayout>
 </LinearLayout>
