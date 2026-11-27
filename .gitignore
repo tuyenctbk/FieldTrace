@@ -1,6 +1,9 @@
-# Gradle & Build Output
+# Gradle, Kotlin & Build Output
 .gradle/
 .gradle_home/
+.kotlin/
+**/.kotlin/
+*.salive
 build/
 **/build/
 /captures/
@@ -8,16 +11,31 @@ build/
 .cxx/
 **/.externalNativeBuild/
 **/.cxx/
+proguard/
 
-# Android & Java Build Artifacts
+# Android & Java Build / Signing Artifacts
 *.apk
 *.ap_
+*.apks
 *.aab
+*.aar
+*.idsig
 *.dex
 *.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.so
 *.dylib
 *.dll
+app/release/
+
+# Profiling, Diagnostics & Test Artifacts
+*.hprof
+*.profraw
+*.ec
+jacoco.exec
+*_compare.png
+*_actual.png
 
 # IDEs & Editors
 .idea/
@@ -29,23 +47,37 @@ build/
 .classpath
 .project
 
-# Android Studio Diagnostics
-*.hprof
-
-# Local Configurations, Secrets & Keystores
+# Local Configurations, Secrets, Firebase & Keystores
 local.properties
 secrets.properties
+keystore.properties
+signing.properties
+google-services.json
+**/google-services.json
+*service-account*.json
+*firebase-adminsdk*.json
+.firebase/
 .env
-.env.local
-.env.*.local
+.env.*
 !.env.example
 *.jks
 *.keystore
 *.p12
+*.pfx
+*.bks
+*.pk8
 *.pem
 *.key
 
-# Local Build Scripts & Temp Logs
+# Node & Python Tooling Caches
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local Build Scripts, Merge Backups & Temp Logs
 build_*.sh
 *.log
 *-debug.log
@@ -53,6 +85,8 @@ tmp/
 *.tmp
 *.bak
 *.swp
+*.orig
+*.rej
 *~
 
 # Operating System Files

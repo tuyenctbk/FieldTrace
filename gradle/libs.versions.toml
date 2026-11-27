@@ -42,7 +42,7 @@ googleServices = "4.5.0"
 credentials = "1.5.0"
 googleid = "1.1.1"
 workRuntime = "2.9.1"
-billingKtx = "7.1.1"
+billingKtx = "9.1.0"
 zxingCore = "3.5.3"
 
 

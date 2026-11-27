@@ -54,6 +54,7 @@ class GooglePlayBillingManager(
 
     private val billingClient: BillingClient = BillingClient.newBuilder(appContext)
         .setListener(this)
+        .enableAutoServiceReconnection()
         .enablePendingPurchases(
             PendingPurchasesParams.newBuilder()
                 .enableOneTimeProducts()
@@ -223,6 +224,7 @@ class GooglePlayBillingManager(
                     _billingStatus.value = BillingUiStatus.Processing(appContext.getString(R.string.billing_completing))
                 }
                 BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> {
+                    restoreExistingPurchases()
                     onVerifiedSupporterPurchase()
                     _billingStatus.value = BillingUiStatus.Success(
                         appContext.getString(R.string.billing_restored)
@@ -276,6 +278,7 @@ class GooglePlayBillingManager(
                 _billingStatus.value = BillingUiStatus.Idle
             }
             BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> {
+                scope.launch { restoreExistingPurchases() }
                 onVerifiedSupporterPurchase()
                 _billingStatus.value = BillingUiStatus.Success(
                     appContext.getString(R.string.billing_restored)
@@ -294,16 +297,20 @@ class GooglePlayBillingManager(
 
     private suspend fun handleVerifiedPurchase(purchase: Purchase, silentRestore: Boolean) {
         try {
-            if (!purchase.isAcknowledged) {
+            // Consuming a one-time donation both acknowledges it and allows future repeat donations.
+            val consumeParams = ConsumeParams.newBuilder()
+                .setPurchaseToken(purchase.purchaseToken)
+                .build()
+            val consumeResult = billingClient.consumePurchase(consumeParams)
+            if (consumeResult.billingResult.responseCode != BillingClient.BillingResponseCode.OK &&
+                !purchase.isAcknowledged
+            ) {
+                // Fallback to acknowledge so Google Play does not auto-refund after 3 days.
                 val ackParams = AcknowledgePurchaseParams.newBuilder()
                     .setPurchaseToken(purchase.purchaseToken)
                     .build()
                 billingClient.acknowledgePurchase(ackParams)
             }
-            val consumeParams = ConsumeParams.newBuilder()
-                .setPurchaseToken(purchase.purchaseToken)
-                .build()
-            billingClient.consumePurchase(consumeParams)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

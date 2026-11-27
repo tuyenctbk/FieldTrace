@@ -1,1 +1,8 @@
-/build
+/build/
+/release/
+/.cxx/
+/.externalNativeBuild/
+/.kotlin/
+/google-services.json
+src/test/screenshots/*_compare.png
+src/test/screenshots/*_actual.png
