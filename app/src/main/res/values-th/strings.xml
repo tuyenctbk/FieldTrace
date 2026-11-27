@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">แผนที่เชิงพื้นที่ประวัติ</string>
     <string name="session_analytics_insights">การวิเคราะห์และข้อมูลเชิงลึก</string>
     <string name="peak_magnitude_node">โหนดความเข้มสูงสุด</string>
-    <string name="anomaly_rate">อัตราความผิดปกติ</string>
+    <string name="anomaly_rate" formatted="false">อัตราความผิดปกติ</string>
     <string name="duration">ระยะเวลา</string>
     <string name="path_distance">ระยะทางเส้นทาง</string>
     <string name="frequency_band">ย่านความถี่</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">โหมดกลางวัน</string>
     <string name="settings_ai_title">เอนจินวิเคราะห์ AI</string>
     <string name="settings_support_banner">สนับสนุนการพัฒนา FieldTrace</string>
-    <string name="settings_support_sub">ไร้โฆษณา 100% • Google Play, PayPal QR และ Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">ไร้โฆษณา 100% • Google Play, PayPal QR และ Ko-fi</string>
     <string name="settings_open_support">เปิดหน้าสนับสนุน</string>
     <string name="settings_tools">เครื่องมือสนาม</string>
     <string name="settings_guide_title">คู่มือสนามแม่เหล็ก EMF</string>
     <string name="settings_guide_sub">ดูคำแนะนำเริ่มต้นและเกณฑ์ความปลอดภัย EMF</string>
     <string name="select_language">เลือกภาษา (รองรับ 40 ภาษา)</string>
-    <string name="firebase_free_notice">เปิดใช้งาน Firebase Analytics &amp; Crashlytics (ฟรี 100%)</string>
+    <string name="firebase_free_notice" formatted="false">เปิดใช้งาน Firebase Analytics &amp; Crashlytics (ฟรี 100%)</string>
     <string name="support_title">สนับสนุน FIELDTRACE</string>
     <string name="support_sub">แอปอินดี้ไร้โฆษณา • เลือกช่องทางสนับสนุน</string>
     <string name="support_active_badge">ผู้สนับสนุนหลัก</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">สนับสนุนนักพัฒนาอิสระผ่านทิปบน Ko-fi</string>
     <string name="support_kofi_open">เปิด KO-FI</string>
     <string name="support_banner_title">ชอบใช้ FieldTrace ไหม?</string>
-    <string name="support_banner_sub">เครื่องมืออินดี้ไร้โฆษณา 100% เลี้ยงกาแฟนักพัฒนาสักแก้ว!</string>
+    <string name="support_banner_sub" formatted="false">เครื่องมืออินดี้ไร้โฆษณา 100% เลี้ยงกาแฟนักพัฒนาสักแก้ว!</string>
     <string name="support_banner_cta">สนับสนุน</string>
     <string name="support_postop_title">ทำงานเสร็จสิ้น!</string>
     <string name="support_postop_sub">มีประโยชน์ไหม? ร่วมสนับสนุนผู้พัฒนา</string>

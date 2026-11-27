@@ -1,10 +1,10 @@
 package com.example.ui.components
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
-import android.provider.MediaStore
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -62,6 +62,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,10 +83,16 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
+import com.example.ai.AiModelConfig
 import com.example.ai.DiagnosticTier
 import com.example.ai.DiagnosticUiState
 import com.example.ai.EmfDiagnosticReport
 import com.example.ai.EmfRiskLevel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.math.max
+import kotlin.math.roundToInt
 import com.example.data.QuotaSyncSource
 import com.example.data.ScanHistoryEntity
 import com.example.data.UsageFeature
@@ -117,21 +124,54 @@ fun AiDiagnosticianPanel(
     var selectedScanDetail by remember { mutableStateOf<ScanHistoryEntity?>(null) }
     var graceNotice by remember { mutableStateOf<String?>(null) }
 
+    val coroutineScope = rememberCoroutineScope()
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? ->
         if (uri != null) {
-            attachedPhoto = runCatching {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    val source = ImageDecoder.createSource(context.contentResolver, uri)
-                    ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
-                        decoder.isMutableRequired = false
-                    }
-                } else {
-                    @Suppress("DEPRECATION")
-                    MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
+            coroutineScope.launch {
+                val decoded = withContext(Dispatchers.IO) {
+                    runCatching {
+                        val maxEdge = AiModelConfig.MAX_IMAGE_EDGE_PX
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                            val source = ImageDecoder.createSource(context.contentResolver, uri)
+                            ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                                // Software allocator required so JPEG compression & AI vision encoding never crash on HARDWARE bitmaps
+                                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                                decoder.isMutableRequired = false
+                                val maxDim = max(info.size.width, info.size.height)
+                                if (maxDim > maxEdge) {
+                                    val scale = maxEdge.toFloat() / maxDim.toFloat()
+                                    decoder.setTargetSize(
+                                        (info.size.width * scale).roundToInt().coerceAtLeast(1),
+                                        (info.size.height * scale).roundToInt().coerceAtLeast(1)
+                                    )
+                                }
+                            }
+                        } else {
+                            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                            context.contentResolver.openInputStream(uri)?.use {
+                                BitmapFactory.decodeStream(it, null, bounds)
+                            }
+                            var sampleSize = 1
+                            val maxDim = max(bounds.outWidth, bounds.outHeight)
+                            while (maxDim / sampleSize > maxEdge * 2) {
+                                sampleSize *= 2
+                            }
+                            val opts = BitmapFactory.Options().apply {
+                                inSampleSize = sampleSize
+                                inPreferredConfig = Bitmap.Config.ARGB_8888
+                            }
+                            context.contentResolver.openInputStream(uri)?.use {
+                                BitmapFactory.decodeStream(it, null, opts)
+                            }
+                        }
+                    }.getOrNull()
                 }
-            }.getOrNull()
+                if (decoded != null) {
+                    attachedPhoto = decoded
+                }
+            }
         }
     }
 

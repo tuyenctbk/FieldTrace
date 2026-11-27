@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">СОХРАНЁННАЯ КАРТА</string>
     <string name="session_analytics_insights">АНАЛИТИКА И СТАТИСТИКА СЕССИИ</string>
     <string name="peak_magnitude_node">УЗЕЛ МАКСИМАЛЬНОЙ ИНТЕНСИВНОСТИ</string>
-    <string name="anomaly_rate">УРОВЕНЬ АНОМАЛИЙ</string>
+    <string name="anomaly_rate" formatted="false">УРОВЕНЬ АНОМАЛИЙ</string>
     <string name="duration">ДЛИТЕЛЬНОСТЬ</string>
     <string name="path_distance">ДИСТАНЦИЯ ПУТИ</string>
     <string name="frequency_band">ДИАПАЗОН ЧАСТОТ</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">Дневной режим</string>
     <string name="settings_ai_title">ИИ-ДВИЖОК ДИАГНОСТИКИ</string>
     <string name="settings_support_banner">Поддержать разработку FieldTrace</string>
-    <string name="settings_support_sub">100% без рекламы • Google Play, PayPal QR и Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% без рекламы • Google Play, PayPal QR и Ko-fi</string>
     <string name="settings_open_support">ОТКРЫТЬ ПОДДЕРЖКУ</string>
     <string name="settings_tools">ИНСТРУМЕНТЫ</string>
     <string name="settings_guide_title">СПРАВОЧНИК ЭМП</string>
     <string name="settings_guide_sub">Повторить обучение и безопасные нормы ЭМП</string>
     <string name="select_language">Выберите язык (40 поддерживаемых)</string>
-    <string name="firebase_free_notice">Firebase Analytics и Crashlytics включены (100% бесплатно)</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Analytics и Crashlytics включены (100% бесплатно)</string>
     <string name="support_title">ПОДДЕРЖАТЬ FIELDTRACE</string>
     <string name="support_sub">Инди-утилита без рекламы • Выберите способ</string>
     <string name="support_active_badge">АКТИВНЫЙ СПОНСОР</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Поддержите независимую разработку через Ko-fi.</string>
     <string name="support_kofi_open">ОТКРЫТЬ KO-FI</string>
     <string name="support_banner_title">Нравится FieldTrace?</string>
-    <string name="support_banner_sub">Инди-утилита на 100% без рекламы. Угостите разработчика кофе!</string>
+    <string name="support_banner_sub" formatted="false">Инди-утилита на 100% без рекламы. Угостите разработчика кофе!</string>
     <string name="support_banner_cta">ПОДДЕРЖАТЬ</string>
     <string name="support_postop_title">Задача выполнена!</string>
     <string name="support_postop_sub">Полезно? Поддержите разработку.</string>

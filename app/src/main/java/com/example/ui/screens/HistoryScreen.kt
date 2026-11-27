@@ -48,7 +48,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -568,12 +567,11 @@ private fun TraceSessionViewerModal(
 ) {
     BackHandler { onDismiss() }
 
-    val points = remember { mutableStateListOf<TracePoint>() }
+    var points by remember(session.id) { mutableStateOf<List<TracePoint>>(emptyList()) }
 
     LaunchedEffect(session.id) {
         viewModel.getPointsForSession(session.id).take(1).collect { fetched ->
-            points.clear()
-            points.addAll(fetched)
+            points = fetched
         }
     }
 
@@ -584,9 +582,16 @@ private fun TraceSessionViewerModal(
     val riskRating = remember(session.maxEmf, anomalyPct) { TraceAnalyticsCalculator.getRiskRating(session.maxEmf, anomalyPct) }
 
     val formattedDuration = remember(durationMs) {
-        val seconds = (durationMs / 1000) % 60
-        val minutes = (durationMs / (1000 * 60)) % 60
-        String.format(Locale.US, "%02dm %02ds", minutes, seconds)
+        val totalSeconds = durationMs / 1000
+        val seconds = totalSeconds % 60
+        val totalMinutes = totalSeconds / 60
+        val minutes = totalMinutes % 60
+        val hours = totalMinutes / 60
+        if (hours > 0) {
+            String.format(Locale.US, "%dh %02dm %02ds", hours, minutes, seconds)
+        } else {
+            String.format(Locale.US, "%02dm %02ds", minutes, seconds)
+        }
     }
 
     val formattedDate = remember(session.timestamp) {

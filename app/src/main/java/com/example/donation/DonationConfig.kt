@@ -40,8 +40,8 @@ object DonationConfig {
 enum class DonationTier(
     val productId: String,
     val fallbackPrice: String,
-    @StringRes val titleResId: Int,
-    @StringRes val subtitleResId: Int
+    @param:StringRes val titleResId: Int,
+    @param:StringRes val subtitleResId: Int
 ) {
     TIER_1(
         productId = "fieldtrace_donate_tier1",

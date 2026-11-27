@@ -77,6 +77,25 @@ fun WiringDetectionOverlay(
         max(0.8f, 12.0f - (emfMag / 12f)).coerceIn(0.8f, 15.0f)
     } else 0f
 
+    Box(modifier = modifier.fillMaxSize()) {
+        AnimatedVisibility(
+            visible = isWiringDetected,
+            enter = fadeIn() + slideInVertically(initialOffsetY = { -it / 2 }),
+            exit = fadeOut() + slideOutVertically(targetOffsetY = { -it / 2 })
+        ) {
+            WiringHazardActiveContent(
+                confidence = confidence,
+                estimatedDepthCm = estimatedDepthCm
+            )
+        }
+    }
+}
+
+@Composable
+private fun WiringHazardActiveContent(
+    confidence: Float,
+    estimatedDepthCm: Float
+) {
     val infiniteTransition = rememberInfiniteTransition(label = "WiringHazardPulse")
     val pulseAlpha by infiniteTransition.animateFloat(
         initialValue = 0.2f,
@@ -98,226 +117,218 @@ fun WiringDetectionOverlay(
         label = "ScanLineMovement"
     )
 
-    Box(modifier = modifier.fillMaxSize()) {
-        AnimatedVisibility(
-            visible = isWiringDetected,
-            enter = fadeIn() + slideInVertically(initialOffsetY = { -it / 2 }),
-            exit = fadeOut() + slideOutVertically(targetOffsetY = { -it / 2 })
+    Box(modifier = Modifier.fillMaxSize()) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("wiring_hazard_corner_canvas")
         ) {
-            Box(modifier = Modifier.fillMaxSize()) {
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .testTag("wiring_hazard_corner_canvas")
+            val w = size.width
+            val h = size.height
+            val cornerLen = 32.dp.toPx()
+            val strokeW = 4.dp.toPx()
+            val hazardColor = GlowRed.copy(alpha = pulseAlpha)
+
+            drawPath(
+                path = Path().apply {
+                    moveTo(0f, cornerLen)
+                    lineTo(0f, 0f)
+                    lineTo(cornerLen, 0f)
+                },
+                color = hazardColor,
+                style = Stroke(width = strokeW, cap = StrokeCap.Square)
+            )
+
+            drawPath(
+                path = Path().apply {
+                    moveTo(w - cornerLen, 0f)
+                    lineTo(w, 0f)
+                    lineTo(w, cornerLen)
+                },
+                color = hazardColor,
+                style = Stroke(width = strokeW, cap = StrokeCap.Square)
+            )
+
+            drawPath(
+                path = Path().apply {
+                    moveTo(0f, h - cornerLen)
+                    lineTo(0f, h)
+                    lineTo(cornerLen, h)
+                },
+                color = hazardColor,
+                style = Stroke(width = strokeW, cap = StrokeCap.Square)
+            )
+
+            drawPath(
+                path = Path().apply {
+                    moveTo(w - cornerLen, h)
+                    lineTo(w, h)
+                    lineTo(w, h - cornerLen)
+                },
+                color = hazardColor,
+                style = Stroke(width = strokeW, cap = StrokeCap.Square)
+            )
+
+            drawRect(
+                color = hazardColor.copy(alpha = pulseAlpha * 0.3f),
+                style = Stroke(width = 1.5.dp.toPx())
+            )
+
+            val laserY = hazardScanLineOffset * h
+            drawLine(
+                color = GlowRed.copy(alpha = 0.6f),
+                start = Offset(0f, laserY),
+                end = Offset(w, laserY),
+                strokeWidth = 1.5.dp.toPx(),
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f)
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFF2A080C).copy(alpha = 0.95f),
+                            Color(0xFF150406).copy(alpha = 0.92f)
+                        )
+                    )
+                )
+                .border(
+                    width = 1.dp,
+                    brush = Brush.horizontalGradient(
+                        colors = listOf(GlowRed, GlowAmber, GlowRed)
+                    ),
+                    shape = RoundedCornerShape(14.dp)
+                )
+                .padding(12.dp)
+                .testTag("wiring_detection_indicator_overlay")
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val w = size.width
-                    val h = size.height
-                    val cornerLen = 32.dp.toPx()
-                    val strokeW = 4.dp.toPx()
-                    val hazardColor = GlowRed.copy(alpha = pulseAlpha)
+                    Row(
+                        modifier = Modifier.weight(1f).padding(end = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .background(GlowRed.copy(alpha = pulseAlpha * 0.4f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Bolt,
+                                contentDescription = stringResource(R.string.concealed_ac_wiring),
+                                tint = GlowAmber,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
 
-                    drawPath(
-                        path = Path().apply {
-                            moveTo(0f, cornerLen)
-                            lineTo(0f, 0f)
-                            lineTo(cornerLen, 0f)
-                        },
-                        color = hazardColor,
-                        style = Stroke(width = strokeW, cap = StrokeCap.Square)
-                    )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.concealed_ac_wiring),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Black,
+                                color = GlowRed,
+                                letterSpacing = 1.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = stringResource(R.string.high_intensity_emf_conductor),
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = GlowAmber,
+                                letterSpacing = 0.4.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
 
-                    drawPath(
-                        path = Path().apply {
-                            moveTo(w - cornerLen, 0f)
-                            lineTo(w, 0f)
-                            lineTo(w, cornerLen)
-                        },
-                        color = hazardColor,
-                        style = Stroke(width = strokeW, cap = StrokeCap.Square)
-                    )
-
-                    drawPath(
-                        path = Path().apply {
-                            moveTo(0f, h - cornerLen)
-                            lineTo(0f, h)
-                            lineTo(cornerLen, h)
-                        },
-                        color = hazardColor,
-                        style = Stroke(width = strokeW, cap = StrokeCap.Square)
-                    )
-
-                    drawPath(
-                        path = Path().apply {
-                            moveTo(w - cornerLen, h)
-                            lineTo(w, h)
-                            lineTo(w, h - cornerLen)
-                        },
-                        color = hazardColor,
-                        style = Stroke(width = strokeW, cap = StrokeCap.Square)
-                    )
-
-                    drawRect(
-                        color = hazardColor.copy(alpha = pulseAlpha * 0.3f),
-                        style = Stroke(width = 1.5.dp.toPx())
-                    )
-
-                    val laserY = hazardScanLineOffset * h
-                    drawLine(
-                        color = GlowRed.copy(alpha = 0.6f),
-                        start = Offset(0f, laserY),
-                        end = Offset(w, laserY),
-                        strokeWidth = 1.5.dp.toPx(),
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(GlowRed)
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.live_wire),
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Black,
+                            color = Color.Black,
+                            letterSpacing = 0.8.sp,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
                 }
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(
-                                    Color(0xFF2A080C).copy(alpha = 0.95f),
-                                    Color(0xFF150406).copy(alpha = 0.92f)
-                                )
-                            )
-                        )
-                        .border(
-                            width = 1.dp,
-                            brush = Brush.horizontalGradient(
-                                colors = listOf(GlowRed, GlowAmber, GlowRed)
-                            ),
-                            shape = RoundedCornerShape(14.dp)
-                        )
-                        .padding(12.dp)
-                        .testTag("wiring_detection_indicator_overlay")
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
+                    Column(modifier = Modifier.weight(1f)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Row(
-                                modifier = Modifier.weight(1f).padding(end = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(28.dp)
-                                        .clip(CircleShape)
-                                        .background(GlowRed.copy(alpha = pulseAlpha * 0.4f)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Bolt,
-                                        contentDescription = stringResource(R.string.concealed_ac_wiring),
-                                        tint = GlowAmber,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = stringResource(R.string.concealed_ac_wiring),
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Black,
-                                        color = GlowRed,
-                                        letterSpacing = 1.sp,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.high_intensity_emf_conductor),
-                                        fontSize = 9.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = GlowAmber,
-                                        letterSpacing = 0.4.sp,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
-
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .background(GlowRed)
-                                    .padding(horizontal = 8.dp, vertical = 4.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.live_wire),
-                                    fontSize = 9.sp,
-                                    fontWeight = FontWeight.Black,
-                                    color = Color.Black,
-                                    letterSpacing = 0.8.sp,
-                                    maxLines = 1,
-                                    softWrap = false
-                                )
-                            }
+                            Text(
+                                text = stringResource(R.string.pattern_match),
+                                fontSize = 8.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = TextMuted
+                            )
+                            Text(
+                                text = String.format(Locale.US, "%.0f%%", confidence * 100f),
+                                fontSize = 9.sp,
+                                fontFamily = FontFamily.Monospace,
+                                fontWeight = FontWeight.Bold,
+                                color = GlowAmber
+                            )
                         }
+                        Spacer(modifier = Modifier.height(3.dp))
+                        LinearProgressIndicator(
+                            progress = { confidence.coerceIn(0f, 1f) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(4.dp)
+                                .clip(RoundedCornerShape(2.dp)),
+                            color = GlowRed,
+                            trackColor = Color(0xFF3F1216)
+                        )
+                    }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.pattern_match),
-                                        fontSize = 8.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TextMuted
-                                    )
-                                    Text(
-                                        text = String.format(Locale.US, "%.0f%%", confidence * 100f),
-                                        fontSize = 9.sp,
-                                        fontFamily = FontFamily.Monospace,
-                                        fontWeight = FontWeight.Bold,
-                                        color = GlowAmber
-                                    )
-                                }
-                                Spacer(modifier = Modifier.height(3.dp))
-                                LinearProgressIndicator(
-                                    progress = { confidence.coerceIn(0f, 1f) },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(4.dp)
-                                        .clip(RoundedCornerShape(2.dp)),
-                                    color = GlowRed,
-                                    trackColor = Color(0xFF3F1216)
-                                )
-                            }
+                    Spacer(modifier = Modifier.width(16.dp))
 
-                            Spacer(modifier = Modifier.width(16.dp))
-
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(
-                                    text = stringResource(R.string.wiring_depth_label),
-                                    fontSize = 8.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = TextMuted
-                                )
-                                Text(
-                                    text = stringResource(R.string.wiring_depth_fmt, estimatedDepthCm),
-                                    fontSize = 11.sp,
-                                    fontFamily = FontFamily.Monospace,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White,
-                                    maxLines = 1,
-                                    softWrap = false
-                                )
-                            }
-                        }
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(
+                            text = stringResource(R.string.wiring_depth_label),
+                            fontSize = 8.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = TextMuted
+                        )
+                        Text(
+                            text = stringResource(R.string.wiring_depth_fmt, estimatedDepthCm),
+                            fontSize = 11.sp,
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            maxLines = 1,
+                            softWrap = false
+                        )
                     }
                 }
             }

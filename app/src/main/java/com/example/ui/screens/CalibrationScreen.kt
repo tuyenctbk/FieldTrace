@@ -100,7 +100,14 @@ fun CalibrationScreen(
     val biasY by viewModel.biasY.collectAsState()
     val biasZ by viewModel.biasZ.collectAsState()
 
-    BackHandler { onDismiss() }
+    val handleDismiss = {
+        if (isCalibrating) {
+            viewModel.stopCalibration()
+        }
+        onDismiss()
+    }
+
+    BackHandler { handleDismiss() }
 
     LaunchedEffect(Unit) {
         if (!isCalibrating && !isCalibrated) {
@@ -152,7 +159,7 @@ fun CalibrationScreen(
                         .padding(end = 8.dp)
                 ) {
                     IconButton(
-                        onClick = onDismiss,
+                        onClick = handleDismiss,
                         modifier = Modifier
                             .size(48.dp)
                             .testTag("calibration_back_button")
@@ -386,7 +393,14 @@ fun CalibrationScreen(
                     }
 
                     Text(
-                        text = String.format(Locale.US, "ΔX: %.1f | ΔY: %.1f | ΔZ: %.1f", biasX, biasY, biasZ),
+                        text = String.format(
+                            Locale.US,
+                            "ΔX: %.1f | ΔY: %.1f | ΔZ: %.1f %s",
+                            activeUnit.convert(biasX),
+                            activeUnit.convert(biasY),
+                            activeUnit.convert(biasZ),
+                            activeUnit.symbol
+                        ),
                         fontSize = 10.sp,
                         fontFamily = JetBrainsMonoFontFamily,
                         color = TextMuted,
@@ -464,7 +478,7 @@ fun CalibrationScreen(
                 }
 
                 Button(
-                    onClick = onDismiss,
+                    onClick = handleDismiss,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 50.dp)

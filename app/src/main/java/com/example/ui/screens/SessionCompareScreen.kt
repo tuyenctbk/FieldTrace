@@ -340,20 +340,20 @@ fun SessionCompareScreen(
                                 letterSpacing = 1.sp
                             )
 
-                            val peakDelta = sessionA!!.maxEmf - sessionB!!.maxEmf
+                            val peakDeltaConverted = activeUnit.convert(sessionA!!.maxEmf - sessionB!!.maxEmf)
                             MetricComparisonRow(
                                 label = stringResource(R.string.compare_peak_delta),
                                 valA = activeUnit.format(sessionA!!.maxEmf),
                                 valB = activeUnit.format(sessionB!!.maxEmf),
-                                compareResult = String.format(Locale.US, "%+.1f %s", peakDelta, activeUnit.symbol)
+                                compareResult = String.format(Locale.US, "%+.1f %s", peakDeltaConverted, activeUnit.symbol)
                             )
 
-                            val avgDelta = sessionA!!.avgEmf - sessionB!!.avgEmf
+                            val avgDeltaConverted = activeUnit.convert(sessionA!!.avgEmf - sessionB!!.avgEmf)
                             MetricComparisonRow(
                                 label = stringResource(R.string.compare_avg_delta),
                                 valA = activeUnit.format(sessionA!!.avgEmf),
                                 valB = activeUnit.format(sessionB!!.avgEmf),
-                                compareResult = String.format(Locale.US, "%+.1f %s", avgDelta, activeUnit.symbol)
+                                compareResult = String.format(Locale.US, "%+.1f %s", avgDeltaConverted, activeUnit.symbol)
                             )
 
                             MetricComparisonRow(
@@ -393,7 +393,7 @@ fun MetricComparisonRow(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = compareResult.uppercase(),
+                text = compareResult,
                 fontSize = 9.sp,
                 color = GlowAmber,
                 fontWeight = FontWeight.Black,

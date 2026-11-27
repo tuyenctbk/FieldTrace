@@ -46,4 +46,18 @@ class TraceAnalyticsCalculatorTest {
         val risk = TraceAnalyticsCalculator.getRiskRating(peak.emfMagnitude, pct)
         assertEquals("CRITICAL", risk)
     }
+
+    @Test
+    fun testUnsortedDurationAndAntipodalHaversineSafety() {
+        val points = listOf(
+            TracePoint(sessionId = 1, latitude = 0.0, longitude = 1.0, emfMagnitude = 40f, emfX = 0f, emfY = 0f, emfZ = 0f, timestamp = 30000L),
+            TracePoint(sessionId = 1, latitude = 0.0, longitude = -179.0, emfMagnitude = 45f, emfX = 0f, emfY = 0f, emfZ = 0f, timestamp = 10000L),
+            TracePoint(sessionId = 1, latitude = 0.0, longitude = 1.0, emfMagnitude = 50f, emfX = 0f, emfY = 0f, emfZ = 0f, timestamp = 20000L)
+        )
+
+        assertEquals(20000L, TraceAnalyticsCalculator.calculateDurationMs(points))
+        val dist = TraceAnalyticsCalculator.calculateDistanceMeters(points)
+        assertEquals(false, dist.isNaN())
+        assertEquals(true, dist > 0.0)
+    }
 }

@@ -44,7 +44,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -98,13 +104,26 @@ fun CameraPreviewHud(
         hasCameraPermission = granted
     }
 
+    val coroutineScope = rememberCoroutineScope()
     var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
     var isCapturing by remember { mutableStateOf(false) }
     var lastAutoCaptureMs by remember { mutableLongStateOf(0L) }
     var boundCameraProvider by remember { mutableStateOf<ProcessCameraProvider?>(null) }
+    var isDisposed by remember { mutableStateOf(false) }
 
-    DisposableEffect(Unit) {
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasCameraPermission = ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.CAMERA
+                ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            isDisposed = true
+            lifecycleOwner.lifecycle.removeObserver(observer)
             try {
                 boundCameraProvider?.unbindAll()
             } catch (_: Exception) {
@@ -117,45 +136,64 @@ fun CameraPreviewHud(
         if (isCapturing) return
         isCapturing = true
 
+        val snapEmf = emfMag
+        val snapUnit = emfUnit
+        val snapLat = latitude
+        val snapLon = longitude
+
         capture.takePicture(
             ContextCompat.getMainExecutor(context),
             object : ImageCapture.OnImageCapturedCallback() {
                 override fun onCaptureSuccess(image: ImageProxy) {
-                    var originalBitmap: Bitmap? = null
-                    var rotatedBitmap: Bitmap? = null
+                    val bytes: ByteArray
+                    val rotationDegrees: Int
                     try {
                         val buffer = image.planes[0].buffer
-                        val bytes = ByteArray(buffer.remaining())
+                        bytes = ByteArray(buffer.remaining())
                         buffer.get(bytes)
-                        originalBitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return
-
-                        val rotationDegrees = image.imageInfo.rotationDegrees
-                        rotatedBitmap = if (rotationDegrees != 0) {
-                            val matrix = Matrix().apply { postRotate(rotationDegrees.toFloat()) }
-                            Bitmap.createBitmap(originalBitmap, 0, 0, originalBitmap.width, originalBitmap.height, matrix, true)
-                        } else {
-                            originalBitmap
-                        }
-
-                        val savedPath = PhotoEvidenceManager.saveStampedEvidencePhoto(
-                            context = context,
-                            rawBitmap = rotatedBitmap,
-                            emfMagnitude = emfMag,
-                            emfUnit = emfUnit,
-                            latitude = latitude,
-                            longitude = longitude
-                        )
-
-                        if (savedPath != null) {
-                            onPhotoCaptured(savedPath)
-                        }
+                        rotationDegrees = image.imageInfo.rotationDegrees
                     } catch (e: Exception) {
                         e.printStackTrace()
+                        isCapturing = false
+                        return
                     } finally {
-                        if (rotatedBitmap != null && rotatedBitmap !== originalBitmap) {
-                            originalBitmap?.recycle()
-                        }
                         image.close()
+                    }
+
+                    coroutineScope.launch {
+                        val savedPath = withContext(Dispatchers.IO) {
+                            var originalBitmap: Bitmap? = null
+                            var rotatedBitmap: Bitmap? = null
+                            try {
+                                originalBitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@withContext null
+                                rotatedBitmap = if (rotationDegrees != 0) {
+                                    val matrix = Matrix().apply { postRotate(rotationDegrees.toFloat()) }
+                                    Bitmap.createBitmap(originalBitmap, 0, 0, originalBitmap.width, originalBitmap.height, matrix, true)
+                                } else {
+                                    originalBitmap
+                                }
+                                PhotoEvidenceManager.saveStampedEvidencePhoto(
+                                    context = context,
+                                    rawBitmap = rotatedBitmap,
+                                    emfMagnitude = snapEmf,
+                                    emfUnit = snapUnit,
+                                    latitude = snapLat,
+                                    longitude = snapLon
+                                )
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                                null
+                            } finally {
+                                if (rotatedBitmap != null && rotatedBitmap !== originalBitmap) {
+                                    rotatedBitmap.recycle()
+                                }
+                                originalBitmap?.recycle()
+                            }
+                        }
+
+                        if (savedPath != null && !isDisposed) {
+                            onPhotoCaptured(savedPath)
+                        }
                         isCapturing = false
                     }
                 }
@@ -187,7 +225,15 @@ fun CameraPreviewHud(
                     }
                     val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
                     cameraProviderFuture.addListener({
-                        val cameraProvider = cameraProviderFuture.get()
+                        if (isDisposed || !lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                            return@addListener
+                        }
+                        val cameraProvider = try {
+                            cameraProviderFuture.get()
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                            return@addListener
+                        }
                         boundCameraProvider = cameraProvider
                         val preview = Preview.Builder().build().also {
                             it.setSurfaceProvider(previewView.surfaceProvider)

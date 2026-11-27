@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">MAPA GUARDADO</string>
     <string name="session_analytics_insights">ANÁLISIS DE SESIÓN E INSIGHTS</string>
     <string name="peak_magnitude_node">NODO DE MAGNITUD PICO</string>
-    <string name="anomaly_rate">TASA DE ANOMALÍA</string>
+    <string name="anomaly_rate" formatted="false">TASA DE ANOMALÍA</string>
     <string name="duration">DURACIÓN</string>
     <string name="path_distance">DISTANCIA DEL RECORRIDO</string>
     <string name="frequency_band">BANDA DE FREC</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">Modo Diurno</string>
     <string name="settings_ai_title">MOTOR DE DIAGNÓSTICO IA</string>
     <string name="settings_support_banner">Apoya el desarrollo de FieldTrace</string>
-    <string name="settings_support_sub">100% sin anuncios • Google Play, PayPal QR y Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% sin anuncios • Google Play, PayPal QR y Ko-fi</string>
     <string name="settings_open_support">ABRIR APOYO</string>
     <string name="settings_tools">HERRAMIENTAS</string>
     <string name="settings_guide_title">GUÍA DE CAMPO EMF</string>
     <string name="settings_guide_sub">Ver introducción y límites EMF seguros</string>
     <string name="select_language">Seleccionar Idioma</string>
-    <string name="firebase_free_notice">Firebase Analytics y Crashlytics activados</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Analytics y Crashlytics activados</string>
     <string name="support_title">APOYAR A FIELDTRACE</string>
     <string name="support_sub">Utilidad indie sin anuncios • Elige canal</string>
     <string name="support_active_badge">MECENAS ACTIVO</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Apoya el desarrollo independiente mediante Ko-fi.</string>
     <string name="support_kofi_open">ABRIR KO-FI</string>
     <string name="support_banner_title">¿Te gusta FieldTrace?</string>
-    <string name="support_banner_sub">Herramienta 100% sin anuncios. ¡Invita un café al desarrollador!</string>
+    <string name="support_banner_sub" formatted="false">Herramienta 100% sin anuncios. ¡Invita un café al desarrollador!</string>
     <string name="support_banner_cta">APOYAR</string>
     <string name="support_postop_title">¡Tarea completada!</string>
     <string name="support_postop_sub">¿Te sirvió? Apoya el desarrollo.</string>

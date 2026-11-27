@@ -159,7 +159,7 @@
     <string name="trace_session_name">测量会话名称</string>
     <string name="default_session_placeholder">例如：服务器机房分布图</string>
     <string name="diagnostic_notes">诊断备注</string>
-    <string name="notes_placeholder">描述具体设备、布局等...</string>
+    <string name="notes_placeholder">描述具体设备、布局等…</string>
     <string name="start_record_button">开始磁场绘制</string>
     <string name="stop_active_map">停止测绘</string>
     <string name="scan_trace_underway">磁场扫描绘制中</string>
@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">历史空间热力地图</string>
     <string name="session_analytics_insights">会话数据分析与洞察</string>
     <string name="peak_magnitude_node">最大场强峰值节点</string>
-    <string name="anomaly_rate">异常峰值比例</string>
+    <string name="anomaly_rate" formatted="false">异常峰值比例</string>
     <string name="duration">扫描持续时间</string>
     <string name="path_distance">移动路径距离</string>
     <string name="frequency_band">频段</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">日光模式</string>
     <string name="settings_ai_title">AI 诊断引擎</string>
     <string name="settings_support_banner">支持 FieldTrace 独立开发</string>
-    <string name="settings_support_sub">100% 无广告且本地优先 • Google Play、PayPal QR 与 Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% 无广告且本地优先 • Google Play、PayPal QR 与 Ko-fi</string>
     <string name="settings_open_support">打开赞助</string>
     <string name="settings_tools">现场工具</string>
     <string name="settings_guide_title">EMF 现场指南</string>
     <string name="settings_guide_sub">重播新手引导与安全电磁辐射限值</string>
     <string name="select_language">选择语言 (支持40种)</string>
-    <string name="firebase_free_notice">已启用 Firebase Analytics 与 Crashlytics (100% 免费)</string>
+    <string name="firebase_free_notice" formatted="false">已启用 Firebase Analytics 与 Crashlytics (100% 免费)</string>
     <string name="support_title">支持 FIELDTRACE</string>
     <string name="support_sub">无广告独立工具 • 请选择赞助方式</string>
     <string name="support_active_badge">活跃赞助者</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">通过 Ko-fi 赞助支持独立开发者。</string>
     <string name="support_kofi_open">打开 KO-FI</string>
     <string name="support_banner_title">喜欢 FieldTrace 吗？</string>
-    <string name="support_banner_sub">100% 无广告独立工具。请开发者喝杯咖啡吧！</string>
+    <string name="support_banner_sub" formatted="false">100% 无广告独立工具。请开发者喝杯咖啡吧！</string>
     <string name="support_banner_cta">赞助支持</string>
     <string name="support_postop_title">任务已完成！</string>
     <string name="support_postop_sub">觉得有用？欢迎支持独立开发。</string>

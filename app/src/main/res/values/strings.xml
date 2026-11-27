@@ -215,7 +215,7 @@
     <string name="historical_spatial_map">SAVED MAP</string>
     <string name="session_analytics_insights">SESSION ANALYTICS</string>
     <string name="peak_magnitude_node">PEAK NODE</string>
-    <string name="anomaly_rate">ANOMALY %</string>
+    <string name="anomaly_rate" formatted="false">ANOMALY %</string>
     <string name="duration">DURATION</string>
     <string name="path_distance">DISTANCE</string>
     <string name="frequency_band">BAND</string>
@@ -312,13 +312,13 @@
     <string name="settings_daylight">Daylight</string>
     <string name="settings_ai_title">AI DIAGNOSTIC ENGINE</string>
     <string name="settings_support_banner">Support FieldTrace Development</string>
-    <string name="settings_support_sub">100% ad-free &amp; local-first • Google Play, PayPal QR &amp; Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% ad-free &amp; local-first • Google Play, PayPal QR &amp; Ko-fi</string>
     <string name="settings_open_support">OPEN SUPPORT</string>
     <string name="settings_tools">FIELD TOOLS</string>
     <string name="settings_guide_title">EMF FIELD GUIDE</string>
     <string name="settings_guide_sub">Replay onboarding &amp; safe EMF limits</string>
     <string name="select_language">Language (40 Supported)</string>
-    <string name="firebase_free_notice">Firebase Sync &amp; Analytics Active</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Sync &amp; Analytics Active</string>
     <string name="support_title">SUPPORT FIELDTRACE</string>
     <string name="support_sub">Ad-free indie utility • Choose channel</string>
     <string name="support_active_badge">ACTIVE SUPPORTER</string>
@@ -334,7 +334,7 @@
     <string name="support_kofi_desc">Support indie development via Ko-fi tip jar.</string>
     <string name="support_kofi_open">OPEN KO-FI</string>
     <string name="support_banner_title">Enjoying FieldTrace?</string>
-    <string name="support_banner_sub">100% ad-free indie tool. Buy the dev a coffee!</string>
+    <string name="support_banner_sub" formatted="false">100% ad-free indie tool. Buy the dev a coffee!</string>
     <string name="support_banner_cta">SUPPORT</string>
     <string name="support_postop_title">Task Completed!</string>
     <string name="support_postop_sub">Saved your day? Support indie development.</string>

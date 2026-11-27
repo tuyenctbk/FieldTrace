@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">MAPPA SPAZIALE STORICA</string>
     <string name="session_analytics_insights">ANALISI E DISAMINAZIONE DELLA SESSIONE</string>
     <string name="peak_magnitude_node">NODO DI MAGNITUDINE MASSIMA</string>
-    <string name="anomaly_rate">TASSO DI ANOMALIA</string>
+    <string name="anomaly_rate" formatted="false">TASSO DI ANOMALIA</string>
     <string name="duration">DURATA</string>
     <string name="path_distance">DISTANZA DEL PERCORSO</string>
     <string name="frequency_band">BANDA FREQUENZA</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">Modalità Giorno</string>
     <string name="settings_ai_title">MOTORE DIAGNOSTICO IA</string>
     <string name="settings_support_banner">Sostieni lo sviluppo di FieldTrace</string>
-    <string name="settings_support_sub">100% senza pubblicità • Google Play, QR PayPal e Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% senza pubblicità • Google Play, QR PayPal e Ko-fi</string>
     <string name="settings_open_support">APRI SUPPORTO</string>
     <string name="settings_tools">STRUMENTI</string>
     <string name="settings_guide_title">GUIDA CAMPO EMF</string>
     <string name="settings_guide_sub">Rivedi introduzione e limiti EMF sicuri</string>
     <string name="select_language">Seleziona lingua (40 supportate)</string>
-    <string name="firebase_free_notice">Firebase Analytics e Crashlytics abilitati (100% gratuito)</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Analytics e Crashlytics abilitati (100% gratuito)</string>
     <string name="support_title">SOSTIENI FIELDTRACE</string>
     <string name="support_sub">Utility indie senza pub • Scegli canale</string>
     <string name="support_active_badge">SOSTENITORE ATTIVO</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Sostieni lo sviluppo indipendente tramite Ko-fi.</string>
     <string name="support_kofi_open">APRI KO-FI</string>
     <string name="support_banner_title">Ti piace FieldTrace?</string>
-    <string name="support_banner_sub">Strumento indie 100% senza pubblicità. Offri un caffè allo sviluppatore!</string>
+    <string name="support_banner_sub" formatted="false">Strumento indie 100% senza pubblicità. Offri un caffè allo sviluppatore!</string>
     <string name="support_banner_cta">SOSTIENI</string>
     <string name="support_postop_title">Operazione completata!</string>
     <string name="support_postop_sub">Ti è stato utile? Supporta lo sviluppo.</string>

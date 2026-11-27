@@ -32,6 +32,7 @@ import com.example.donation.DonationEngagementManager
 import com.example.donation.DonationEngagementState
 import com.example.donation.GooglePlayBillingManager
 import com.example.sensor.EmfAudioPlayer
+import com.example.sensor.EmfScanningService
 import com.example.sensor.EmfVibrationManager
 import com.example.sensor.EmfWidgetProvider
 import com.example.sensor.EmfWidgetUpdateWorker
@@ -41,6 +42,7 @@ import com.example.sensor.MagnetometerSensorManager
 import com.example.sensor.VibrationPattern
 import com.example.sensor.WaveformType
 import com.example.util.FirebaseManager
+import com.example.util.PhotoEvidenceManager
 import com.example.util.ReviewPromptManager
 import com.example.util.UpdateCheckerManager
 import kotlinx.coroutines.Dispatchers
@@ -49,6 +51,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.update
@@ -137,27 +140,34 @@ class FieldTraceViewModel(application: Application) : AndroidViewModel(applicati
     private val _isMuted = MutableStateFlow(false)
     val isMuted: StateFlow<Boolean> = _isMuted.asStateFlow()
 
+    private val prefs = application.getSharedPreferences("fieldtrace_prefs", Context.MODE_PRIVATE)
+
     // Measurement Unit Configuration (Microtesla µT vs Milligauss mG)
-    private val _emfUnit = MutableStateFlow(EmfUnit.MICROTESLA)
+    private val _emfUnit = MutableStateFlow(
+        EmfUnit.entries.firstOrNull { it.name == prefs.getString("emf_unit", null) } ?: EmfUnit.MICROTESLA
+    )
     val emfUnit: StateFlow<EmfUnit> = _emfUnit.asStateFlow()
 
     fun setEmfUnit(unit: EmfUnit) {
         _emfUnit.value = unit
+        prefs.edit().putString("emf_unit", unit.name).apply()
     }
 
     fun toggleEmfUnit() {
-        _emfUnit.value = if (_emfUnit.value == EmfUnit.MICROTESLA) {
+        val next = if (_emfUnit.value == EmfUnit.MICROTESLA) {
             EmfUnit.MILLIGAUSS
         } else {
             EmfUnit.MICROTESLA
         }
+        setEmfUnit(next)
     }
 
     // Warning configuration
-    private val _warningThreshold = MutableStateFlow(80f) // uT
+    private val _warningThreshold = MutableStateFlow(
+        prefs.getFloat("warning_threshold", 80f).coerceIn(30f, 300f)
+    ) // uT
     val warningThreshold: StateFlow<Float> = _warningThreshold.asStateFlow()
 
-    private val prefs = application.getSharedPreferences("fieldtrace_prefs", Context.MODE_PRIVATE)
     private val _isNightMode = MutableStateFlow(prefs.getBoolean("is_night_mode", true))
     val isNightMode: StateFlow<Boolean> = _isNightMode.asStateFlow()
 
@@ -264,12 +274,30 @@ class FieldTraceViewModel(application: Application) : AndroidViewModel(applicati
     init {
         FirebaseManager.init(application)
 
+        sensorService.onCalibrationCompleted = { completedAccuracy ->
+            ReviewPromptManager.incrementCalibrationCount(getApplication())
+            FirebaseManager.logCalibrationCompleted(completedAccuracy)
+            viewModelScope.launch {
+                usageQuotaManager.consumeQuota(UsageFeature.EMF_SCAN, enforceLimit = false)
+            }
+            donationEngagementManager.recordSuccessfulOperation("Sensor calibrated successfully!")
+            checkRatingAndSharePrompts()
+        }
+
         // Single registration of hardware magnetometer + accelerometer
         sensorService.register()
         audioPlayer.start()
         UpdateCheckerManager.checkForUpdates(application)
         EmfWidgetUpdateWorker.schedulePeriodicUpdates(application)
         EmfWidgetUpdateWorker.enqueueImmediateUpdate(application)
+
+        // Yield foreground audio playback while background EmfScanningService owns audio
+        viewModelScope.launch {
+            EmfScanningService.isRunning.collect { running ->
+                val effectiveMuted = _isMuted.value || running
+                audioPlayer.updateSound(emfMagnitude.value, effectiveMuted, _warningThreshold.value)
+            }
+        }
 
         // Collect unified magnetometer sample stream
         viewModelScope.launch {
@@ -448,8 +476,9 @@ class FieldTraceViewModel(application: Application) : AndroidViewModel(applicati
             }
         }
 
-        // Update dynamic sonification sound with threshold alert support
-        audioPlayer.updateSound(magnitude, _isMuted.value, _warningThreshold.value)
+        // Update dynamic sonification sound with threshold alert support (yield to foreground service if active)
+        val effectiveMuted = _isMuted.value || EmfScanningService.isRunning.value
+        audioPlayer.updateSound(magnitude, effectiveMuted, _warningThreshold.value)
 
         // Trigger dynamic scaled vibration tactile feedback
         vibrationManager.updateVibration(magnitude, _warningThreshold.value)
@@ -494,42 +523,36 @@ class FieldTraceViewModel(application: Application) : AndroidViewModel(applicati
 
     fun stopCalibration() {
         sensorService.stopCalibration()
-        ReviewPromptManager.incrementCalibrationCount(getApplication())
-        FirebaseManager.logCalibrationCompleted(sensorAccuracy.value)
-        viewModelScope.launch {
-            usageQuotaManager.consumeQuota(UsageFeature.EMF_SCAN, enforceLimit = false)
-        }
-        donationEngagementManager.recordSuccessfulOperation("Sensor calibrated successfully!")
-        checkRatingAndSharePrompts()
     }
 
     fun resetCalibration() {
         sensorService.resetCalibration()
     }
 
-    private val _isBackgroundServiceRunning = MutableStateFlow(false)
-    val isBackgroundServiceRunning: StateFlow<Boolean> = _isBackgroundServiceRunning.asStateFlow()
+    val isBackgroundServiceRunning: StateFlow<Boolean> = EmfScanningService.isRunning
 
     fun toggleBackgroundAudioService(context: Context) {
-        val intent = android.content.Intent(context, com.example.sensor.EmfScanningService::class.java).apply {
-            putExtra(com.example.sensor.EmfScanningService.EXTRA_ENABLE_AUDIO, true)
+        val intent = android.content.Intent(context, EmfScanningService::class.java).apply {
+            putExtra(EmfScanningService.EXTRA_ENABLE_AUDIO, true)
         }
-        if (_isBackgroundServiceRunning.value) {
+        if (EmfScanningService.isRunning.value) {
             context.stopService(intent)
-            _isBackgroundServiceRunning.value = false
         } else {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                context.startForegroundService(intent)
-            } else {
-                context.startService(intent)
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    context.startForegroundService(intent)
+                } else {
+                    context.startService(intent)
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-            _isBackgroundServiceRunning.value = true
         }
     }
 
     fun setSonificationEnabled(enabled: Boolean) {
         audioPlayer.setSonificationEnabled(enabled)
-        audioPlayer.updateSound(emfMagnitude.value, _isMuted.value, _warningThreshold.value)
+        audioPlayer.updateSound(emfMagnitude.value, _isMuted.value || EmfScanningService.isRunning.value, _warningThreshold.value)
     }
 
     fun toggleSonification() {
@@ -538,11 +561,13 @@ class FieldTraceViewModel(application: Application) : AndroidViewModel(applicati
 
     fun setMute(mute: Boolean) {
         _isMuted.value = mute
-        audioPlayer.updateSound(emfMagnitude.value, mute, _warningThreshold.value)
+        audioPlayer.updateSound(emfMagnitude.value, mute || EmfScanningService.isRunning.value, _warningThreshold.value)
     }
 
     fun setWarningThreshold(threshold: Float) {
-        _warningThreshold.value = threshold
+        val clamped = threshold.coerceIn(30f, 300f)
+        _warningThreshold.value = clamped
+        prefs.edit().putFloat("warning_threshold", clamped).apply()
     }
 
     fun setVibrationEnabled(enabled: Boolean) {
@@ -551,6 +576,10 @@ class FieldTraceViewModel(application: Application) : AndroidViewModel(applicati
 
     fun setVibrationPatternForTier(tier: String, pattern: VibrationPattern) {
         vibrationManager.setPatternForTier(tier, pattern)
+    }
+
+    fun testVibrationPattern(pattern: VibrationPattern) {
+        vibrationManager.testPattern(pattern)
     }
 
     fun triggerManualVibrationTest(emfMagnitude: Float) {
@@ -865,6 +894,12 @@ class FieldTraceViewModel(application: Application) : AndroidViewModel(applicati
 
     fun deleteSession(sessionId: Int) {
         viewModelScope.launch(Dispatchers.IO) {
+            runCatching {
+                val points = repository.getPointsForSession(sessionId).first()
+                points.forEach { pt ->
+                    PhotoEvidenceManager.deletePhotoFile(pt.photoPath)
+                }
+            }
             repository.deleteSessionById(sessionId)
         }
     }

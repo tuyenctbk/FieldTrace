@@ -193,7 +193,7 @@ fun SplashScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.fieldtrace_adaptive_icon_1795737281462),
+                    painter = painterResource(id = R.drawable.ic_fieldtrace_logo),
                     contentDescription = stringResource(R.string.app_name),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier

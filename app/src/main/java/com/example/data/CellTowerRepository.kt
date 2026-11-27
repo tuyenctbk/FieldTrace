@@ -20,7 +20,23 @@ class CellTowerRepository {
         .readTimeout(8, TimeUnit.SECONDS)
         .build()
 
+    @Volatile private var lastQueryLat: Double? = null
+    @Volatile private var lastQueryLon: Double? = null
+    @Volatile private var lastQueryTimeMs: Long = 0L
+    @Volatile private var lastSummary: RfInfrastructureSummary? = null
+
     suspend fun getNearbyRfInfrastructure(userLat: Double, userLon: Double): RfInfrastructureSummary = withContext(Dispatchers.IO) {
+        val now = System.currentTimeMillis()
+        val prevSummary = lastSummary
+        val prevLat = lastQueryLat
+        val prevLon = lastQueryLon
+        if (prevSummary != null && prevLat != null && prevLon != null) {
+            val movedMeters = calculateDistanceMeters(prevLat, prevLon, userLat, userLon)
+            if (movedMeters < MIN_REFRESH_DISTANCE_M && (now - lastQueryTimeMs) < CACHE_TTL_MS) {
+                return@withContext prevSummary
+            }
+        }
+
         val apiKey = try {
             val keyField = BuildConfig::class.java.getField("OPENCELLID_API_KEY")
             keyField.get(null) as? String ?: ""
@@ -87,13 +103,18 @@ class CellTowerRepository {
                                     val totalPower = sorted.sumOf { it.rfPowerDensityMwM2.toDouble() }.toFloat()
                                     val status = getRfStatus(sorted.first().distanceMeters, totalPower)
 
-                                    return@withContext RfInfrastructureSummary(
+                                    val liveSummary = RfInfrastructureSummary(
                                         nearbyTowers = sorted,
                                         nearestTowerDistanceM = sorted.first().distanceMeters,
                                         totalRfPowerDensityMwM2 = totalPower,
                                         rfDensityStatus = status,
                                         isLiveOpenCellData = true
                                     )
+                                    lastQueryLat = userLat
+                                    lastQueryLon = userLon
+                                    lastQueryTimeMs = now
+                                    lastSummary = liveSummary
+                                    return@withContext liveSummary
                                 }
                             }
                         }
@@ -105,19 +126,24 @@ class CellTowerRepository {
         }
 
         // No OpenCelliD key configured or offline — never return fabricated cell towers
-        return@withContext RfInfrastructureSummary(
+        val fallbackSummary = RfInfrastructureSummary(
             nearbyTowers = emptyList(),
             nearestTowerDistanceM = null,
             totalRfPowerDensityMwM2 = 0f,
             rfDensityStatus = "UNAVAILABLE",
             isLiveOpenCellData = false
         )
+        lastQueryLat = userLat
+        lastQueryLon = userLon
+        lastQueryTimeMs = now
+        lastSummary = fallbackSummary
+        return@withContext fallbackSummary
     }
 
     private fun getRfStatus(nearestDistanceM: Int, totalPowerMwM2: Float): String {
         return when {
             nearestDistanceM < 150 -> "HIGH"
-            totalPowerMwM2 > 4.0f -> "MODERATE"
+            nearestDistanceM < 350 || totalPowerMwM2 > 4.0f -> "MODERATE"
             else -> "LOW"
         }
     }
@@ -126,10 +152,15 @@ class CellTowerRepository {
         val r = 6371000.0
         val dLat = Math.toRadians(lat2 - lat1)
         val dLon = Math.toRadians(lon2 - lon1)
-        val a = sin(dLat / 2) * sin(dLat / 2) +
+        val a = (sin(dLat / 2) * sin(dLat / 2) +
                 cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
-                sin(dLon / 2) * sin(dLon / 2)
-        val c = 2 * atan2(sqrt(a), sqrt(1 - a))
+                sin(dLon / 2) * sin(dLon / 2)).coerceIn(0.0, 1.0)
+        val c = 2 * atan2(sqrt(a), sqrt(1.0 - a))
         return r * c
+    }
+
+    companion object {
+        private const val MIN_REFRESH_DISTANCE_M = 200.0
+        private const val CACHE_TTL_MS = 5 * 60 * 1000L
     }
 }

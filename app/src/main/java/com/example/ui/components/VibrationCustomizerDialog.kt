@@ -163,7 +163,7 @@ fun VibrationCustomizerDialog(
                     },
                     onTestClick = {
                         viewModel.setVibrationPatternForTier("low", patternLow)
-                        viewModel.triggerManualVibrationTest(30f)
+                        viewModel.testVibrationPattern(patternLow)
                     },
                     testTag = "low"
                 )
@@ -181,7 +181,7 @@ fun VibrationCustomizerDialog(
                     },
                     onTestClick = {
                         viewModel.setVibrationPatternForTier("medium", patternMedium)
-                        viewModel.triggerManualVibrationTest(60f)
+                        viewModel.testVibrationPattern(patternMedium)
                     },
                     testTag = "medium"
                 )
@@ -199,7 +199,7 @@ fun VibrationCustomizerDialog(
                     },
                     onTestClick = {
                         viewModel.setVibrationPatternForTier("high", patternHigh)
-                        viewModel.triggerManualVibrationTest(120f)
+                        viewModel.testVibrationPattern(patternHigh)
                     },
                     testTag = "high"
                 )

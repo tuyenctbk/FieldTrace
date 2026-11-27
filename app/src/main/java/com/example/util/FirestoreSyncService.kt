@@ -66,12 +66,15 @@ object FirestoreSyncService {
             val safeName = session.name.ifBlank { "Trace Session" }.take(200)
             val safeNotes = session.notes.take(1000)
 
+            val safeMaxEmf = session.maxEmf.toDouble().takeIf { it.isFinite() }?.coerceIn(0.0, 100000.0) ?: 0.0
+            val safeAvgEmf = session.avgEmf.toDouble().takeIf { it.isFinite() }?.coerceIn(0.0, 100000.0) ?: 0.0
+
             if (existingSession.exists()) {
                 val updateData = mapOf(
                     "name" to safeName,
                     "timestamp" to session.timestamp.coerceAtLeast(0L),
-                    "maxEmf" to session.maxEmf.toDouble().coerceIn(0.0, 100000.0),
-                    "avgEmf" to session.avgEmf.toDouble().coerceIn(0.0, 100000.0),
+                    "maxEmf" to safeMaxEmf,
+                    "avgEmf" to safeAvgEmf,
                     "notes" to safeNotes,
                     "pointsCount" to points.size.coerceIn(0, 100000),
                     "updatedAt" to FieldValue.serverTimestamp()
@@ -83,8 +86,8 @@ object FirestoreSyncService {
                     "userId" to userId,
                     "name" to safeName,
                     "timestamp" to session.timestamp.coerceAtLeast(0L),
-                    "maxEmf" to session.maxEmf.toDouble().coerceIn(0.0, 100000.0),
-                    "avgEmf" to session.avgEmf.toDouble().coerceIn(0.0, 100000.0),
+                    "maxEmf" to safeMaxEmf,
+                    "avgEmf" to safeAvgEmf,
                     "notes" to safeNotes,
                     "pointsCount" to points.size.coerceIn(0, 100000),
                     "createdAt" to FieldValue.serverTimestamp(),
@@ -108,15 +111,21 @@ object FirestoreSyncService {
                         val docId = pt.id.toString()
                         val ptRef = pointsCollection.document(docId)
                         val safePhotoPath = pt.photoPath?.take(500)
+                        val safeMag = pt.emfMagnitude.toDouble().takeIf { it.isFinite() }?.coerceIn(0.0, 100000.0) ?: 0.0
+                        val safeX = pt.emfX.toDouble().takeIf { it.isFinite() }?.coerceIn(-100000.0, 100000.0) ?: 0.0
+                        val safeY = pt.emfY.toDouble().takeIf { it.isFinite() }?.coerceIn(-100000.0, 100000.0) ?: 0.0
+                        val safeZ = pt.emfZ.toDouble().takeIf { it.isFinite() }?.coerceIn(-100000.0, 100000.0) ?: 0.0
+                        val safeLat = pt.latitude.takeIf { it.isFinite() }?.coerceIn(-90.0, 90.0) ?: 0.0
+                        val safeLon = pt.longitude.takeIf { it.isFinite() }?.coerceIn(-180.0, 180.0) ?: 0.0
                         if (existingPointIds.contains(docId)) {
                             val ptUpdate = mapOf<String, Any?>(
                                 "timestamp" to pt.timestamp.coerceAtLeast(0L),
-                                "emfMagnitude" to pt.emfMagnitude.toDouble().coerceIn(0.0, 100000.0),
-                                "emfX" to pt.emfX.toDouble().coerceIn(-100000.0, 100000.0),
-                                "emfY" to pt.emfY.toDouble().coerceIn(-100000.0, 100000.0),
-                                "emfZ" to pt.emfZ.toDouble().coerceIn(-100000.0, 100000.0),
-                                "latitude" to pt.latitude.coerceIn(-90.0, 90.0),
-                                "longitude" to pt.longitude.coerceIn(-180.0, 180.0),
+                                "emfMagnitude" to safeMag,
+                                "emfX" to safeX,
+                                "emfY" to safeY,
+                                "emfZ" to safeZ,
+                                "latitude" to safeLat,
+                                "longitude" to safeLon,
                                 "photoPath" to safePhotoPath,
                                 "updatedAt" to FieldValue.serverTimestamp()
                             )
@@ -127,12 +136,12 @@ object FirestoreSyncService {
                                 "userId" to userId,
                                 "sessionId" to pt.sessionId.coerceAtLeast(0),
                                 "timestamp" to pt.timestamp.coerceAtLeast(0L),
-                                "emfMagnitude" to pt.emfMagnitude.toDouble().coerceIn(0.0, 100000.0),
-                                "emfX" to pt.emfX.toDouble().coerceIn(-100000.0, 100000.0),
-                                "emfY" to pt.emfY.toDouble().coerceIn(-100000.0, 100000.0),
-                                "emfZ" to pt.emfZ.toDouble().coerceIn(-100000.0, 100000.0),
-                                "latitude" to pt.latitude.coerceIn(-90.0, 90.0),
-                                "longitude" to pt.longitude.coerceIn(-180.0, 180.0),
+                                "emfMagnitude" to safeMag,
+                                "emfX" to safeX,
+                                "emfY" to safeY,
+                                "emfZ" to safeZ,
+                                "latitude" to safeLat,
+                                "longitude" to safeLon,
                                 "photoPath" to safePhotoPath,
                                 "createdAt" to FieldValue.serverTimestamp(),
                                 "updatedAt" to FieldValue.serverTimestamp()

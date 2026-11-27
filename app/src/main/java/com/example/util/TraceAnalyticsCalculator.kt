@@ -26,9 +26,9 @@ object TraceAnalyticsCalculator {
     }
 
     fun calculateDurationMs(points: List<TracePoint>): Long {
-        if (points.isEmpty()) return 0L
-        val start = points.first().timestamp
-        val end = points.last().timestamp
+        if (points.size < 2) return 0L
+        val start = points.minOf { it.timestamp }
+        val end = points.maxOf { it.timestamp }
         return (end - start).coerceAtLeast(0L)
     }
 
@@ -54,10 +54,10 @@ object TraceAnalyticsCalculator {
         val earthRadiusMeters = 6371000.0
         val dLat = Math.toRadians(lat2 - lat1)
         val dLon = Math.toRadians(lon2 - lon1)
-        val a = sin(dLat / 2) * sin(dLat / 2) +
+        val a = (sin(dLat / 2) * sin(dLat / 2) +
                 cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
-                sin(dLon / 2) * sin(dLon / 2)
-        val c = 2 * atan2(sqrt(a), sqrt(1 - a))
+                sin(dLon / 2) * sin(dLon / 2)).coerceIn(0.0, 1.0)
+        val c = 2 * atan2(sqrt(a), sqrt(1.0 - a))
         return earthRadiusMeters * c
     }
 }

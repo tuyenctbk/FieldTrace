@@ -76,6 +76,7 @@ import com.example.ui.theme.GlowCyan
 import com.example.ui.theme.GlowRed
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
+import kotlinx.coroutines.flow.flowOf
 
 @Composable
 fun TracerScreen(
@@ -95,21 +96,27 @@ fun TracerScreen(
     var sessionNameInput by remember { mutableStateOf("") }
     var notesInput by remember { mutableStateOf("") }
 
-    val sessionPointsList by viewModel.getPointsForSession(currentSessionId ?: -1)
-        .collectAsState(initial = emptyList())
+    val sessionPointsFlow = remember(currentSessionId) {
+        currentSessionId?.let { viewModel.getPointsForSession(it) } ?: flowOf(emptyList())
+    }
+    val sessionPointsList by sessionPointsFlow.collectAsState(initial = emptyList())
 
     val sessionPoints = if (isRecording) sessionPointsList else emptyList()
 
-    val infiniteTransition = rememberInfiniteTransition(label = "recording_pulse")
-    val recordAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.2f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(800, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "alpha_anim"
-    )
+    val recordAlpha = if (isRecording) {
+        val infiniteTransition = rememberInfiniteTransition(label = "recording_pulse")
+        infiniteTransition.animateFloat(
+            initialValue = 0.2f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(800, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "alpha_anim"
+        ).value
+    } else {
+        1f
+    }
 
     var isCameraHudActive by remember { mutableStateOf(false) }
     var isAutoCaptureEnabled by remember { mutableStateOf(true) }
@@ -472,9 +479,10 @@ fun TracerScreen(
                             onToggleAutoCapture = { isAutoCaptureEnabled = it },
                             onPhotoCaptured = { photoPath ->
                                 viewModel.onPhotoCaptured(emfMag)
-                                if (isRecording) {
+                                val activeSessionId = currentSessionId
+                                if (isRecording && activeSessionId != null) {
                                     val pt = TracePoint(
-                                        sessionId = currentSessionId ?: 0,
+                                        sessionId = activeSessionId,
                                         latitude = currentLocation?.latitude ?: 0.0,
                                         longitude = currentLocation?.longitude ?: 0.0,
                                         emfMagnitude = emfMag,
@@ -787,12 +795,12 @@ fun SpatialGridCanvas(
         val minLon = longitudes.minOrNull() ?: 0.0
         val maxLon = longitudes.maxOrNull() ?: 1.0
 
-        val latRange = (maxLat - minLat).coerceAtLeast(0.00001)
-        val lonRange = (maxLon - minLon).coerceAtLeast(0.00001)
+        val rawLatRange = maxLat - minLat
+        val rawLonRange = maxLon - minLon
 
         fun mapToCanvas(pt: TracePoint): Offset {
-            val normX = (pt.longitude - minLon) / lonRange
-            val normY = 1.0 - ((pt.latitude - minLat) / latRange)
+            val normX = if (rawLonRange < 1e-6) 0.5 else (pt.longitude - minLon) / rawLonRange
+            val normY = if (rawLatRange < 1e-6) 0.5 else 1.0 - ((pt.latitude - minLat) / rawLatRange)
 
             val cx = pad + normX.toFloat() * (width - 2 * pad)
             val cy = pad + normY.toFloat() * (height - 2 * pad)

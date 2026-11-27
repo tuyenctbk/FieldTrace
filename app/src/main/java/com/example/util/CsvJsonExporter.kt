@@ -7,11 +7,17 @@ import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 /**
  * Exporter utility for converting session data and sensor points into CSV and JSON formats.
  */
 object CsvJsonExporter {
+
+    private fun utcIsoFormatter(): SimpleDateFormat =
+        SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
 
     /**
      * Exports trace points to standard CSV format.
@@ -20,7 +26,7 @@ object CsvJsonExporter {
         val sb = java.lang.StringBuilder()
         sb.append("Timestamp_ISO,Timestamp_MS,Latitude,Longitude,EMF_Magnitude_uT,EMF_X_uT,EMF_Y_uT,EMF_Z_uT\n")
 
-        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US)
+        val sdf = utcIsoFormatter()
 
         for (pt in points) {
             val dateStr = sdf.format(Date(pt.timestamp))
@@ -59,7 +65,7 @@ object CsvJsonExporter {
         root.put("metadata", meta)
 
         val pointsArray = JSONArray()
-        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US)
+        val sdf = utcIsoFormatter()
         for (pt in points) {
             val ptObj = JSONObject().apply {
                 put("timestamp", pt.timestamp)

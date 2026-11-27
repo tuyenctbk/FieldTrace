@@ -140,7 +140,10 @@ class MagnetometerSensorManager(context: Context) : SensorEventListener {
         _isCalibrating.value = true
     }
 
-    fun stopCalibration() {
+    var onCalibrationCompleted: ((accuracy: Int) -> Unit)? = null
+
+    fun stopCalibration(): Boolean {
+        if (!_isCalibrating.value) return false
         _isCalibrating.value = false
         if (_calibrationProgress.value >= 0.3f) {
             // Apply hard-iron offset bias calculations
@@ -155,7 +158,10 @@ class MagnetometerSensorManager(context: Context) : SensorEventListener {
             }
             _isCalibrated.value = true
             _needsCalibration.value = false
+            onCalibrationCompleted?.invoke(_accuracy.value)
+            return true
         }
+        return false
     }
 
     fun resetCalibration() {

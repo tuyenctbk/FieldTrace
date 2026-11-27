@@ -159,7 +159,7 @@
     <string name="trace_session_name">सत्र का नाम</string>
     <string name="default_session_placeholder">उदा., सर्वर रूम मैप</string>
     <string name="diagnostic_notes">डायग्नोस्टिक नोट्स</string>
-    <string name="notes_placeholder">उपकरणों, लेआउट का वर्णन करें...</string>
+    <string name="notes_placeholder">उपकरणों, लेआउट का वर्णन करें…</string>
     <string name="start_record_button">नक्शा शुरू करें</string>
     <string name="stop_active_map">मैपिंग रोकें</string>
     <string name="scan_trace_underway">स्कैन ट्रेस प्रगति पर है</string>
@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">सहेजा गया मानचित्र</string>
     <string name="session_analytics_insights">सत्र विश्लेषण और अंतर्दृष्टि</string>
     <string name="peak_magnitude_node">शीर्ष परिमाण नोड</string>
-    <string name="anomaly_rate">विसंगति दर</string>
+    <string name="anomaly_rate" formatted="false">विसंगति दर</string>
     <string name="duration">अवधि</string>
     <string name="path_distance">पथ की दूरी</string>
     <string name="frequency_band">आवृत्ति बैंड</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">डेलाइट</string>
     <string name="settings_ai_title">AI निदान इंजन</string>
     <string name="settings_support_banner">FieldTrace विकास का समर्थन करें</string>
-    <string name="settings_support_sub">100% विज्ञापन-मुक्त • Google Play, PayPal QR और Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% विज्ञापन-मुक्त • Google Play, PayPal QR और Ko-fi</string>
     <string name="settings_open_support">समर्थन खोलें</string>
     <string name="settings_tools">फ़ील्ड टूल्स</string>
     <string name="settings_guide_title">EMF फ़ील्ड गाइड</string>
     <string name="settings_guide_sub">ऑनबोर्डिंग और सुरक्षित EMF सीमाएं फिर देखें</string>
     <string name="select_language">भाषा चुनें (40 समर्थित)</string>
-    <string name="firebase_free_notice">फायरबेस एनालिटिक्स और क्रैशलिटिक्स सक्षम (100% मुफ़्त)</string>
+    <string name="firebase_free_notice" formatted="false">फायरबेस एनालिटिक्स और क्रैशलिटिक्स सक्षम (100% मुफ़्त)</string>
     <string name="support_title">FIELDTRACE का समर्थन करें</string>
     <string name="support_sub">विज्ञापन-मुक्त इंडी टूल • चैनल चुनें</string>
     <string name="support_active_badge">सक्रिय समर्थक</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Ko-fi टिप जार के माध्यम से स्वतंत्र विकास का समर्थन करें।</string>
     <string name="support_kofi_open">KO-FI खोलें</string>
     <string name="support_banner_title">FieldTrace पसंद आया?</string>
-    <string name="support_banner_sub">100% विज्ञापन-मुक्त इंडी टूल। डेवलपर को कॉफ़ी पिलाएं!</string>
+    <string name="support_banner_sub" formatted="false">100% विज्ञापन-मुक्त इंडी टूल। डेवलपर को कॉफ़ी पिलाएं!</string>
     <string name="support_banner_cta">समर्थन</string>
     <string name="support_postop_title">कार्य पूर्ण!</string>
     <string name="support_postop_sub">उपयोगी लगा? विकास का समर्थन करें।</string>

@@ -664,7 +664,7 @@ fun SpatialHeatmapGrid(
 
         // Inspector Tooltip Panel
         selectedPoint?.let { pt ->
-            var showPhotoDialog by remember { mutableStateOf(false) }
+            var showPhotoDialog by remember(pt.id) { mutableStateOf(false) }
 
             Card(
                 modifier = Modifier
@@ -709,7 +709,14 @@ fun SpatialHeatmapGrid(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = String.format(Locale.US, "X:%.1f Y:%.1f Z:%.1f", pt.emfX, pt.emfY, pt.emfZ),
+                                text = String.format(
+                                    Locale.US,
+                                    "X:%.1f Y:%.1f Z:%.1f %s",
+                                    emfUnit.convert(pt.emfX),
+                                    emfUnit.convert(pt.emfY),
+                                    emfUnit.convert(pt.emfZ),
+                                    emfUnit.symbol
+                                ),
                                 fontSize = 9.sp,
                                 fontFamily = FontFamily.Monospace,
                                 color = TextMuted,

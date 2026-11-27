@@ -14,17 +14,25 @@ import com.google.firebase.ai.type.content
 import com.google.firebase.ai.type.generationConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
+import java.io.IOException
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -141,7 +149,11 @@ class EmfAnomalyDiagnostician(
         }
 
         val useLiteFirst = forceEcoLite || usageQuotaManager.shouldPreferEcoLite()
-        val scaledPhoto = input.photoEvidence?.let { downscaleBitmap(it, AiModelConfig.MAX_IMAGE_EDGE_PX) }
+        val scaledPhoto = input.photoEvidence?.let { bmp ->
+            withContext(Dispatchers.Default) {
+                downscaleBitmap(bmp, AiModelConfig.MAX_IMAGE_EDGE_PX)
+            }
+        }
         val promptText = buildDiagnosticPrompt(input)
 
         return try {
@@ -178,8 +190,10 @@ class EmfAnomalyDiagnostician(
             cacheReport(fingerprint, report)
             DiagnosticUiState.Success(report)
         } catch (e: CancellationException) {
-            // Refund credit if user cancelled mid-flight
-            usageQuotaManager.refundQuota(UsageFeature.AI_ANALYSIS)
+            // Refund credit under NonCancellable so coroutine cancellation does not abort the refund
+            withContext(NonCancellable) {
+                usageQuotaManager.refundQuota(UsageFeature.AI_ANALYSIS)
+            }
             throw e
         } catch (cloudErr: Exception) {
             Log.e(TAG, "Cloud AI diagnostic failed; refunding credit & activating Tier 3 Local Engine.", cloudErr)
@@ -262,11 +276,35 @@ class EmfAnomalyDiagnostician(
                 .build()
 
             val responseBody = withTimeout(AiModelConfig.AI_TIMEOUT_MS) {
-                httpClient.newCall(request).execute().use { resp ->
-                    if (!resp.isSuccessful) {
-                        throw IllegalStateException("BYOK HTTP ${resp.code}: ${resp.message}")
-                    }
-                    resp.body?.string() ?: throw IllegalStateException("Empty BYOK body")
+                val call = httpClient.newCall(request)
+                suspendCancellableCoroutine<String> { cont ->
+                    cont.invokeOnCancellation { call.cancel() }
+                    call.enqueue(object : Callback {
+                        override fun onFailure(call: Call, e: IOException) {
+                            if (cont.isActive) cont.resumeWithException(e)
+                        }
+
+                        override fun onResponse(call: Call, response: Response) {
+                            response.use { resp ->
+                                if (!resp.isSuccessful) {
+                                    if (cont.isActive) {
+                                        cont.resumeWithException(
+                                            IllegalStateException("BYOK HTTP ${resp.code}: ${resp.message}")
+                                        )
+                                    }
+                                    return
+                                }
+                                val bodyText = resp.body?.string()
+                                if (bodyText == null) {
+                                    if (cont.isActive) {
+                                        cont.resumeWithException(IllegalStateException("Empty BYOK body"))
+                                    }
+                                } else if (cont.isActive) {
+                                    cont.resume(bodyText)
+                                }
+                            }
+                        }
+                    })
                 }
             }
 
@@ -379,7 +417,7 @@ class EmfAnomalyDiagnostician(
         val zBucket = (input.emfZ / 5f).roundToInt()
         val kpBucket = ((input.spaceWeather?.kpIndex ?: 0.0f) * 2f).roundToInt()
         val towers = input.rfSummary?.nearbyTowers?.size ?: 0
-        val photoSig = input.photoEvidence?.let { "${it.width}x${it.height}" } ?: "none"
+        val photoSig = input.photoEvidence?.let { "${System.identityHashCode(it)}:${it.width}x${it.height}" } ?: "none"
         return "$magBucket|$xBucket|$yBucket|$zBucket|$kpBucket|$towers|$photoSig|${input.userNote.trim()}|$forceEcoLite"
     }
 

@@ -60,15 +60,13 @@ class UsageQuotaManager(
     private var authObserverJob: Job? = null
 
     init {
-        // 1. Hydrate immediately from local DataStore mirror for zero-latency startup rendering
-        externalScope.launch {
+        // 1. Hydrate local DataStore mirror FIRST, then attach Firestore listener so local state
+        //    cannot overwrite fresher cloud data or seed an empty cloud doc with zeroes.
+        authObserverJob = externalScope.launch {
             val local = readLocalMirror().rolledOverIfNeeded()
             _quotaState.value = local
             writeLocalMirror(local)
-        }
 
-        // 2. Attach/detach Firestore snapshot listener automatically as Google Sign-In state changes
-        authObserverJob = externalScope.launch {
             FirebaseAuthManager.userId.collect { uid ->
                 detachCloudListener()
                 if (uid != null) {
@@ -287,13 +285,17 @@ class UsageQuotaManager(
             _quotaState.value = syncedSnapshot
             writeLocalMirror(syncedSnapshot)
             Result.success(syncedSnapshot)
-        } catch (e: QuotaExceededException) {
-            _quotaState.value = current
-            writeLocalMirror(current)
-            Result.failure(e)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            val quotaErr = generateSequence<Throwable>(e) { it.cause }
+                .filterIsInstance<QuotaExceededException>()
+                .firstOrNull()
+            if (quotaErr != null) {
+                _quotaState.value = current
+                writeLocalMirror(current)
+                return@withLock Result.failure(quotaErr)
+            }
             handleFirestoreError(e, OperationType.WRITE, path)
             // Keep local mirror updated offline so UX remains smooth
             val offline = updatedLocal.copy(source = QuotaSyncSource.OFFLINE_MIRROR, isCloudSynced = false)
@@ -423,6 +425,14 @@ class UsageQuotaManager(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            val alreadyClaimedErr = generateSequence<Throwable>(e) { it.cause }
+                .filterIsInstance<IllegalStateException>()
+                .firstOrNull { it.message?.contains("already claimed", ignoreCase = true) == true }
+            if (alreadyClaimedErr != null) {
+                _quotaState.value = current.copy(graceClaimed = true)
+                writeLocalMirror(_quotaState.value)
+                return@withLock Result.failure(alreadyClaimedErr)
+            }
             handleFirestoreError(e, OperationType.WRITE, path)
             Result.success(granted)
         }

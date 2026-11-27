@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">ЗБЕРЕЖЕНА КАРТА</string>
     <string name="session_analytics_insights">АНАЛІТИКА ТА СТАТИСТИКА СЕСІЇ</string>
     <string name="peak_magnitude_node">ВУЗОЛ МАКСИМАЛЬНОЇ ІНТЕНСИВНОСТІ</string>
-    <string name="anomaly_rate">РІВЕНЬ АНОМАЛІЙ</string>
+    <string name="anomaly_rate" formatted="false">РІВЕНЬ АНОМАЛІЙ</string>
     <string name="duration">TRIВАЛІСТЬ</string>
     <string name="path_distance">ВІДСТАНЬ МАРШРУТУ</string>
     <string name="frequency_band">ДІАПАЗОН ЧАСТОТ</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">Денний режим</string>
     <string name="settings_ai_title">ШІ-РУШІЙ ДІАГНОСТИКИ</string>
     <string name="settings_support_banner">Підтримати розробку FieldTrace</string>
-    <string name="settings_support_sub">100% без реклами • Google Play, PayPal QR та Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% без реклами • Google Play, PayPal QR та Ko-fi</string>
     <string name="settings_open_support">ВІДКРИТИ ПІДТРИМКУ</string>
     <string name="settings_tools">ІНСТРУМЕНТИ</string>
     <string name="settings_guide_title">ДОВІДНИК ЕМП</string>
     <string name="settings_guide_sub">Повторити навчання та безпечні норми ЕМП</string>
     <string name="select_language">Виберіть мову (40 підтримується)</string>
-    <string name="firebase_free_notice">Firebase Analytics і Crashlytics увімкнено (100% безкоштовно)</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Analytics і Crashlytics увімкнено (100% безкоштовно)</string>
     <string name="support_title">ПІДТРИМАТИ FIELDTRACE</string>
     <string name="support_sub">Інді-утиліта без реклами • Оберіть спосіб</string>
     <string name="support_active_badge">АКТИВНИЙ СПОНСОР</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Підтримайте незалежну розробку через Ko-fi.</string>
     <string name="support_kofi_open">ВІДКРИТИ KO-FI</string>
     <string name="support_banner_title">Подобається FieldTrace?</string>
-    <string name="support_banner_sub">Інді-утиліта на 100% без реклами. Пригостіть розробника кавою!</string>
+    <string name="support_banner_sub" formatted="false">Інді-утиліта на 100% без реклами. Пригостіть розробника кавою!</string>
     <string name="support_banner_cta">ПІДТРИМАТИ</string>
     <string name="support_postop_title">Завдання виконано!</string>
     <string name="support_postop_sub">Корисно? Підтримайте розробку.</string>

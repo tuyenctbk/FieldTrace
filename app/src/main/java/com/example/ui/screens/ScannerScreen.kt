@@ -33,11 +33,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.VolumeMute
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.GraphicEq
-import androidx.compose.material.icons.filled.HelpOutline
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -90,11 +90,9 @@ import com.example.ui.components.CellTowerRadarOverlay
 import com.example.ui.components.HeaderSupportAction
 import com.example.ui.components.HomeSupportCompactBanner
 import com.example.ui.components.PostOperationSupportCard
-import com.example.ui.components.RatingDialog
 import com.example.ui.components.RealtimeEmfHeatmapOverlay
 import com.example.ui.components.RealtimeLineChart
 import com.example.ui.components.SettingsSupportDevelopmentSection
-import com.example.ui.components.ShareAppDialog
 import com.example.ui.components.SpaceWeatherGauge
 import com.example.ui.components.VibrationCustomizerDialog
 import com.example.ui.components.WiringDetectionOverlay
@@ -141,8 +139,6 @@ fun ScannerScreen(
         else -> GlowCyan
     }
 
-    val showRatingDialog by viewModel.showRatingDialog.collectAsState()
-    val showShareDialog by viewModel.showShareDialog.collectAsState()
     val isUpdateAvailable by viewModel.isUpdateAvailable.collectAsState()
     val latestVersionName by viewModel.latestVersionName.collectAsState()
     val emfUnit by viewModel.emfUnit.collectAsState()
@@ -375,7 +371,7 @@ fun ScannerScreen(
                             .testTag("top_bar_guide_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.HelpOutline,
+                            imageVector = Icons.AutoMirrored.Filled.HelpOutline,
                             contentDescription = stringResource(R.string.pill_guide),
                             tint = GlowCyan,
                             modifier = Modifier.size(14.dp)
@@ -390,20 +386,31 @@ fun ScannerScreen(
                         )
                     }
 
+                    val activeBars = when (accuracy) {
+                        SensorManager.SENSOR_STATUS_ACCURACY_HIGH -> 3
+                        SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM -> 2
+                        SensorManager.SENSOR_STATUS_ACCURACY_LOW -> 1
+                        else -> 0
+                    }
+                    val barTint = when (accuracy) {
+                        SensorManager.SENSOR_STATUS_ACCURACY_HIGH -> GlowCyan
+                        SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM -> GlowAmber
+                        else -> GlowRed
+                    }
                     Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.Bottom,
+                        horizontalArrangement = Arrangement.spacedBy(3.dp),
                         modifier = Modifier
                             .heightIn(min = 36.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(Color(0xFF1E293B))
                             .clickable { showCalibrationDialog = true }
-                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                            .padding(horizontal = 10.dp, vertical = 10.dp)
                             .testTag("top_bar_calibrate_button")
                     ) {
-                        Box(modifier = Modifier.size(width = 3.5.dp, height = 12.dp).background(GlowCyan))
-                        Box(modifier = Modifier.size(width = 3.5.dp, height = 12.dp).background(GlowCyan))
-                        Box(modifier = Modifier.size(width = 3.5.dp, height = 12.dp).background(Color(0xFF334155)))
+                        Box(modifier = Modifier.size(width = 3.5.dp, height = 7.dp).background(if (activeBars >= 1) barTint else Color(0xFF334155)))
+                        Box(modifier = Modifier.size(width = 3.5.dp, height = 10.dp).background(if (activeBars >= 2) barTint else Color(0xFF334155)))
+                        Box(modifier = Modifier.size(width = 3.5.dp, height = 13.dp).background(if (activeBars >= 3) barTint else Color(0xFF334155)))
                     }
                 }
             }
@@ -570,9 +577,10 @@ fun ScannerScreen(
 
                     RadarSweepCanvas(emfMag = emfMag, maxThreshold = threshold, accentColor = accentColor)
 
-                    val convertedEmf = emfUnit.convert(emfMag)
-                    val wholePart = convertedEmf.toInt().toString()
-                    val decimalPart = String.format(Locale.US, "%01d", ((convertedEmf - convertedEmf.toInt()) * 10).toInt().coerceIn(0, 9))
+                    val convertedEmf = emfUnit.convert(emfMag).coerceAtLeast(0f)
+                    val formattedParts = String.format(Locale.US, "%.1f", convertedEmf).split(".")
+                    val wholePart = formattedParts.firstOrNull() ?: "0"
+                    val decimalPart = formattedParts.getOrNull(1) ?: "0"
                     val dynamicFontSize = when {
                         wholePart.length >= 4 -> 66.sp
                         wholePart.length == 3 -> 84.sp
@@ -660,7 +668,7 @@ fun ScannerScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = String.format(Locale.US, "%+.2f", emfX),
+                        text = String.format(Locale.US, "%+.2f", emfUnit.convert(emfX)),
                         fontSize = 13.sp,
                         fontFamily = JetBrainsMonoFontFamily,
                         fontWeight = FontWeight.Bold,
@@ -694,7 +702,7 @@ fun ScannerScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = String.format(Locale.US, "%+.2f", emfY),
+                        text = String.format(Locale.US, "%+.2f", emfUnit.convert(emfY)),
                         fontSize = 13.sp,
                         fontFamily = JetBrainsMonoFontFamily,
                         fontWeight = FontWeight.Bold,
@@ -734,7 +742,7 @@ fun ScannerScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = String.format(Locale.US, "%+.2f", emfZ),
+                        text = String.format(Locale.US, "%+.2f", emfUnit.convert(emfZ)),
                         fontSize = 13.sp,
                         fontFamily = JetBrainsMonoFontFamily,
                         fontWeight = FontWeight.Bold,
@@ -1505,18 +1513,6 @@ fun ScannerScreen(
                 VibrationCustomizerDialog(
                     viewModel = viewModel,
                     onDismiss = { showVibrationCustomizer = false }
-                )
-            }
-
-            if (showRatingDialog) {
-                RatingDialog(
-                    onDismiss = { viewModel.dismissRatingDialog() }
-                )
-            }
-
-            if (showShareDialog) {
-                ShareAppDialog(
-                    onDismiss = { viewModel.dismissShareDialog() }
                 )
             }
 

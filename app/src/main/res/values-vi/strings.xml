@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">BẢN ĐỒ ĐÃ LƯU</string>
     <string name="session_analytics_insights">PHÂN TÍCH &amp; ĐÁNH GIÁ PHIÊN QUÉT</string>
     <string name="peak_magnitude_node">NÚT CƯỜNG ĐỘ CỰC ĐẠI</string>
-    <string name="anomaly_rate">TỶ LỆ BẤT THƯỜNG</string>
+    <string name="anomaly_rate" formatted="false">TỶ LỆ BẤT THƯỜNG</string>
     <string name="duration">THỜI GIAN</string>
     <string name="path_distance">KHOẢNG CÁCH NƯỚC ĐI</string>
     <string name="frequency_band">BĂNG TẦN SỐ</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">Chế độ Sáng</string>
     <string name="settings_ai_title">CÔNG CỤ CHẨN ĐOÁN AI</string>
     <string name="settings_support_banner">Ủng hộ phát triển FieldTrace</string>
-    <string name="settings_support_sub">100% không quảng cáo • Google Play, PayPal QR &amp; Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% không quảng cáo • Google Play, PayPal QR &amp; Ko-fi</string>
     <string name="settings_open_support">MỞ ỦNG HỘ</string>
     <string name="settings_tools">CÔNG CỤ ĐO</string>
     <string name="settings_guide_title">CẨM NANG EMF</string>
     <string name="settings_guide_sub">Xem lại hướng dẫn &amp; ngưỡng EMF an toàn</string>
     <string name="select_language">Chọn Ngôn Ngữ (40 Ngôn Ngữ)</string>
-    <string name="firebase_free_notice">Đã bật Phân tích Firebase &amp; Crashlytics</string>
+    <string name="firebase_free_notice" formatted="false">Đã bật Phân tích Firebase &amp; Crashlytics</string>
     <string name="support_title">ỦNG HỘ FIELDTRACE</string>
     <string name="support_sub">Ứng dụng độc lập không quảng cáo • Chọn kênh</string>
     <string name="support_active_badge">NGƯỜI ỦNG HỘ</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Ủng hộ nhà phát triển độc lập qua Ko-fi.</string>
     <string name="support_kofi_open">MỞ KO-FI</string>
     <string name="support_banner_title">Bạn thích FieldTrace?</string>
-    <string name="support_banner_sub">Công cụ độc lập 100% không quảng cáo. Mời nhà phát triển ly cà phê!</string>
+    <string name="support_banner_sub" formatted="false">Công cụ độc lập 100% không quảng cáo. Mời nhà phát triển ly cà phê!</string>
     <string name="support_banner_cta">ỦNG HỘ</string>
     <string name="support_postop_title">Hoàn tất tác vụ!</string>
     <string name="support_postop_sub">Hữu ích? Hãy ủng hộ nhà phát triển.</string>

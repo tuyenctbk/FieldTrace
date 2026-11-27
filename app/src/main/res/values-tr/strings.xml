@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">KAYITLI HARİTA</string>
     <string name="session_analytics_insights">OTURUM ANALİZLERİ VE İPUÇLARI</string>
     <string name="peak_magnitude_node">ZİRVE BÜYÜKLÜK DÜĞÜMÜ</string>
-    <string name="anomaly_rate">ANOMALİ ORANI</string>
+    <string name="anomaly_rate" formatted="false">ANOMALİ ORANI</string>
     <string name="duration">SÜRE</string>
     <string name="path_distance">YOL MESAFESİ</string>
     <string name="frequency_band">FREKANS BANT</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">Gündüz Modu</string>
     <string name="settings_ai_title">AI TEŞHİS MOTORU</string>
     <string name="settings_support_banner">FieldTrace Geliştirmesini Destekle</string>
-    <string name="settings_support_sub">%100 reklamsız • Google Play, PayPal QR ve Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">%100 reklamsız • Google Play, PayPal QR ve Ko-fi</string>
     <string name="settings_open_support">DESTEĞİ AÇ</string>
     <string name="settings_tools">ALAN ARAÇLARI</string>
     <string name="settings_guide_title">EMF SAHA REHBERİ</string>
     <string name="settings_guide_sub">Tanıtımı ve güvenli EMF sınırlarını tekrar gör</string>
     <string name="select_language">Dil Seçin (40 Destekleniyor)</string>
-    <string name="firebase_free_notice">Firebase Analytics ve Crashlytics Etkin (100% Ücretsiz)</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Analytics ve Crashlytics Etkin (100% Ücretsiz)</string>
     <string name="support_title">FIELDTRACE\'İ DESTEKLE</string>
     <string name="support_sub">Reklamsız bağımsız araç • Kanal seçin</string>
     <string name="support_active_badge">AKTİF DESTEKÇİ</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Bağımsız geliştirmeyi Ko-fi üzerinden destekleyin.</string>
     <string name="support_kofi_open">KO-FI\'Yİ AÇ</string>
     <string name="support_banner_title">FieldTrace\'i Beğendiniz mi?</string>
-    <string name="support_banner_sub">%100 reklamsız bağımsız araç. Geliştiriciye bir kahve ısmarlayın!</string>
+    <string name="support_banner_sub" formatted="false">%100 reklamsız bağımsız araç. Geliştiriciye bir kahve ısmarlayın!</string>
     <string name="support_banner_cta">DESTEK</string>
     <string name="support_postop_title">Görev Tamamlandı!</string>
     <string name="support_postop_sub">Faydalı oldu mu? Geliştirmeyi destekleyin.</string>

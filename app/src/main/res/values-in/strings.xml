@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">PETA SPASIAL RIWAYAT</string>
     <string name="session_analytics_insights">ANALISIS &amp; WAWASAN SESI</string>
     <string name="peak_magnitude_node">NODUS MAGNITUDO PUNCAK</string>
-    <string name="anomaly_rate">TINGKAT ANOMALI</string>
+    <string name="anomaly_rate" formatted="false">TINGKAT ANOMALI</string>
     <string name="duration">DURASI</string>
     <string name="path_distance">JARAK LINTASAN</string>
     <string name="frequency_band">PITA FREKUENSI</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">Mode Siang</string>
     <string name="settings_ai_title">MESIN DIAGNOSIS AI</string>
     <string name="settings_support_banner">Dukung Pengembangan FieldTrace</string>
-    <string name="settings_support_sub">100% bebas iklan • Google Play, QR PayPal &amp; Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% bebas iklan • Google Play, QR PayPal &amp; Ko-fi</string>
     <string name="settings_open_support">BUKA DUKUNGAN</string>
     <string name="settings_tools">ALAT MEDAN</string>
     <string name="settings_guide_title">PANDUAN MEDAN EMF</string>
     <string name="settings_guide_sub">Ulangi pengenalan &amp; batas aman EMF</string>
     <string name="select_language">Pilih Bahasa (40 Dukun)</string>
-    <string name="firebase_free_notice">Firebase Analytics &amp; Crashlytics Diaktifkan (100% Gratis)</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Analytics &amp; Crashlytics Diaktifkan (100% Gratis)</string>
     <string name="support_title">DUKUNG FIELDTRACE</string>
     <string name="support_sub">Utilitas indie bebas iklan • Pilih kanal</string>
     <string name="support_active_badge">PENDUKUNG AKTIF</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Dukung pengembangan indie melalui tip Ko-fi.</string>
     <string name="support_kofi_open">BUKA KO-FI</string>
     <string name="support_banner_title">Suka FieldTrace?</string>
-    <string name="support_banner_sub">Alat indie 100% bebas iklan. Traktir pengembang kopi!</string>
+    <string name="support_banner_sub" formatted="false">Alat indie 100% bebas iklan. Traktir pengembang kopi!</string>
     <string name="support_banner_cta">DUKUNG</string>
     <string name="support_postop_title">Tugas Selesai!</string>
     <string name="support_postop_sub">Bermanfaat? Dukung pengembang.</string>

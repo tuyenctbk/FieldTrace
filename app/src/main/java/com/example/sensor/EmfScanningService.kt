@@ -9,6 +9,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -16,8 +17,12 @@ import android.hardware.SensorManager
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import com.example.MainActivity
 import com.example.R
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlin.math.sqrt
 
 class EmfScanningService : Service(), SensorEventListener {
@@ -38,11 +43,22 @@ class EmfScanningService : Service(), SensorEventListener {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val notification = createNotification()
         try {
-            startForeground(NOTIFICATION_ID, notification)
+            val fgsType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+            } else {
+                0
+            }
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, fgsType)
         } catch (e: Exception) {
             e.printStackTrace()
+            _isRunning.value = false
+            saveScanState(false, maxEmf)
+            updateAllWidgets()
+            stopSelf()
+            return START_NOT_STICKY
         }
 
+        _isRunning.value = true
         maxEmf = 0f
         isAudioEnabled = intent?.getBooleanExtra(EXTRA_ENABLE_AUDIO, true) ?: true
         saveScanState(true, 0f)
@@ -50,8 +66,11 @@ class EmfScanningService : Service(), SensorEventListener {
         if (isAudioEnabled) {
             audioPlayer.setSonificationEnabled(true)
             audioPlayer.start()
+        } else {
+            audioPlayer.setSonificationEnabled(false)
         }
 
+        sensorManager.unregisterListener(this)
         magnetometer?.let {
             sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
         }
@@ -63,6 +82,7 @@ class EmfScanningService : Service(), SensorEventListener {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
+        _isRunning.value = false
         sensorManager.unregisterListener(this)
         audioPlayer.stop()
         saveScanState(false, maxEmf)
@@ -154,5 +174,8 @@ class EmfScanningService : Service(), SensorEventListener {
         const val EXTRA_ENABLE_AUDIO = "extra_enable_audio"
         private const val CHANNEL_ID = "emf_background_scanning_channel"
         private const val NOTIFICATION_ID = 2026
+
+        private val _isRunning = MutableStateFlow(false)
+        val isRunning: StateFlow<Boolean> = _isRunning.asStateFlow()
     }
 }

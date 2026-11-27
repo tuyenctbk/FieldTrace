@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">OPGESLAGEN KAART</string>
     <string name="session_analytics_insights">SESSIE-ANALYSES &amp; INZICHTEN</string>
     <string name="peak_magnitude_node">PIEKGROOTTE KNOP</string>
-    <string name="anomaly_rate">ANOMALIEPERCENTAGE</string>
+    <string name="anomaly_rate" formatted="false">ANOMALIEPERCENTAGE</string>
     <string name="duration">DUUR</string>
     <string name="path_distance">PADAFSTAND</string>
     <string name="frequency_band">FREQUENTIEBAND</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">Daglicht</string>
     <string name="settings_ai_title">AI-DIAGNOSE-ENGINE</string>
     <string name="settings_support_banner">Steun FieldTrace-ontwikkeling</string>
-    <string name="settings_support_sub">100% advertentievrij • Google Play, PayPal QR &amp; Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% advertentievrij • Google Play, PayPal QR &amp; Ko-fi</string>
     <string name="settings_open_support">OPEN STEUN</string>
     <string name="settings_tools">VELDTOOLS</string>
     <string name="settings_guide_title">EMF-VELDGIDS</string>
     <string name="settings_guide_sub">Onboarding &amp; veilige EMF-limieten bekijken</string>
     <string name="select_language">Selecteer taal (40 ondersteund)</string>
-    <string name="firebase_free_notice">Firebase Analytics &amp; Crashlytics ingeschakeld (100% gratis)</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Analytics &amp; Crashlytics ingeschakeld (100% gratis)</string>
     <string name="support_title">STEUN FIELDTRACE</string>
     <string name="support_sub">Advertentievrije indie-tool • Kies kanaal</string>
     <string name="support_active_badge">ACTIEVE SUPPORTER</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Steun onafhankelijke ontwikkeling via Ko-fi.</string>
     <string name="support_kofi_open">KO-FI OPENEN</string>
     <string name="support_banner_title">Blij met FieldTrace?</string>
-    <string name="support_banner_sub">100% advertentievrije indie-tool. Trakteer de maker op koffie!</string>
+    <string name="support_banner_sub" formatted="false">100% advertentievrije indie-tool. Trakteer de maker op koffie!</string>
     <string name="support_banner_cta">STEUN</string>
     <string name="support_postop_title">Taak voltooid!</string>
     <string name="support_postop_sub">Nuttig? Steun de ontwikkeling.</string>

@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">CARTE ENREGISTRÉE</string>
     <string name="session_analytics_insights">ANALYSES DE SESSION &amp; APERÇUS</string>
     <string name="peak_magnitude_node">NŒUD DE MAGNITUDE MAXIMALE</string>
-    <string name="anomaly_rate">TAUX D\'ANOMALIE</string>
+    <string name="anomaly_rate" formatted="false">TAUX D\'ANOMALIE</string>
     <string name="duration">DURÉE</string>
     <string name="path_distance">DISTANCE DU PARCOURS</string>
     <string name="frequency_band">BANDE DE FRÉQUENCE</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">Mode Jour</string>
     <string name="settings_ai_title">MOTEUR DIAGNOSTIC IA</string>
     <string name="settings_support_banner">Soutenir le développement FieldTrace</string>
-    <string name="settings_support_sub">100% sans pub • Google Play, QR PayPal &amp; Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% sans pub • Google Play, QR PayPal &amp; Ko-fi</string>
     <string name="settings_open_support">OUVRIR SOUTIEN</string>
     <string name="settings_tools">OUTILS TERRAIN</string>
     <string name="settings_guide_title">GUIDE EMF</string>
     <string name="settings_guide_sub">Revoir l\'intro et les seuils EMF sûrs</string>
     <string name="select_language">Sélectionner la langue (40 prises en charge)</string>
-    <string name="firebase_free_notice">Firebase Analytics et Crashlytics activés (100% gratuit)</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Analytics et Crashlytics activés (100% gratuit)</string>
     <string name="support_title">SOUTENIR FIELDTRACE</string>
     <string name="support_sub">Outil indé sans pub • Choisir canal</string>
     <string name="support_active_badge">SOUTIEN ACTIF</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Soutenez le développement indépendant via Ko-fi.</string>
     <string name="support_kofi_open">OUVRIR KO-FI</string>
     <string name="support_banner_title">Vous aimez FieldTrace ?</string>
-    <string name="support_banner_sub">Outil indé 100% sans pub. Offrez un café au développeur !</string>
+    <string name="support_banner_sub" formatted="false">Outil indé 100% sans pub. Offrez un café au développeur !</string>
     <string name="support_banner_cta">SOUTENIR</string>
     <string name="support_postop_title">Tâche terminée !</string>
     <string name="support_postop_sub">Utile ? Soutenez le développement.</string>

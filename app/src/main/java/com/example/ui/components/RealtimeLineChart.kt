@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,6 +43,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -80,7 +82,7 @@ fun RealtimeLineChart(
     showInspector: Boolean = true
 ) {
     var touchX by remember { mutableStateOf<Float?>(null) }
-    var selectedIndex by remember { mutableStateOf<Int?>(null) }
+    var canvasWidthPx by remember { mutableFloatStateOf(0f) }
     var show3AxisBreakdown by remember { mutableStateOf(false) }
 
     val infiniteTransition = rememberInfiniteTransition(label = "LivePulse")
@@ -132,10 +134,35 @@ fun RealtimeLineChart(
         }
     }
 
-    val currentVal = history.lastOrNull() ?: 0f
-    val maxValInHistory = (history.maxOrNull() ?: currentVal).coerceAtLeast(warningThreshold * 1.1f)
-    val minValInHistory = (history.minOrNull() ?: currentVal).coerceAtMost(0f)
-    val avgVal = if (history.isNotEmpty()) history.average().toFloat() else 0f
+    val maxPoints = 60
+    val displayedPoints = remember(history) { history.takeLast(maxPoints) }
+    val currentVal = displayedPoints.lastOrNull() ?: 0f
+    val actualPeakVal = displayedPoints.maxOrNull() ?: currentVal
+    val maxValInHistory = actualPeakVal.coerceAtLeast(warningThreshold * 1.1f)
+    val minValInHistory = (displayedPoints.minOrNull() ?: currentVal).coerceAtMost(0f)
+    val avgVal = if (displayedPoints.isNotEmpty()) displayedPoints.average().toFloat() else 0f
+
+    val leftPaddingDp = when {
+        !showLabels -> 8.dp
+        emfUnit == EmfUnit.MILLIGAUSS -> 48.dp
+        else -> 42.dp
+    }
+    val leftPaddingPx = with(density) { leftPaddingDp.toPx() }
+    val rightPaddingPx = with(density) { 12.dp.toPx() }
+
+    val selectedIndex = remember(touchX, canvasWidthPx, displayedPoints.size, leftPaddingPx, rightPaddingPx, show3AxisBreakdown) {
+        val tx = touchX
+        val drawW = canvasWidthPx - leftPaddingPx - rightPaddingPx
+        if (tx != null && !show3AxisBreakdown && drawW > 0f && displayedPoints.size >= 2) {
+            val stepX = drawW / (maxPoints - 1).coerceAtLeast(1)
+            val clampedX = tx.coerceIn(leftPaddingPx, canvasWidthPx - rightPaddingPx)
+            kotlin.math.round((clampedX - leftPaddingPx) / stepX)
+                .toInt()
+                .coerceIn(0, displayedPoints.size - 1)
+        } else {
+            null
+        }
+    }
 
     Column(
         modifier = modifier
@@ -173,11 +200,19 @@ fun RealtimeLineChart(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    val baseWaveTitle = stringResource(R.string.magnetic_intensity_wave)
+                    val formattedWaveTitle = remember(baseWaveTitle, emfUnit) {
+                        when {
+                            baseWaveTitle.contains("µT") -> baseWaveTitle.replace("µT", emfUnit.symbol)
+                            baseWaveTitle.contains("uT") -> baseWaveTitle.replace("uT", emfUnit.symbol)
+                            else -> "$baseWaveTitle (${emfUnit.symbol})"
+                        }
+                    }
                     Text(
                         text = if (show3AxisBreakdown) {
                             stringResource(R.string.axis_vector_wave)
                         } else {
-                            "${stringResource(R.string.magnetic_intensity_wave)} (${emfUnit.symbol})"
+                            formattedWaveTitle
                         },
                         fontSize = 9.sp,
                         color = TextMuted,
@@ -217,7 +252,7 @@ fun RealtimeLineChart(
         ) {
             ChartStatPill(
                 label = stringResource(R.string.peak_field),
-                value = emfUnit.formatValueOnly(maxValInHistory),
+                value = emfUnit.formatValueOnly(actualPeakVal),
                 accent = GlowRed,
                 modifier = Modifier.weight(1f)
             )
@@ -249,10 +284,10 @@ fun RealtimeLineChart(
         }
 
         // Selected Inspector Banner (When touched)
-        if (showInspector && selectedIndex != null && selectedIndex!! in history.indices) {
-            val idx = selectedIndex!!
-            val inspectedVal = history[idx]
-            val timeOffsetSec = (history.size - 1 - idx) * 0.1f
+        if (showInspector && selectedIndex != null && selectedIndex in displayedPoints.indices) {
+            val idx = selectedIndex
+            val inspectedVal = displayedPoints[idx]
+            val timeOffsetSec = (displayedPoints.size - 1 - idx) * 0.1f
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -292,6 +327,7 @@ fun RealtimeLineChart(
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
+                    .onSizeChanged { canvasWidthPx = it.width.toFloat() }
                     .pointerInput(showInspector) {
                         if (!showInspector) return@pointerInput
                         detectTapGestures(
@@ -300,7 +336,6 @@ fun RealtimeLineChart(
                                 touchX = offset.x
                                 tryAwaitRelease()
                                 touchX = null
-                                selectedIndex = null
                             }
                         )
                     }
@@ -308,8 +343,8 @@ fun RealtimeLineChart(
                         if (!showInspector) return@pointerInput
                         detectDragGestures(
                             onDragStart = { offset -> touchX = offset.x },
-                            onDragEnd = { touchX = null; selectedIndex = null },
-                            onDragCancel = { touchX = null; selectedIndex = null },
+                            onDragEnd = { touchX = null },
+                            onDragCancel = { touchX = null },
                             onDrag = { change, _ ->
                                 change.consume()
                                 touchX = change.position.x
@@ -320,8 +355,8 @@ fun RealtimeLineChart(
                 val width = size.width
                 val height = size.height
 
-                val leftPadding = if (showLabels) 42.dp.toPx() else 8.dp.toPx()
-                val rightPadding = 12.dp.toPx()
+                val leftPadding = leftPaddingPx
+                val rightPadding = rightPaddingPx
                 val topPadding = 16.dp.toPx()
                 val bottomPadding = if (showLabels) 24.dp.toPx() else 8.dp.toPx()
 
@@ -429,7 +464,6 @@ fun RealtimeLineChart(
                     )
                 }
 
-                val maxPoints = 60
                 if (show3AxisBreakdown && historyX.size >= 2) {
                     fun drawAxisWave(series: List<Float>, color: Color) {
                         val pts = series.takeLast(maxPoints)
@@ -455,8 +489,8 @@ fun RealtimeLineChart(
                     drawAxisWave(historyX, GlowCyan)
                     drawAxisWave(historyY, GlowAmber)
                     drawAxisWave(historyZ, GlowEmerald)
-                } else if (history.size >= 2) {
-                    val points = history.takeLast(maxPoints)
+                } else if (displayedPoints.size >= 2) {
+                    val points = displayedPoints
                     val stepX = drawWidth / (maxPoints - 1).coerceAtLeast(1)
 
                     val linePath = Path()
@@ -468,13 +502,6 @@ fun RealtimeLineChart(
                     linePath.moveTo(firstX, firstY)
                     areaPath.moveTo(firstX, height - bottomPadding)
                     areaPath.lineTo(firstX, firstY)
-
-                    val currentTouchX = touchX
-                    if (currentTouchX != null) {
-                        val clampedTouchX = currentTouchX.coerceIn(leftPadding, width - rightPadding)
-                        val ratio = (clampedTouchX - leftPadding) / drawWidth
-                        selectedIndex = (ratio * (points.size - 1)).toInt().coerceIn(0, points.size - 1)
-                    }
 
                     for (i in 0 until points.size - 1) {
                         val x0 = leftPadding + i * stepX

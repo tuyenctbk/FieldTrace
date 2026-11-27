@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">خريطة مكانية تاريخية</string>
     <string name="session_analytics_insights">تحليلات الجلسة والرؤى</string>
     <string name="peak_magnitude_node">عقدة الذروة القصوى</string>
-    <string name="anomaly_rate">معدل الشذوذ</string>
+    <string name="anomaly_rate" formatted="false">معدل الشذوذ</string>
     <string name="duration">المدة</string>
     <string name="path_distance">مسافة المسار</string>
     <string name="frequency_band">نطاق التردد</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">وضع النهار</string>
     <string name="settings_ai_title">محرك التشخيص بالذكاء الاصطناعي</string>
     <string name="settings_support_banner">ادعم تطوير FieldTrace</string>
-    <string name="settings_support_sub">خالٍ من الإعلانات 100% • Google Play وPayPal QR وKo-fi</string>
+    <string name="settings_support_sub" formatted="false">خالٍ من الإعلانات 100% • Google Play وPayPal QR وKo-fi</string>
     <string name="settings_open_support">فتح الدعم</string>
     <string name="settings_tools">أدوات المجال</string>
     <string name="settings_guide_title">دليل مجال EMF</string>
     <string name="settings_guide_sub">إعادة عرض المقدمة وحدود EMF الآمنة</string>
     <string name="select_language">اختر اللغة (40 لغة مدعومة)</string>
-    <string name="firebase_free_notice">تم تمكين Firebase Analytics &amp; Crashlytics (مجاني 100٪)</string>
+    <string name="firebase_free_notice" formatted="false">تم تمكين Firebase Analytics &amp; Crashlytics (مجاني 100٪)</string>
     <string name="support_title">ادعم FIELDTRACE</string>
     <string name="support_sub">أداة مستقلة بلا إعلانات • اختر القناة</string>
     <string name="support_active_badge">داعم نشط</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">ادعم التطوير المستقل عبر صندوق إكراميات Ko-fi.</string>
     <string name="support_kofi_open">فتح KO-FI</string>
     <string name="support_banner_title">هل أعجبك FieldTrace؟</string>
-    <string name="support_banner_sub">أداة مستقلة بلا إعلانات 100%. ادعم المطور بفنجان قهوة!</string>
+    <string name="support_banner_sub" formatted="false">أداة مستقلة بلا إعلانات 100%. ادعم المطور بفنجان قهوة!</string>
     <string name="support_banner_cta">دعم</string>
     <string name="support_postop_title">اكتملت المهمة!</string>
     <string name="support_postop_sub">هل أفادتك الأداة؟ ادعم التطوير.</string>

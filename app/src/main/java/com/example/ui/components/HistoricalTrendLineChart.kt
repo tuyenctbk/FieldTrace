@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -35,6 +36,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -64,14 +66,32 @@ fun HistoricalTrendLineChart(
     chartHeight: Dp = 180.dp
 ) {
     var touchX by remember { mutableStateOf<Float?>(null) }
-    var selectedPointIndex by remember { mutableStateOf<Int?>(null) }
+    var canvasWidthPx by remember { mutableFloatStateOf(0f) }
 
-    val values = points.map { it.emfMagnitude }
-    val maxValInPoints = (values.maxOrNull() ?: 0f).coerceAtLeast(warningThreshold * 1.1f)
+    val values = remember(points) { points.map { it.emfMagnitude } }
+    val actualPeakVal = values.maxOrNull() ?: 0f
+    val maxValInPoints = actualPeakVal.coerceAtLeast(warningThreshold * 1.1f)
     val minValInPoints = (values.minOrNull() ?: 0f).coerceAtMost(0f)
     val avgVal = if (values.isNotEmpty()) values.average().toFloat() else 0f
 
     val density = LocalDensity.current
+    val leftPaddingDp = if (emfUnit == EmfUnit.MILLIGAUSS) 46.dp else 38.dp
+    val leftPaddingPx = with(density) { leftPaddingDp.toPx() }
+    val rightPaddingPx = with(density) { 12.dp.toPx() }
+
+    val selectedPointIndex = remember(touchX, canvasWidthPx, points.size, leftPaddingPx, rightPaddingPx) {
+        val tx = touchX
+        val drawW = canvasWidthPx - leftPaddingPx - rightPaddingPx
+        if (tx != null && drawW > 0f && points.size >= 2) {
+            val clampedX = tx.coerceIn(leftPaddingPx, canvasWidthPx - rightPaddingPx)
+            val ratio = (clampedX - leftPaddingPx) / drawW
+            kotlin.math.round(ratio * (points.size - 1)).toInt().coerceIn(0, points.size - 1)
+        } else if (tx != null && points.size == 1) {
+            0
+        } else {
+            null
+        }
+    }
     val yAxisPaint = remember(density) {
         android.graphics.Paint().apply {
             color = android.graphics.Color.parseColor("#64748B")
@@ -133,7 +153,7 @@ fun HistoricalTrendLineChart(
                 Column(horizontalAlignment = Alignment.End) {
                     Text(text = stringResource(R.string.peak_field), fontSize = 8.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                     Text(
-                        text = emfUnit.formatValueOnly(maxValInPoints),
+                        text = emfUnit.formatValueOnly(actualPeakVal),
                         fontSize = 11.sp,
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
@@ -196,20 +216,15 @@ fun HistoricalTrendLineChart(
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
+                    .onSizeChanged { canvasWidthPx = it.width.toFloat() }
                     .pointerInput(Unit) {
                         detectTapGestures { offset -> touchX = offset.x }
                     }
                     .pointerInput(Unit) {
                         detectDragGestures(
                             onDragStart = { offset -> touchX = offset.x },
-                            onDragEnd = {
-                                touchX = null
-                                selectedPointIndex = null
-                            },
-                            onDragCancel = {
-                                touchX = null
-                                selectedPointIndex = null
-                            },
+                            onDragEnd = { touchX = null },
+                            onDragCancel = { touchX = null },
                             onDrag = { change, _ ->
                                 change.consume()
                                 touchX = change.position.x
@@ -220,8 +235,8 @@ fun HistoricalTrendLineChart(
                 val width = size.width
                 val height = size.height
 
-                val leftPadding = 38.dp.toPx()
-                val rightPadding = 12.dp.toPx()
+                val leftPadding = leftPaddingPx
+                val rightPadding = rightPaddingPx
                 val topPadding = 16.dp.toPx()
                 val bottomPadding = 24.dp.toPx()
 
@@ -288,14 +303,6 @@ fun HistoricalTrendLineChart(
                     areaPath.moveTo(firstX, height - bottomPadding)
                     areaPath.lineTo(firstX, firstY)
 
-                    val curTouchX = touchX
-                    if (curTouchX != null) {
-                        val clampedX = curTouchX.coerceIn(leftPadding, width - rightPadding)
-                        val ratio = (clampedX - leftPadding) / drawWidth
-                        val approxIndex = (ratio * (points.size - 1)).toInt().coerceIn(0, points.size - 1)
-                        selectedPointIndex = approxIndex
-                    }
-
                     for (i in 0 until points.size - 1) {
                         val p0Val = points[i].emfMagnitude
                         val p1Val = points[i + 1].emfMagnitude
@@ -356,6 +363,11 @@ fun HistoricalTrendLineChart(
                         drawCircle(color = GlowCyan, radius = 6.dp.toPx(), center = Offset(inspectX, inspectY), style = Stroke(width = 1.5.dp.toPx()))
                         drawCircle(color = Color.White, radius = 3.dp.toPx(), center = Offset(inspectX, inspectY))
                     }
+                } else if (points.size == 1) {
+                    val cx = leftPadding + drawWidth / 2f
+                    val cy = topPadding + (1f - ((points[0].emfMagnitude - minVal) / range)) * drawHeight
+                    drawCircle(color = GlowCyan.copy(alpha = 0.35f), radius = 8.dp.toPx(), center = Offset(cx, cy))
+                    drawCircle(color = GlowCyan, radius = 4.dp.toPx(), center = Offset(cx, cy))
                 }
             }
         }

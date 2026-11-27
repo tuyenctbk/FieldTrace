@@ -39,8 +39,13 @@ class EmfWidgetProvider : AppWidgetProvider() {
                     context.stopService(serviceIntent)
                     prefs.edit().putBoolean("is_widget_scanning", false).apply()
                 } else {
-                    ContextCompat.startForegroundService(context, serviceIntent)
-                    prefs.edit().putBoolean("is_widget_scanning", true).apply()
+                    try {
+                        ContextCompat.startForegroundService(context, serviceIntent)
+                        prefs.edit().putBoolean("is_widget_scanning", true).apply()
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        prefs.edit().putBoolean("is_widget_scanning", false).apply()
+                    }
                 }
 
                 refreshAllWidgets(context)

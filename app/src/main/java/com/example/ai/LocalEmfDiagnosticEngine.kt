@@ -71,7 +71,19 @@ object LocalEmfDiagnosticEngine {
                     input.warningThresholdUt
                 )
             )
-            mag in 65f..input.warningThresholdUt -> Quad(
+            isOverThreshold -> Quad(
+                "Elevated Multi-Axis Magnetic Field Source",
+                81,
+                EmfRiskLevel.ELEVATED,
+                String.format(
+                    Locale.US,
+                    "Measured flux (%.1f µT, variance %.1f µT) exceeds your %.0f µT alert threshold across multiple axes, indicating a nearby powered device, wiring bundle, or ferromagnetic structure.",
+                    mag,
+                    input.varianceUt,
+                    input.warningThresholdUt
+                )
+            )
+            mag >= 65f -> Quad(
                 "Mild Ambient Electronic / Structural Field",
                 76,
                 EmfRiskLevel.MODERATE,

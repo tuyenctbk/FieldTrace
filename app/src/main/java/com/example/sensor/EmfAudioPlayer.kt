@@ -22,7 +22,7 @@ import com.example.R
 enum class WaveformType(
     val displayName: String,
     val description: String,
-    @androidx.annotation.StringRes val labelResId: Int
+    @param:androidx.annotation.StringRes val labelResId: Int
 ) {
     SINE("SINE", "Smooth Pure Tone", R.string.wave_sine),
     SQUARE("SQUARE", "8-Bit Digital Chiptune", R.string.wave_square),
@@ -107,6 +107,7 @@ class EmfAudioPlayer {
 
                 if (vol > 0.01f && freq > 10f) {
                     for (i in 0 until bufferSize) {
+                        var instantFreq = freq.toDouble()
                         val rawSample = when (wave) {
                             WaveformType.SINE -> sin(angle)
                             WaveformType.SQUARE -> if (sin(angle) >= 0.0) 0.7 else -0.7
@@ -130,27 +131,37 @@ class EmfAudioPlayer {
                             }
                             WaveformType.THEREMIN -> {
                                 vibratoPhase += 6.0 * 2.0 * Math.PI / sampleRate
-                                val vibratoMod = sin(vibratoPhase) * (freq * 0.06f)
-                                val modAngle = angle + vibratoMod / sampleRate
-                                sin(modAngle)
+                                if (vibratoPhase > 2.0 * Math.PI) {
+                                    vibratoPhase -= 2.0 * Math.PI
+                                }
+                                instantFreq = (freq + sin(vibratoPhase) * (freq * 0.06)).coerceIn(50.0, 3500.0)
+                                sin(angle)
                             }
                         }
                         buffer[i] = (rawSample * 32767 * vol).toInt().coerceIn(-32768, 32767).toShort()
 
-                        angle += 2.0 * Math.PI * freq / sampleRate
+                        angle += 2.0 * Math.PI * instantFreq / sampleRate
                         if (angle > 2.0 * Math.PI) {
                             angle -= 2.0 * Math.PI
                         }
                     }
 
-                    val track = synchronized(audioLock) { audioTrack }
-                    if (track != null && track.playState == AudioTrack.PLAYSTATE_PLAYING) {
-                        try {
-                            track.write(buffer, 0, bufferSize)
-                        } catch (_: IllegalStateException) {
-                            break
+                    val wroteAudio = synchronized(audioLock) {
+                        val track = audioTrack
+                        if (track != null && track.playState == AudioTrack.PLAYSTATE_PLAYING) {
+                            try {
+                                track.write(buffer, 0, bufferSize)
+                                true
+                            } catch (_: IllegalStateException) {
+                                false
+                            }
+                        } else {
+                            null
                         }
-                    } else {
+                    }
+                    if (wroteAudio == false) {
+                        break
+                    } else if (wroteAudio == null) {
                         delay(40)
                     }
                 } else {

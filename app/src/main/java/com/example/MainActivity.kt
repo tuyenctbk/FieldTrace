@@ -46,6 +46,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,6 +68,8 @@ import com.example.sensor.EmfWidgetUpdateWorker
 import com.example.ui.FieldTraceViewModel
 import com.example.ui.components.MilestoneCelebrationDialog
 import com.example.ui.components.MultiChannelDonationDialog
+import com.example.ui.components.RatingDialog
+import com.example.ui.components.ShareAppDialog
 import com.example.ui.screens.HistoryScreen
 import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.ScannerScreen
@@ -143,8 +146,8 @@ fun MainAppFlow(
         hostActivity ?: context.findActivity()
     }
     val prefs = remember { context.getSharedPreferences("fieldtrace_prefs", Context.MODE_PRIVATE) }
-    var showSplash by remember(skipSplashForQuickScan) { mutableStateOf(!skipSplashForQuickScan) }
-    var isOnboardingCompleted by remember {
+    var showSplash by rememberSaveable(skipSplashForQuickScan) { mutableStateOf(!skipSplashForQuickScan) }
+    var isOnboardingCompleted by rememberSaveable {
         mutableStateOf(prefs.getBoolean("onboarding_completed", false))
     }
 
@@ -186,7 +189,9 @@ fun MainContent(
     val viewModel: FieldTraceViewModel = viewModel()
     val donationState by viewModel.donationState.collectAsState()
     val showDonationDialog by viewModel.showDonationDialog.collectAsState()
-    var currentTab by remember { mutableStateOf(FieldTraceTab.Scanner) }
+    val showRatingDialog by viewModel.showRatingDialog.collectAsState()
+    val showShareDialog by viewModel.showShareDialog.collectAsState()
+    var currentTab by rememberSaveable { mutableStateOf(FieldTraceTab.Scanner) }
 
     LaunchedEffect(quickScanTrigger) {
         if (quickScanTrigger > 0) {
@@ -444,20 +449,31 @@ fun MainContent(
     }
 
     val milestone = donationState.pendingMilestoneCount
-    if (milestone != null && !donationState.isActiveSupporter && !showDonationDialog) {
-        MilestoneCelebrationDialog(
-            milestoneCount = milestone,
-            onSupportClick = { viewModel.openDonationDialog() },
-            onDismiss = { viewModel.dismissMilestoneDialog() }
-        )
-    }
-
-    if (showDonationDialog) {
-        MultiChannelDonationDialog(
-            hostActivity = resolvedHostActivity,
-            billingManager = viewModel.playBillingManager,
-            isActiveSupporter = donationState.isActiveSupporter,
-            onDismiss = { viewModel.closeDonationDialog() }
-        )
+    when {
+        showDonationDialog -> {
+            MultiChannelDonationDialog(
+                hostActivity = resolvedHostActivity,
+                billingManager = viewModel.playBillingManager,
+                isActiveSupporter = donationState.isActiveSupporter,
+                onDismiss = { viewModel.closeDonationDialog() }
+            )
+        }
+        milestone != null && !donationState.isActiveSupporter -> {
+            MilestoneCelebrationDialog(
+                milestoneCount = milestone,
+                onSupportClick = { viewModel.openDonationDialog() },
+                onDismiss = { viewModel.dismissMilestoneDialog() }
+            )
+        }
+        showRatingDialog -> {
+            RatingDialog(
+                onDismiss = { viewModel.dismissRatingDialog() }
+            )
+        }
+        showShareDialog -> {
+            ShareAppDialog(
+                onDismiss = { viewModel.dismissShareDialog() }
+            )
+        }
     }
 }

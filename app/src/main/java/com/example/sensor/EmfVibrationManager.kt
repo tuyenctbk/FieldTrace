@@ -16,8 +16,8 @@ enum class VibrationPattern(
     val key: String,
     val displayName: String,
     val description: String,
-    @StringRes val titleResId: Int,
-    @StringRes val descResId: Int
+    @param:StringRes val titleResId: Int,
+    @param:StringRes val descResId: Int
 ) {
     GENTLE_HUM("GENTLE_HUM", "Gentle Hum", "Light, spaced out pulses", R.string.vibe_gentle, R.string.vibe_gentle_desc),
     STEADY("STEADY", "Steady Pulse", "Regular solid beats", R.string.vibe_steady, R.string.vibe_steady_desc),
@@ -75,6 +75,15 @@ class EmfVibrationManager(context: Context) {
     }
 
     /**
+     * Immediately previews a specific vibration pattern regardless of threshold or cooldown.
+     */
+    fun testPattern(pattern: VibrationPattern) {
+        if (vibrator == null || !vibrator.hasVibrator()) return
+        lastVibrateTime = System.currentTimeMillis()
+        playPattern(pattern)
+    }
+
+    /**
      * Triggers customized vibration patterns based on current EMF tier.
      */
     fun updateVibration(
@@ -108,6 +117,11 @@ class EmfVibrationManager(context: Context) {
         }
         lastVibrateTime = now
 
+        playPattern(pattern)
+    }
+
+    private fun playPattern(pattern: VibrationPattern) {
+        val vib = vibrator ?: return
         // 3. Play selected pattern using Waveform (API 26+)
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -137,7 +151,7 @@ class EmfVibrationManager(context: Context) {
                         )
                     }
                 }
-                vibrator.vibrate(effect)
+                vib.vibrate(effect)
             } else {
                 val duration = when (pattern) {
                     VibrationPattern.GENTLE_HUM -> 20L
@@ -147,7 +161,7 @@ class EmfVibrationManager(context: Context) {
                     VibrationPattern.SOS -> 400L
                 }
                 @Suppress("DEPRECATION")
-                vibrator.vibrate(duration)
+                vib.vibrate(duration)
             }
         } catch (e: Exception) {
             e.printStackTrace()

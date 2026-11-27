@@ -159,7 +159,7 @@
     <string name="trace_session_name">計測セッション名</string>
     <string name="default_session_placeholder">例：サーバーラック空間マップ</string>
     <string name="diagnostic_notes">診断メモ</string>
-    <string name="notes_placeholder">特定機器やレイアウトを記載...</string>
+    <string name="notes_placeholder">特定機器やレイアウトを記載…</string>
     <string name="start_record_button">計測マップ開始</string>
     <string name="stop_active_map">マッピング停止</string>
     <string name="scan_trace_underway">磁界マッピング計測中</string>
@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">履歴空間マップ</string>
     <string name="session_analytics_insights">セッション分析とインサイト</string>
     <string name="peak_magnitude_node"> peak 最大強度ノード</string>
-    <string name="anomaly_rate">異常発生率</string>
+    <string name="anomaly_rate" formatted="false">異常発生率</string>
     <string name="duration">所要時間</string>
     <string name="path_distance">移動距離</string>
     <string name="frequency_band">周波数帯域</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">デイライト</string>
     <string name="settings_ai_title">AI診断エンジン設定</string>
     <string name="settings_support_banner">FieldTraceの開発を支援</string>
-    <string name="settings_support_sub">広告なし・ローカル優先 • Google Play / PayPal QR / Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">広告なし・ローカル優先 • Google Play / PayPal QR / Ko-fi</string>
     <string name="settings_open_support">サポートを開く</string>
     <string name="settings_tools">フィールドツール</string>
     <string name="settings_guide_title">EMFフィールドガイド</string>
     <string name="settings_guide_sub">チュートリアルと安全基準を再表示</string>
     <string name="select_language">言語を選択 (40言語対応)</string>
-    <string name="firebase_free_notice">Firebase Analytics &amp; Crashlytics 有効 (100% 無料)</string>
+    <string name="firebase_free_notice" formatted="false">Firebase Analytics &amp; Crashlytics 有効 (100% 無料)</string>
     <string name="support_title">FIELDTRACEを支援</string>
     <string name="support_sub">広告なしインディーツール • 方法を選択</string>
     <string name="support_active_badge">アクティブサポーター</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">Ko-fiのチップで個人開発を応援できます。</string>
     <string name="support_kofi_open">KO-FIを開く</string>
     <string name="support_banner_title">FieldTraceを気に入りましたか？</string>
-    <string name="support_banner_sub">完全広告なしの個人開発ツールです。開発者にコーヒーを応援！</string>
+    <string name="support_banner_sub" formatted="false">完全広告なしの個人開発ツールです。開発者にコーヒーを応援！</string>
     <string name="support_banner_cta">支援する</string>
     <string name="support_postop_title">タスク完了！</string>
     <string name="support_postop_sub">役立ちましたか？開発を支援する</string>

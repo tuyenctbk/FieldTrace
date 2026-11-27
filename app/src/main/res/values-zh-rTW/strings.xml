@@ -159,7 +159,7 @@
     <string name="trace_session_name">量測工作階段名稱</string>
     <string name="default_session_placeholder">例如：伺服器機房分佈圖</string>
     <string name="diagnostic_notes">診斷備註</string>
-    <string name="notes_placeholder">描述具體設備、格局等...</string>
+    <string name="notes_placeholder">描述具體設備、格局等…</string>
     <string name="start_record_button">開始磁場繪製</string>
     <string name="stop_active_map">停止測繪</string>
     <string name="scan_trace_underway">磁場掃描繪製中</string>
@@ -198,7 +198,7 @@
     <string name="historical_spatial_map">歷史空間熱力地圖</string>
     <string name="session_analytics_insights">會話數據分析與洞察</string>
     <string name="peak_magnitude_node">最大場強峰值節點</string>
-    <string name="anomaly_rate">異常峰值比例</string>
+    <string name="anomaly_rate" formatted="false">異常峰值比例</string>
     <string name="duration">掃描持續時間</string>
     <string name="path_distance">移動路徑距離</string>
     <string name="frequency_band">頻段</string>
@@ -289,13 +289,13 @@
     <string name="settings_daylight">日光模式</string>
     <string name="settings_ai_title">AI 診斷引擎</string>
     <string name="settings_support_banner">支持 FieldTrace 獨立開發</string>
-    <string name="settings_support_sub">100% 無廣告且本機優先 • Google Play、PayPal QR 與 Ko-fi</string>
+    <string name="settings_support_sub" formatted="false">100% 無廣告且本機優先 • Google Play、PayPal QR 與 Ko-fi</string>
     <string name="settings_open_support">開啟贊助</string>
     <string name="settings_tools">現場工具</string>
     <string name="settings_guide_title">EMF 現場指南</string>
     <string name="settings_guide_sub">重播新手引導與安全電磁輻射限值</string>
     <string name="select_language">選擇語言 (支援40種)</string>
-    <string name="firebase_free_notice">已啟用 Firebase Analytics 與 Crashlytics (100% 免費)</string>
+    <string name="firebase_free_notice" formatted="false">已啟用 Firebase Analytics 與 Crashlytics (100% 免費)</string>
     <string name="support_title">支持 FIELDTRACE</string>
     <string name="support_sub">無廣告獨立工具 • 請選擇贊助方式</string>
     <string name="support_active_badge">活躍贊助者</string>
@@ -311,7 +311,7 @@
     <string name="support_kofi_desc">透過 Ko-fi 贊助支持獨立開發者。</string>
     <string name="support_kofi_open">開啟 KO-FI</string>
     <string name="support_banner_title">喜歡 FieldTrace 嗎？</string>
-    <string name="support_banner_sub">100% 無廣告獨立工具。請開發者喝杯咖啡吧！</string>
+    <string name="support_banner_sub" formatted="false">100% 無廣告獨立工具。請開發者喝杯咖啡吧！</string>
     <string name="support_banner_cta">贊助支持</string>
     <string name="support_postop_title">任務已完成！</string>
     <string name="support_postop_sub">覺得有用？歡迎支持獨立開發。</string>

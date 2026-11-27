@@ -134,7 +134,7 @@ fun RealtimeEmfHeatmapOverlay(
     val gridCols = 12
     val gridRows = 8
     val cellHeatGrid = remember(samples, threshold) {
-        val maxGrid = FloatArray(gridCols * gridRows) { 0f }
+        val maxGrid = FloatArray(gridCols * gridRows)
         samples.forEach { pt ->
             val col = (pt.gridX * gridCols).toInt().coerceIn(0, gridCols - 1)
             val row = (pt.gridY * gridRows).toInt().coerceIn(0, gridRows - 1)
@@ -198,14 +198,15 @@ fun RealtimeEmfHeatmapOverlay(
             val drawW = (w - 2 * padH).coerceAtLeast(1f)
             val drawH = (h - padTop - padBottom).coerceAtLeast(1f)
 
+            val safeThreshold = threshold.coerceAtLeast(1f)
             val cellW = drawW / gridCols
             val cellH = drawH / gridRows
             for (r in 0 until gridRows) {
                 for (c in 0 until gridCols) {
                     val cellEmf = cellHeatGrid[r * gridCols + c]
                     if (cellEmf > 1f) {
-                        val norm = (cellEmf / (threshold * 1.2f)).coerceIn(0.05f, 1f)
-                        val cellColor = thermalColorForRatio(cellEmf / threshold)
+                        val norm = (cellEmf / (safeThreshold * 1.2f)).coerceIn(0.05f, 1f)
+                        val cellColor = thermalColorForRatio(cellEmf / safeThreshold)
                         drawRoundRect(
                             color = cellColor.copy(alpha = (0.08f + norm * 0.24f) * alphaMultiplier),
                             topLeft = Offset(padH + c * cellW + 1f, padTop + r * cellH + 1f),
@@ -568,12 +569,13 @@ fun RealtimeEmfHeatmapOverlay(
                         Text(
                             text = String.format(
                                 Locale.US,
-                                "(%.1fm, %.1fm) • X:%.0f Y:%.0f Z:%.0f",
+                                "(%.1fm, %.1fm) • X:%.0f Y:%.0f Z:%.0f %s",
                                 (pt.gridX - 0.5f) * 10f,
                                 (0.5f - pt.gridY) * 10f,
-                                pt.emfX,
-                                pt.emfY,
-                                pt.emfZ
+                                emfUnit.convert(pt.emfX),
+                                emfUnit.convert(pt.emfY),
+                                emfUnit.convert(pt.emfZ),
+                                emfUnit.symbol
                             ),
                             fontSize = 8.5.sp,
                             fontFamily = FontFamily.Monospace,

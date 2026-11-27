@@ -7,6 +7,7 @@ import okhttp3.Request
 import org.json.JSONArray
 import java.text.SimpleDateFormat
 import java.util.Locale
+import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
 class SpaceWeatherRepository {
@@ -75,9 +76,14 @@ class SpaceWeatherRepository {
 
             val formattedTime = if (timeTag.isNotEmpty()) {
                 try {
-                    val inFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US)
+                    val utc = TimeZone.getTimeZone("UTC")
+                    val inFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US).apply {
+                        timeZone = utc
+                    }
                     val date = inFormat.parse(timeTag)
-                    val outFormat = SimpleDateFormat("HH:mm 'UTC'", Locale.getDefault())
+                    val outFormat = SimpleDateFormat("HH:mm 'UTC'", Locale.US).apply {
+                        timeZone = utc
+                    }
                     if (date != null) outFormat.format(date) else timeTag
                 } catch (_: Exception) {
                     "NOAA SWPC"

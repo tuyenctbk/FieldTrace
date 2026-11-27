@@ -22,6 +22,8 @@ class FirestoreSyncWorker(
     override suspend fun doWork(): Result {
         Log.d(TAG, "Starting WorkManager auto-sync to Firestore...")
 
+        // Ensure Firebase Auth state is hydrated when WorkManager runs in a cold background process
+        FirebaseAuthManager.init(applicationContext)
         val userId = FirebaseAuthManager.userId.value
         return if (userId == null) {
             Log.w(TAG, "No authenticated user. Skipping auto-sync.")
@@ -34,13 +36,20 @@ class FirestoreSyncWorker(
                 val localSessions = repository.allSessions.first()
                 Log.d(TAG, "Found ${localSessions.size} local sessions to sync.")
 
+                var failures = 0
                 for (session in localSessions) {
                     val points = repository.getPointsForSession(session.id).first()
-                    FirestoreSyncService.syncSessionToFirestore(applicationContext, session, points)
+                    val res = FirestoreSyncService.syncSessionToFirestore(applicationContext, session, points)
+                    if (res.isFailure) failures++
                 }
 
-                Log.d(TAG, "Auto-sync Work completed successfully.")
-                Result.success()
+                if (failures > 0 && runAttemptCount < 3) {
+                    Log.w(TAG, "Auto-sync completed with $failures failures; scheduling retry.")
+                    Result.retry()
+                } else {
+                    Log.d(TAG, "Auto-sync Work completed successfully.")
+                    Result.success()
+                }
             } catch (e: Exception) {
                 Log.e(TAG, "Error in auto-sync worker: ${e.message}", e)
                 Result.retry()

@@ -327,16 +327,19 @@ fun ShareAppDialog(
 }
 
 private fun openPlayStore(context: Context) {
+    val appPackage = context.packageName
     try {
-        val appPackage = context.packageName
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$appPackage"))
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(intent)
-    } catch (e: Exception) {
-        val appPackage = context.packageName
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$appPackage"))
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(intent)
+    } catch (_: Exception) {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$appPackage"))
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        } catch (fallbackErr: Exception) {
+            fallbackErr.printStackTrace()
+        }
     }
 }
 

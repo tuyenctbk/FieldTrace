@@ -163,7 +163,7 @@ fun ComparisonLineChart(
                 val width = size.width
                 val height = size.height
 
-                val leftPadding = 38.dp.toPx()
+                val leftPadding = if (emfUnit == EmfUnit.MILLIGAUSS) 46.dp.toPx() else 38.dp.toPx()
                 val rightPadding = 12.dp.toPx()
                 val topPadding = 16.dp.toPx()
                 val bottomPadding = 24.dp.toPx()
@@ -265,6 +265,9 @@ fun ComparisonLineChart(
                         color = GlowCyan,
                         style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                     )
+                } else if (points1.size == 1) {
+                    val y = topPadding + (1f - ((points1[0].emfMagnitude - minVal) / localRange)) * drawHeight
+                    drawCircle(color = GlowCyan, radius = 4.dp.toPx(), center = Offset(leftPadding + drawWidth / 2f, y))
                 }
 
                 // Plotting Session 2
@@ -316,6 +319,9 @@ fun ComparisonLineChart(
                         color = GlowAmber,
                         style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                     )
+                } else if (points2.size == 1) {
+                    val y = topPadding + (1f - ((points2[0].emfMagnitude - minVal) / localRange)) * drawHeight
+                    drawCircle(color = GlowAmber, radius = 4.dp.toPx(), center = Offset(leftPadding + drawWidth / 2f, y))
                 }
             }
         }
