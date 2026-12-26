@@ -20,6 +20,10 @@ class FirestoreSyncWorker(
 ) : CoroutineWorker(context, workerParams) {
 
     override suspend fun doWork(): Result {
+        if (!FirestoreSyncService.isCloudSyncEnabled(applicationContext)) {
+            Log.d(TAG, "Cloud Firestore sync disabled (offline-first mode). Skipping auto-sync.")
+            return Result.success()
+        }
         Log.d(TAG, "Starting WorkManager auto-sync to Firestore...")
 
         // Ensure Firebase Auth state is hydrated when WorkManager runs in a cold background process
@@ -62,6 +66,10 @@ class FirestoreSyncWorker(
         private const val UNIQUE_WORK_NAME = "FirestoreSessionAutoSyncWork"
 
         fun schedule(context: Context) {
+            if (!FirestoreSyncService.isCloudSyncEnabled(context)) {
+                Log.d(TAG, "Cloud Firestore sync disabled (offline-first mode); skipping worker schedule.")
+                return
+            }
             val constraints = Constraints.Builder()
                 .setRequiredNetworkType(NetworkType.CONNECTED)
                 .build()

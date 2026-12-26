@@ -38,8 +38,18 @@ object FirestoreSyncService {
     private val _syncStatusText = MutableStateFlow("Sign in with Google to sync cloud archive")
     val syncStatusText: StateFlow<String> = _syncStatusText.asStateFlow()
 
-    private fun getDatabase(context: Context): FirebaseFirestore {
-        return FirebaseFirestore.getInstance(context.getString(R.string.firestore_database_id))
+    fun isCloudSyncEnabled(context: Context): Boolean {
+        return context.getString(R.string.firestore_database_id).isNotBlank()
+    }
+
+    private fun getDatabase(context: Context): FirebaseFirestore? {
+        val databaseId = context.getString(R.string.firestore_database_id).trim()
+        if (databaseId.isBlank()) return null
+        return try {
+            FirebaseFirestore.getInstance(databaseId)
+        } catch (_: Exception) {
+            null
+        }
     }
 
     /**
@@ -51,12 +61,12 @@ object FirestoreSyncService {
         session: TraceSession,
         points: List<TracePoint>
     ): Result<Unit> {
+        val db = getDatabase(context) ?: return Result.success(Unit)
         val userId = FirebaseAuthManager.userId.value
             ?: return Result.failure(IllegalStateException("User not signed in"))
 
         val sessionPath = "users/$userId/sessions/${session.id}"
         return try {
-            val db = getDatabase(context)
             val sessionRef = db.collection("users")
                 .document(userId)
                 .collection("sessions")
@@ -165,6 +175,10 @@ object FirestoreSyncService {
      */
     fun performFullSync(context: Context, repository: TraceRepository) {
         val appContext = context.applicationContext
+        if (!isCloudSyncEnabled(appContext)) {
+            _syncStatusText.value = "Offline-first mode: cloud sync disabled"
+            return
+        }
         val userId = FirebaseAuthManager.userId.value ?: run {
             _syncStatusText.value = "Sign in with Google first to sync to cloud"
             return

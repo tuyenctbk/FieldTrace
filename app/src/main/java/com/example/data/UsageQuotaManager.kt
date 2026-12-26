@@ -69,7 +69,7 @@ class UsageQuotaManager(
 
             FirebaseAuthManager.userId.collect { uid ->
                 detachCloudListener()
-                if (uid != null) {
+                if (uid != null && getDatabase() != null) {
                     attachCloudListener(uid)
                 } else {
                     _quotaState.value = _quotaState.value.copy(
@@ -81,22 +81,41 @@ class UsageQuotaManager(
         }
     }
 
-    private fun getDatabase(): FirebaseFirestore {
-        return FirebaseFirestore.getInstance(appContext.getString(R.string.firestore_database_id))
+    private fun getDatabase(): FirebaseFirestore? {
+        val databaseId = appContext.getString(R.string.firestore_database_id).trim()
+        if (databaseId.isBlank()) return null
+        return try {
+            FirebaseFirestore.getInstance(databaseId)
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private fun quotaDocRef(userId: String) =
         getDatabase()
-            .collection("users")
+            ?.collection("users")
+            ?.document(userId)
+            ?.collection("usageQuota")
+            ?.document(DAILY_DOC_ID)
+
+    private fun quotaDocRef(db: FirebaseFirestore, userId: String) =
+        db.collection("users")
             .document(userId)
             .collection("usageQuota")
             .document(DAILY_DOC_ID)
 
     private fun attachCloudListener(userId: String) {
+        val docRef = quotaDocRef(userId) ?: run {
+            _quotaState.value = _quotaState.value.copy(
+                source = QuotaSyncSource.LOCAL_MIRROR,
+                isCloudSynced = false
+            )
+            return
+        }
         val docPath = "users/$userId/usageQuota/$DAILY_DOC_ID"
         cloudListenerJob = externalScope.launch {
             try {
-                quotaDocRef(userId)
+                docRef
                     .snapshots()
                     .catch { error ->
                         val firestoreError = generateSequence(error) { it.cause }
@@ -150,9 +169,9 @@ class UsageQuotaManager(
     }
 
     private suspend fun initializeCloudDocument(userId: String, seed: UsageQuotaSnapshot) {
+        val docRef = quotaDocRef(userId) ?: return
         val path = "users/$userId/usageQuota/$DAILY_DOC_ID"
         try {
-            val docRef = quotaDocRef(userId)
             val createPayload = mapOf(
                 "userId" to userId,
                 "dateIso" to seed.dateIso,
@@ -175,9 +194,10 @@ class UsageQuotaManager(
     }
 
     private suspend fun syncRolloverReset(userId: String, today: String) {
+        val docRef = quotaDocRef(userId) ?: return
         val path = "users/$userId/usageQuota/$DAILY_DOC_ID"
         try {
-            quotaDocRef(userId).update(
+            docRef.update(
                 mapOf(
                     "dateIso" to today,
                     "emfScansUsed" to 0,
@@ -223,11 +243,11 @@ class UsageQuotaManager(
         writeLocalMirror(updatedLocal)
 
         val userId = FirebaseAuthManager.userId.value ?: return@withLock Result.success(updatedLocal)
+        val db = getDatabase() ?: return@withLock Result.success(updatedLocal)
         val path = "users/$userId/usageQuota/$DAILY_DOC_ID"
 
         return@withLock try {
-            val db = getDatabase()
-            val docRef = quotaDocRef(userId)
+            val docRef = quotaDocRef(db, userId)
             val syncedSnapshot = db.runTransaction { tx ->
                 val snap = tx.get(docRef)
                 val base = if (snap.exists()) {
@@ -321,11 +341,11 @@ class UsageQuotaManager(
         writeLocalMirror(refunded)
 
         val userId = FirebaseAuthManager.userId.value ?: return@withLock Result.success(Unit)
+        val db = getDatabase() ?: return@withLock Result.success(Unit)
         val path = "users/$userId/usageQuota/$DAILY_DOC_ID"
 
         return@withLock try {
-            val db = getDatabase()
-            val docRef = quotaDocRef(userId)
+            val docRef = quotaDocRef(db, userId)
             db.runTransaction { tx ->
                 val snap = tx.get(docRef)
                 if (snap.exists()) {
@@ -374,11 +394,11 @@ class UsageQuotaManager(
         writeLocalMirror(granted)
 
         val userId = FirebaseAuthManager.userId.value ?: return@withLock Result.success(granted)
+        val db = getDatabase() ?: return@withLock Result.success(granted)
         val path = "users/$userId/usageQuota/$DAILY_DOC_ID"
 
         return@withLock try {
-            val db = getDatabase()
-            val docRef = quotaDocRef(userId)
+            val docRef = quotaDocRef(db, userId)
             val synced = db.runTransaction { tx ->
                 val snap = tx.get(docRef)
                 val base = if (snap.exists()) snap.toUsageQuotaSnapshot().rolledOverIfNeeded(today) else current
@@ -448,10 +468,10 @@ class UsageQuotaManager(
         writeLocalMirror(updated)
 
         val userId = FirebaseAuthManager.userId.value ?: return@withLock Result.success(Unit)
+        val docRef = quotaDocRef(userId) ?: return@withLock Result.success(Unit)
         val path = "users/$userId/usageQuota/$DAILY_DOC_ID"
 
         return@withLock try {
-            val docRef = quotaDocRef(userId)
             val snap = docRef.get().await()
             if (snap.exists()) {
                 docRef.update(
@@ -483,10 +503,10 @@ class UsageQuotaManager(
         writeLocalMirror(updated)
 
         val userId = FirebaseAuthManager.userId.value ?: return@withLock Result.success(Unit)
+        val docRef = quotaDocRef(userId) ?: return@withLock Result.success(Unit)
         val path = "users/$userId/usageQuota/$DAILY_DOC_ID"
 
         return@withLock try {
-            val docRef = quotaDocRef(userId)
             val snap = docRef.get().await()
             if (snap.exists()) {
                 docRef.update(
