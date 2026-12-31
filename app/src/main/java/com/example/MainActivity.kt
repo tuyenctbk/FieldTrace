@@ -1,5 +1,8 @@
 package com.example
 
+import com.example.update.InAppUpdateController
+import com.example.update.InAppUpdateHost
+
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -85,12 +88,24 @@ import com.example.util.FirestoreSyncWorker
 import com.example.util.configureAppCheck
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
 
     private var quickScanLaunchTrigger by mutableStateOf(0)
     private var launchedViaQuickScan by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         configureAppCheck(this, intent)
         FirebaseManager.init(this)
         FirebaseAuthManager.init(this)
@@ -99,6 +114,8 @@ class MainActivity : ComponentActivity() {
         handleQuickScanIntent(intent)
         enableEdgeToEdge()
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             val viewModel: FieldTraceViewModel = viewModel()
             val isNightMode by viewModel.isNightMode.collectAsState()
             MyApplicationTheme(darkTheme = isNightMode) {
@@ -107,6 +124,8 @@ class MainActivity : ComponentActivity() {
                     skipSplashForQuickScan = launchedViaQuickScan,
                     quickScanTrigger = quickScanLaunchTrigger
                 )
+            }
+        
             }
         }
     }
@@ -125,6 +144,26 @@ class MainActivity : ComponentActivity() {
             launchedViaQuickScan = true
             quickScanLaunchTrigger++
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
+    }
+
+    override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
+        super.onDestroy()
     }
 }
 
